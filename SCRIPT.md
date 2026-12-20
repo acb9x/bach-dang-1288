@@ -40,7 +40,7 @@ Word budget: 120 s × 4/3 = 160 words. Pace: ~2.2 words/s (calm documentary). Ze
 | VO05 | 0:19.0 | Thuyền lương Nguyên cháy ở Vân Đồn. | 7 | 3.0 | S04 | Nguyên nhân sống còn buộc quân Nguyên phải rút |
 | VO06 | 0:26.5 | Tướng Ô Mã Nhi rút qua Bạch Đằng. | 8 | 3.3 | S05 | Định danh rõ vai trò vị tướng rút quân |
 | VO07 | 0:30.2 | Quân Nguyên từng qua đây hai lần. | 7 | 3.0 | S05 | Bối cảnh lịch sử 1284 và 1287 tạo tâm lý chủ quan |
-| VO08 | 0:35.2 | Hai lần yên ổn khiến họ chủ quan. | 8 | 3.3 | S06 | Cầu nối nhân quả trực tiếp giải thích sai lầm |
+| VO08 | 0:35.2 | Hai lần an toàn khiến họ chủ quan. | 8 | 3.3 | S06 | Cầu nối nhân quả trực tiếp giải thích sai lầm |
 | VO09 | 0:41.2 | Thuyền lớn nhà Nguyên ăn nước sâu. | 7 | 3.0 | S07 | Gọi tên điểm yếu vật lý làm tiền đề cho cú lật |
 | VO10 | 0:47.5 | Quân Trần giấu cọc dưới triều cao. | 7 | 3.1 | S08 | Nêu rõ phe phòng thủ và cách nước lớn che kín bẫy |
 | VO11 | 0:55.0 | Hiện vật Yên Giang còn đến nay: | 7 | 3.0 | S09 | Neo chứng tích khảo cổ còn sống tới hiện tại |
@@ -54,8 +54,8 @@ Word budget: 120 s × 4/3 = 160 words. Pace: ~2.2 words/s (calm documentary). Ze
 | VO19 | 1:33.2 | Nguyên sử chép đánh tới giờ Dậu. | 7 | 3.1 | S14 | Xác thực thời lượng trận đánh (Mão tới Dậu) từ sử địch |
 | VO20 | 1:37.0 | Hơn bốn trăm thuyền bị bắt giữ. | 7 | 3.0 | S14 | Con số thiệt hại cốt lõi từ chính sử |
 | VO21 | 1:41.8 | Tướng Ô Mã Nhi bị bắt sống. | 7 | 3.0 | S15 | Số phận chỉ huy thủy quân nhà Nguyên |
-| VO22 | 1:45.4 | Nhà Nguyên không bao giờ quay lại. | 7 | 3.0 | S15 | Kết quả lịch sử vĩnh viễn của trận chiến |
-| VO23 | 1:50.5 | Bảy thế kỷ sau, gỗ lim vẫn còn. | 8 | 3.5 | S16 | **Ending:** kết nối quá khứ với hiện vật thật hôm nay |
+| VO22 | 1:45.4 | Nhà Nguyên không quay lại nữa. | 6 | 2.8 | S15 | Kết quả lịch sử vĩnh viễn của trận chiến |
+| VO23 | 1:50.5 | Bảy thế kỷ, gỗ lim vẫn còn. | 7 | 3.2 | S16 | **Ending:** kết nối quá khứ với hiện vật thật hôm nay |
 
 **Total words:** 160 / 160
 
