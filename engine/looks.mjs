@@ -29,6 +29,15 @@ import { Sky } from 'three/addons/objects/Sky.js';
 // light.exposure multiplies the scene's light intensities (the scene applies it; see scene.html).
 
 export const LOOKS = {
+  'bach-dang-night': {
+    palette: ['#080c11', '#101b27', '#273440', '#9cb2c4', '#e09a52'],
+    materials: { shading: 'pbr', roughness: 0.65 },
+    light: { exposure: 0.95, azimuthDeg: 180, elevationDeg: 43, intensity: 2.8, ambient: 0.22, fog: 0.018 },
+    post: { tone: 'AGX', saturation: -0.14, contrast: 0.06, brightness: -0.02,
+      bloom: { threshold: 0.78, smoothing: 0.35, intensity: 0.65, radius: 0.75 },
+      chromatic: 0.4, vignette: { offset: 0.28, darkness: 0.62 }, grain: { intensity: 0.045, size: 1.3 } },
+    render: { fps: 24, hold: 1, aspects: ['16:9'] },
+  },
   'cinematic-realistic': {
     palette: ['#1d2430', '#5b4a3c', '#a88a6a', '#3e5568', '#e0a35a'],
     materials: { shading: 'pbr', roughness: 0.6 },

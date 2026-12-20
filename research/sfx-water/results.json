@@ -1,0 +1,38 @@
+{
+ "query": "river water night ocean waves",
+ "type": "sound",
+ "results": [
+  {
+   "source": "openverse",
+   "id": "7da55fa5-dc11-457c-9a4d-9c320eb48aa9",
+   "title": "HarbourMouth ships Night NL 130429_02.flac",
+   "creator": "klankbeeld",
+   "licence": "cc-by",
+   "page": "https://freesound.org/people/klankbeeld/sounds/187018",
+   "file": "https://cdn.freesound.org/previews/187/187018_1648170-hq.mp3",
+   "thumb": null,
+   "type": "sound",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "\"HarbourMouth ships Night NL 130429_02.flac\" by klankbeeld is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/.",
+   "provider": "freesound",
+   "duration": 2637.8,
+   "n": 1
+  },
+  {
+   "source": "openverse",
+   "id": "e28d7be8-6b13-4658-8444-93aec4ce44bc",
+   "title": "Coast by night NL 150510_11.ogg",
+   "creator": "klankbeeld",
+   "licence": "cc-by",
+   "page": "https://freesound.org/people/klankbeeld/sounds/274150",
+   "file": "https://cdn.freesound.org/previews/274/274150_1648170-hq.mp3",
+   "thumb": null,
+   "type": "sound",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "\"Coast by night NL 150510_11.ogg\" by klankbeeld is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/.",
+   "provider": "freesound",
+   "duration": 10213.7,
+   "n": 2
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # Script: Bạch Đằng · 1288
 
-Status: DRAFT (v2, cold-read fixes applied) · Version: 2 · Runtime: 120 s · Voice: Vietnamese calm documentary narrator, ~2.2 words/s
+Status: LOCKED on 2026-12-20 (Thesis A ★ · Pace: through) · Version: 2 · Runtime: 120 s · Voice: Vietnamese calm documentary narrator, ~2.2 words/s
 
 ## Angle
 - **Logline:** Vào tháng tư năm 1288, năm trăm chiến thuyền Nguyên Mông tiến ra cửa biển Bạch Đằng rồi bị khóa chặt khi con nước thủy triều rút xuống để lộ trận địa cọc gỗ lim dưới lòng sông.

@@ -1,0 +1,1053 @@
+{
+  "title": "Bạch Đằng · 1288 (Dark Maritime Documentary, 120 s, 16:9)",
+  "version": 2,
+  "fps": 24,
+  "width": 1920,
+  "height": 1080,
+  "duration_frames": 2880,
+  "seed": 1288,
+  "look": "bach-dang-night",
+  "shots": [
+    {
+      "id": "S01",
+      "chapter": "C0 Cold Open",
+      "start": 0,
+      "end": 108,
+      "location": "Sông Bạch Đằng, sát mặt nước",
+      "description": "Cận cảnh 3D mặt nước đêm chảy xiết và tụt xuống dọc theo mũi một chiếc cọc gỗ lim ướt sũng.",
+      "action": "Dòng nước đen đặc rút xuống dọc thân cọc gỗ lim để lộ mũi vót nhọn ngay từ khung hình 1.",
+      "reads": [
+        {
+          "t": [
+            0.0,
+            2.0
+          ],
+          "read": "Mặt nước tụt nhanh lộ đầu cọc gỗ lim"
+        },
+        {
+          "t": [
+            2.0,
+            4.5
+          ],
+          "read": "Bối cảnh Bạch Đằng tháng tư 1288"
+        }
+      ],
+      "camera": {
+        "size": "CU",
+        "angle": "low",
+        "lens_mm": 50,
+        "move": {
+          "line": "dolly in, 4.5 s, slow ease-out, toward the emerging lim-wood stake tip",
+          "type": "dolly-in",
+          "speed": "slow",
+          "moving_at_start": true
+        }
+      },
+      "hook": "motion from frame 1: dark tidal water receding down wet lim-wood stake as camera dollies in",
+      "action_from_frame_1": true,
+      "sound": "Muffled underwater river current and creaking timber from frame 1",
+      "transition": "cut",
+      "status": "planned",
+      "vo": "Bạch Đằng, tháng tư năm 1288.",
+      "text_on_screen": [
+        {
+          "t": [
+            0.8,
+            4.2
+          ],
+          "text": "SÔNG BẠCH ĐẰNG, 09/04/1288",
+          "placement": "top-left"
+        }
+      ],
+      "motif": true
+    },
+    {
+      "id": "S02",
+      "chapter": "C0 Cold Open",
+      "start": 108,
+      "end": 204,
+      "location": "Cửa biển Bạch Đằng trong sương mù Hạ Long",
+      "description": "Ảnh núi đá vôi sương mù Hạ Long chỉnh màu đêm với bóng chiến thuyền Nguyên lướt ra từ sương.",
+      "action": "Ba chiến thuyền Nguyên Mông trượt chậm từ trái sang phải qua màn sương dày.",
+      "reads": [
+        {
+          "t": [
+            0.0,
+            4.0
+          ],
+          "read": "Hạm đội khoảng 500 chiến thuyền tiến ra biển"
+        }
+      ],
+      "camera": {
+        "size": "WS",
+        "angle": "eye",
+        "lens_mm": 24,
+        "move": {
+          "line": "truck, 4 s, slow inertia, across the misty limestone estuary",
+          "type": "truck",
+          "speed": "slow",
+          "moving_at_start": true
+        }
+      },
+      "sound": "Low nocturnal river wind and distant hull timber groaning",
+      "transition": "cut",
+      "status": "planned",
+      "vo": "Năm trăm chiến thuyền Nguyên ra biển.",
+      "text_on_screen": [
+        {
+          "t": [
+            0.6,
+            3.8
+          ],
+          "text": "HẠM ĐỘI NGUYÊN, ~500 THUYỀN",
+          "placement": "top-left"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "chapter": "C0 Cold Open",
+      "start": 204,
+      "end": 288,
+      "location": "Mặt nước đêm gần mũi chiến thuyền",
+      "description": "Ánh đèn lồng hổ phách hắt xuống mặt sóng tối rồi tắt dần vào sương mù.",
+      "action": "Ánh phản chiếu hổ phách trên sóng mờ dần và biến mất trong bóng tối.",
+      "reads": [
+        {
+          "t": [
+            0.0,
+            3.5
+          ],
+          "read": "Tới chiều cả hạm đội biến mất"
+        }
+      ],
+      "camera": {
+        "size": "MCU",
+        "angle": "low",
+        "lens_mm": 50,
+        "move": {
+          "line": "dolly out, 3.5 s, slow ease-in-out, leaving the vanishing ship lantern",
+          "type": "dolly-out",
+          "speed": "slow",
+          "moving_at_start": true
+        }
+      },
+      "sound": "Low muffled ripple fading into heavy pressure",
+      "transition": "cut",
+      "status": "planned",
+      "vo": "Tới chiều, cả hạm đội biến mất.",
+      "text_on_screen": []
+    },
+    {
+      "id": "S04",
+      "chapter": "C0 Cold Open",
+      "start": 288,
+      "end": 444,
+      "location": "Mặt biển đêm lặng sóng",
+      "description": "Trích dẫn trên bia tướng Nguyên Lý Thiên Hựu hiện lên trên mặt nước tối rồi mở tiêu đề BẠCH ĐẰNG 1288.",
+      "action": "Đường gạch hổ phách quét ngang, lời bia khắc sáng lên bằng bloom rồi nhường chỗ cho tiêu đề 1288.",
+      "reads": [
+        {
+          "t": [
+            0.0,
+            4.5
+          ],
+          "read": "Lời chứng trên bia tướng Nguyên Lý Thiên Hựu"
+        },
+        {
+          "t": [
+            4.5,
+            6.5
+          ],
+          "read": "Tiêu đề BẠCH ĐẰNG 1288"
+        }
+      ],
+      "camera": {
+        "size": "MS",
+        "angle": "high",
+        "lens_mm": 35,
+        "move": {
+          "line": "dolly out, 6.5 s, slow ease-in-out, from the glowing inscription",
+          "type": "dolly-out",
+          "speed": "slow",
+          "moving_at_start": true
+        }
+      },
+      "sound": "Narration pauses for quote; subtle metallic chime and low drone enters",
+      "transition": "dissolve",
+      "status": "planned",
+      "vo": "Bia tướng Nguyên Lý Thiên Hựu chép:",
+      "text_on_screen": [
+        {
+          "t": [
+            1.8,
+            4.6
+          ],
+          "text": "Nước triều rút, thuyền không tiến.",
+          "placement": "center"
+        },
+        {
+          "t": [
+            4.8,
+            6.5
+          ],
+          "text": "BẠCH ĐẰNG, 1288",
+          "placement": "center"
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "chapter": "C1 Con Đường Rút Lui",
+      "start": 444,
+      "end": 624,
+      "location": "Hải đồ đêm vùng Đông Bắc Đại Việt",
+      "description": "Hải đồ vector nền tối từ Thăng Long ra vịnh Hạ Long và Vân Đồn, đánh dấu tuyến thuyền lương bị đốt.",
+      "action": "Đường hải trình nét đứt tới Vân Đồn đứt đoạn khi vòng radar hổ phách chớp sáng.",
+      "reads": [
+        {
+          "t": [
+            0.0,
+            3.5
+          ],
+          "read": "Bối cảnh Đông Bắc Đại Việt"
+        },
+        {
+          "t": [
+            3.5,
+            7.5
+          ],
+          "read": "Thuyền lương Nguyên bị đốt tại Vân Đồn"
+        }
+      ],
+      "camera": {
+        "size": "WS",
+        "angle": "overhead",
+        "lens_mm": 24,
+        "move": {
+          "line": "push-in on detail, 7.5 s, slow inertia, toward Van Don and Bach Dang",
+          "type": "push-in",
+          "speed": "slow",
+          "moving_at_start": true
+        }
+      },
+      "sound": "Quiet cartographic tick and muffled river bed",
+      "transition": "cut",
+      "status": "planned",
+      "vo": "Thuyền lương Nguyên cháy ở Vân Đồn.",
+      "text_on_screen": [
+        {
+          "t": [
+            1.0,
+            7.0
+          ],
+          "text": "VÂN ĐỒN, THUYỀN LƯƠNG CHÁY",
+          "placement": "top-left"
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "chapter": "C1 Con Đường Rút Lui",
+      "start": 624,
+      "end": 732,
+      "location": "Hải đồ cửa sông Bạch Đằng",
+      "description": "Cận hải đồ vạch đường rút thủy quân của Ô Mã Nhi hướng thẳng xuống hạ lưu Bạch Đằng.",
+      "action": "Mũi tên nét đứt sáng tiến dọc khúc uốn sông Bạch Đằng về phía biển.",
+      "reads": [
+        {
+          "t": [
+            0.0,
+            4.5
+          ],
+          "read": "Tướng Ô Mã Nhi rút thủy quân qua Bạch Đằng"
+        }
+      ],
+      "camera": {
+        "size": "MS",
+        "angle": "overhead",
+        "lens_mm": 35,
+        "move": {
+          "line": "pan, 4.5 s, slow inertia, along the upper Bach Dang channel",
+          "type": "pan",
+          "speed": "slow",
+          "moving_at_start": true
+        }
+      },
+      "sound": "Steady wooden oar strokes over river current",
+      "transition": "cut",
+      "status": "planned",
+      "vo": "Tướng Ô Mã Nhi rút qua Bạch Đằng.",
+      "text_on_screen": [
+        {
+          "t": [
+            0.6,
+            4.2
+          ],
+          "text": "TƯỚNG NGUYÊN Ô MÃ NHI",
+          "placement": "top-left"
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "chapter": "C1 Con Đường Rút Lui",
+      "start": 732,
+      "end": 828,
+      "location": "Bản đồ mốc 1284 và 1287 trên luồng sông",
+      "description": "Hai đường hành trình cũ 1284 và 1287 lướt thoát ra biển không gặp trở ngại trên luồng sông tối.",
+      "action": "Hai vệt mũi tên xám 1284 và 1287 lướt trơn tru ra cửa Nam Triệu.",
+      "reads": [
+        {
+          "t": [
+            0.0,
+            4.0
+          ],
+          "read": "Quân Nguyên từng qua sông an toàn hai lần"
+        }
+      ],
+      "camera": {
+        "size": "CU",
+        "angle": "overhead",
+        "lens_mm": 50,
+        "move": {
+          "line": "tracking, 4 s, medium linear, following the 1284 and 1287 routes seaward",
+          "type": "truck",
+          "speed": "medium",
+          "moving_at_start": true
+        }
+      },
+      "sound": "Calm rhythmic oars building false confidence",
+      "transition": "cut",
+      "status": "planned",
+      "vo": "Quân Nguyên từng qua đây hai lần.",
+      "text_on_screen": [
+        {
+          "t": [
+            0.5,
+            3.8
+          ],
+          "text": "1284, 1287 QUA AN TOÀN",
+          "placement": "top-left"
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "chapter": "C1 Con Đường Rút Lui",
+      "start": 828,
+      "end": 972,
+      "location": "Tư liệu bản in hải chiến Á Đông Met CC0",
+      "description": "Bản in hải chiến cổ Met CC0 chỉnh màu đêm với tách lớp 2.5D parallax phô diễn đoàn đại thuyền.",
+      "action": "Lớp chiến thuyền tiền cảnh và lớp khói hậu cảnh trượt ngược chiều trong khung đồng mảnh.",
+      "reads": [
+        {
+          "t": [
+            0.0,
+            6.0
+          ],
+          "read": "Hai lần an toàn tạo tâm lý chủ quan"
+        }
+      ],
+      "camera": {
+        "size": "MCU",
+        "angle": "eye",
+        "lens_mm": 50,
+        "move": {
+          "line": "dolly in, 6 s, slow inertia, into the regraded naval engraving",
+          "type": "dolly-in",
+          "speed": "slow",
+          "moving_at_start": true
+        }
+      },
+      "sound": "Heavy canvas sail billowing and deep timber hull creak",
+      "transition": "cut",
+      "status": "planned",
+      "vo": "Hai lần an toàn khiến họ chủ quan.",
+      "text_on_screen": [
+        {
+          "t": [
+            0.8,
+            5.4
+          ],
+          "text": "TƯ LIỆU HẢI CHIẾN Á ĐÔNG",
+          "placement": "top-left"
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "chapter": "C1 Con Đường Rút Lui",
+      "start": 972,
+      "end": 1116,
+      "location": "Mặt cắt kỹ thuật so sánh mớn nước",
+      "description": "Sơ đồ cắt ngang tối giản so sánh thuyền nhẹ Đại Việt với đại chiến thuyền đáy ăn sâu nhà Nguyên.",
+      "action": "Đường mực nước hạ dần làm nổi bật phần lườn đáy ăn rất sâu của đại chiến thuyền Nguyên.",
+      "reads": [
+        {
+          "t": [
+            0.0,
+            6.0
+          ],
+          "read": "Điểm yếu vật lý: thuyền lớn nhà Nguyên ăn nước sâu"
+        }
+      ],
+      "camera": {
+        "size": "CU",
+        "angle": "eye",
+        "lens_mm": 50,
+        "move": {
+          "line": "zoom in, 6 s, slow ease-in-out, onto the deep warship keel",
+          "type": "zoom-in",
+          "speed": "slow",
+          "moving_at_start": true
+        }
+      },
+      "sound": "Muted low sub-bass thud as deep keel line highlights",
+      "transition": "cut",
+      "status": "planned",
+      "vo": "Thuyền lớn nhà Nguyên ăn nước sâu.",
+      "text_on_screen": [
+        {
+          "t": [
+            0.8,
+            5.4
+          ],
+          "text": "THUYỀN LỚN ĂN NƯỚC SÂU",
+          "placement": "top-left"
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "chapter": "C2 Trận Địa Dưới Lòng Sông",
+      "start": 1116,
+      "end": 1284,
+      "location": "Mặt cắt đáy sông Bạch Đằng lúc triều lên",
+      "description": "Mặt cắt nền tối lòng sông Bạch Đằng cho thấy hàng cọc gỗ lim cắm nghiêng chìm kín dưới mực triều cao.",
+      "action": "Từng chiếc cọc gỗ lim dựng nghiêng dưới đáy bùn, rồi lớp nước triều dâng che khuất toàn bộ.",
+      "reads": [
+        {
+          "t": [
+            0.0,
+            3.5
+          ],
+          "read": "Trần Hưng Đạo bố trí hàng cọc nghiêng"
+        },
+        {
+          "t": [
+            3.5,
+            7.0
+          ],
+          "read": "Triều cao che kín toàn bộ trận địa"
+        }
+      ],
+      "camera": {
+        "size": "MS",
+        "angle": "low",
+        "lens_mm": 35,
+        "move": {
+          "line": "tilt, 7 s, slow inertia, downward beneath the high-tide surface",
+          "type": "tilt-down",
+          "speed": "slow",
+          "moving_at_start": true
+        }
+      },
+      "sound": "Muffled underwater mallet strikes under pressurized river current",
+      "transition": "cut",
+      "status": "planned",
+      "vo": "Quân Trần giấu cọc dưới triều cao.",
+      "text_on_screen": [
+        {
+          "t": [
+            0.8,
+            6.5
+          ],
+          "text": "TRẦN HƯNG ĐẠO, GIẤU CỌC",
+          "placement": "top-left"
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "chapter": "C2 Trận Địa Dưới Lòng Sông",
+      "start": 1284,
+      "end": 1380,
+      "location": "Phòng trưng bày hiện vật cọc Yên Giang 1288",
+      "description": "Ảnh thật Public Domain ba chiếc cọc gỗ lim Bạch Đằng 1288 chỉnh sáng tối kiểu bảo tàng.",
+      "action": "Vệt sáng ấm quét chậm ngang qua ba thân cọc gỗ lim bảy trăm năm tuổi.",
+      "reads": [
+        {
+          "t": [
+            0.0,
+            4.0
+          ],
+          "read": "Hiện vật thật từ bãi cọc Yên Giang còn đến nay"
+        }
+      ],
+      "camera": {
+        "size": "MS",
+        "angle": "eye",
+        "lens_mm": 50,
+        "move": {
+          "line": "dolly in, 4 s, slow ease-in-out, toward the three surviving museum stakes",
+          "type": "dolly-in",
+          "speed": "slow",
+          "moving_at_start": true
+        }
+      },
+      "sound": "Music thins out to bare dry wood resonance and quiet room air",
+      "transition": "cut",
+      "status": "planned",
+      "vo": "Hiện vật Yên Giang còn đến nay:",
+      "text_on_screen": [
+        {
+          "t": [
+            0.6,
+            3.8
+          ],
+          "text": "HIỆN VẬT YÊN GIANG, 1288",
+          "placement": "top-left"
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "chapter": "C2 Trận Địa Dưới Lòng Sông",
+      "start": 1380,
+      "end": 1500,
+      "location": "Cận mũi cọc gỗ lim Yên Giang 1288",
+      "description": "Cận cảnh thớ gỗ và đầu vót nhọn của hiện vật cọc Yên Giang thật dưới ánh đèn rọi hẹp.",
+      "action": "Ánh đèn rọi trượt chậm lên mũi gỗ lim vót nhọn không bịt sắt.",
+      "reads": [
+        {
+          "t": [
+            0.0,
+            5.0
+          ],
+          "read": "Câu chủ đề: gỗ lim vót nhọn chờ con nước"
+        }
+      ],
+      "camera": {
+        "size": "ECU",
+        "angle": "eye",
+        "lens_mm": 85,
+        "move": {
+          "line": "crane up, 5 s, slow ease-in-out, along the carved lim-wood tip",
+          "type": "crane-up",
+          "speed": "slow",
+          "moving_at_start": true
+        }
+      },
+      "sound": "Subtle low single bowed note under thesis line",
+      "transition": "cut",
+      "status": "planned",
+      "vo": "Gỗ lim vót nhọn, chờ con nước.",
+      "text_on_screen": [
+        {
+          "t": [
+            0.8,
+            4.6
+          ],
+          "text": "GỖ LIM VÓT NHỌN",
+          "placement": "bottom-left"
+        }
+      ]
+    },
+    {
+      "id": "S13",
+      "chapter": "C2 Trận Địa Dưới Lòng Sông",
+      "start": 1500,
+      "end": 1608,
+      "location": "Hải đồ chiến thuật hai bờ sông Bạch Đằng",
+      "description": "Hải đồ đêm thắp sáng tam giác phục kích hổ phách Tràng Kênh và Yên Giang hai bên bờ.",
+      "action": "Hai cánh phục kích Đại Việt hai bên bờ sông lần lượt phát sáng hổ phách.",
+      "reads": [
+        {
+          "t": [
+            0.0,
+            4.5
+          ],
+          "read": "Quân Đại Việt mai phục kín hai bên bờ"
+        }
+      ],
+      "camera": {
+        "size": "WS",
+        "angle": "overhead",
+        "lens_mm": 35,
+        "move": {
+          "line": "orbit, 4.5 s, slow inertia, framing the twin riverbank ambushes",
+          "type": "orbit",
+          "speed": "slow",
+          "moving_at_start": true
+        }
+      },
+      "sound": "Soft distant watch drum begins steady countdown pulse",
+      "transition": "cut",
+      "status": "planned",
+      "vo": "Quân Đại Việt phục kín hai bờ.",
+      "text_on_screen": [
+        {
+          "t": [
+            0.6,
+            4.2
+          ],
+          "text": "ĐẠI VIỆT PHỤC KÍCH",
+          "placement": "top-left"
+        }
+      ]
+    },
+    {
+      "id": "S14",
+      "chapter": "C2 Trận Địa Dưới Lòng Sông",
+      "start": 1608,
+      "end": 1692,
+      "location": "Hải đồ cửa biển Nam Triệu",
+      "description": "Cận hải đồ cửa biển Nam Triệu nơi tuyến chặn của tướng Nguyễn Khoái khóa chặt đường thoát.",
+      "action": "Đường chặn ngang cửa biển sáng lên khóa kín tam giác Bạch Đằng.",
+      "reads": [
+        {
+          "t": [
+            0.0,
+            3.5
+          ],
+          "read": "Tướng Nguyễn Khoái chặn sẵn ngoài cửa biển"
+        }
+      ],
+      "camera": {
+        "size": "MCU",
+        "angle": "overhead",
+        "lens_mm": 50,
+        "move": {
+          "line": "push-in on detail, 3.5 s, medium inertia, onto the Nam Trieu blockade",
+          "type": "push-in",
+          "speed": "medium",
+          "moving_at_start": true
+        }
+      },
+      "sound": "Watch drum pulse tightens one notch",
+      "transition": "cut",
+      "status": "planned",
+      "vo": "Tướng Nguyễn Khoái chặn cửa biển.",
+      "text_on_screen": [
+        {
+          "t": [
+            0.5,
+            3.2
+          ],
+          "text": "NGUYỄN KHOÁI CHẶN CỬA BIỂN",
+          "placement": "top-left"
+        }
+      ]
+    },
+    {
+      "id": "S15",
+      "chapter": "C2 Trận Địa Dưới Lòng Sông",
+      "start": 1692,
+      "end": 1836,
+      "location": "Mặt nước 3D và biểu đồ triều rút giờ Mão",
+      "description": "Cận cảnh mặt nước 3D sương đặc cạnh đường biểu đồ triều tụt chạm vạch đỏ mũi cọc trước khoảng lặng.",
+      "action": "Đường biểu đồ hổ phách tụt sát vạch mũi cọc trong khi mặt nước 3D căng dần rồi nín lặng 1,8 giây.",
+      "reads": [
+        {
+          "t": [
+            0.0,
+            3.8
+          ],
+          "read": "Sáng giờ Mão nước triều rút mạnh"
+        },
+        {
+          "t": [
+            3.8,
+            6.0
+          ],
+          "read": "Khoảng lặng nín thở 1,8 giây trước cú lật"
+        }
+      ],
+      "camera": {
+        "size": "CU",
+        "angle": "low",
+        "lens_mm": 50,
+        "move": {
+          "line": "push-in on detail, 6 s, slow ease-in, toward the red stake threshold",
+          "type": "push-in",
+          "speed": "slow",
+          "moving_at_start": true
+        }
+      },
+      "sound": "Scripted 1.8 s silence at 1:14.7-1:16.5: music cuts completely, faint water flow only",
+      "transition": "match",
+      "status": "planned",
+      "vo": "Sáng giờ Mão, nước triều rút mạnh.",
+      "text_on_screen": [
+        {
+          "t": [
+            0.6,
+            5.4
+          ],
+          "text": "+3.2M → +0.6M, TRIỀU RÚT",
+          "placement": "bottom-left"
+        }
+      ]
+    },
+    {
+      "id": "S16",
+      "chapter": "C3 Từ Giờ Mão Đến Giờ Dậu",
+      "start": 1836,
+      "end": 1956,
+      "location": "Bãi cọc 3D lộ diện giữa luồng sông Bạch Đằng",
+      "description": "Cảnh chủ đạo (Style Frame): mặt nước 3D tụt sâu, hàng loạt mũi cọc gỗ lim đen nhọn trồi lên đón ánh lửa cam.",
+      "action": "Mực nước 3D sụt mạnh làm cả rừng cọc gỗ nhọn phá vỡ mặt sóng trong ánh lửa hỏa công.",
+      "reads": [
+        {
+          "t": [
+            0.0,
+            2.2
+          ],
+          "read": "Cú lật: nước tụt sâu lộ rừng cọc"
+        },
+        {
+          "t": [
+            2.2,
+            5.0
+          ],
+          "read": "Cọc chặn kín toàn bộ luồng ra biển"
+        }
+      ],
+      "camera": {
+        "size": "WS",
+        "angle": "low",
+        "lens_mm": 24,
+        "move": {
+          "line": "crane down, 5 s, medium ease-out, skimming low across the emerging stakes",
+          "type": "crane-down",
+          "speed": "medium",
+          "moving_at_start": true
+        }
+      },
+      "sound": "Signature sound: one sharp war drum hit shatters silence, followed by cracking timber",
+      "transition": "cut",
+      "status": "planned",
+      "vo": "Nước tụt sâu. Cọc chặn kín luồng.",
+      "text_on_screen": [
+        {
+          "t": [
+            0.8,
+            4.6
+          ],
+          "text": "GIỜ MÃO, BÃI CỌC LỘ DIỆN",
+          "placement": "top-left"
+        }
+      ]
+    },
+    {
+      "id": "S17",
+      "chapter": "C3 Từ Giờ Mão Đến Giờ Dậu",
+      "start": 1956,
+      "end": 2064,
+      "location": "Đại chiến thuyền Nguyên mắc cạn trên cọc",
+      "description": "Chiến thuyền lớn nhà Nguyên nghiêng gãy thân giữa rừng cọc gỗ đen nổi dày đặc dưới màn sương.",
+      "action": "Thân đại chiến thuyền nghiêng mạnh lên mũi cọc, sóng bọt tung trắng hai bên mạn.",
+      "reads": [
+        {
+          "t": [
+            0.0,
+            4.5
+          ],
+          "read": "Thuyền lớn nhà Nguyên mắc cạn cứng giữa bãi cọc"
+        }
+      ],
+      "camera": {
+        "size": "MS",
+        "angle": "low",
+        "lens_mm": 35,
+        "move": {
+          "line": "dolly in, 4.5 s, medium inertia, onto the tilting warship hull",
+          "type": "dolly-in",
+          "speed": "medium",
+          "moving_at_start": true
+        }
+      },
+      "sound": "Heavy splintering wood and rushing river surge",
+      "transition": "cut",
+      "status": "planned",
+      "vo": "Thuyền lớn mắc cạn giữa bãi cọc.",
+      "text_on_screen": [
+        {
+          "t": [
+            0.6,
+            4.1
+          ],
+          "text": "THUYỀN LỚN MẮC CẠN",
+          "placement": "top-left"
+        }
+      ]
+    },
+    {
+      "id": "S18",
+      "chapter": "C3 Từ Giờ Mão Đến Giờ Dậu",
+      "start": 2064,
+      "end": 2208,
+      "location": "Chiến trường hỏa công trên sông Bạch Đằng",
+      "description": "Bè hỏa công Đại Việt bốc cháy dữ dội trôi thẳng theo dòng vào đội hình chiến thuyền đang mắc cạn.",
+      "action": "Bè lửa lao thẳng vào mạn chiến thuyền, lửa cam hắt sáng rực buồm đen và hàng nghìn tàn lửa bay lên.",
+      "reads": [
+        {
+          "t": [
+            0.0,
+            6.0
+          ],
+          "read": "Bè hỏa công lao thẳng vào hạm đội địch"
+        }
+      ],
+      "camera": {
+        "size": "WS",
+        "angle": "eye",
+        "lens_mm": 24,
+        "move": {
+          "line": "tracking, 6 s, medium inertia, following the blazing fire-raft into the fleet",
+          "type": "truck",
+          "speed": "medium",
+          "moving_at_start": true
+        }
+      },
+      "sound": "Roaring fire-raft flames, cracking hulls, music reaches peak",
+      "transition": "cut",
+      "status": "planned",
+      "vo": "Bè hỏa công lao vào hạm đội.",
+      "text_on_screen": [
+        {
+          "t": [
+            0.8,
+            5.4
+          ],
+          "text": "BÈ HỎA CÔNG",
+          "placement": "top-left"
+        }
+      ]
+    },
+    {
+      "id": "S19",
+      "chapter": "C3 Từ Giờ Mão Đến Giờ Dậu",
+      "start": 2208,
+      "end": 2304,
+      "location": "Hải đồ chiến trường từ giờ Mão tới giờ Dậu",
+      "description": "Hải đồ đêm cho thấy các điểm sáng hạm đội Nguyên lần lượt tắt dần dọc cửa sông khi trời ngả chiều.",
+      "action": "Hàng chục chấm sáng hạm đội tắt dần thành tro xám từ thượng nguồn xuống cửa biển.",
+      "reads": [
+        {
+          "t": [
+            0.0,
+            4.0
+          ],
+          "read": "Nguyên sử chép trận đánh kéo dài tới giờ Dậu"
+        }
+      ],
+      "camera": {
+        "size": "WS",
+        "angle": "overhead",
+        "lens_mm": 24,
+        "move": {
+          "line": "pull-back reveal, 4 s, slow ease-out, over the darkened estuary",
+          "type": "dolly-out",
+          "speed": "slow",
+          "moving_at_start": true
+        }
+      },
+      "sound": "War drum halts; deep resonant low tail echoes",
+      "transition": "cut",
+      "status": "planned",
+      "vo": "Nguyên sử chép đánh tới giờ Dậu.",
+      "text_on_screen": [
+        {
+          "t": [
+            0.5,
+            3.8
+          ],
+          "text": "NGUYÊN SỬ, MÃO TỚI DẬU",
+          "placement": "top-left"
+        }
+      ]
+    },
+    {
+      "id": "S20",
+      "chapter": "C3 Từ Giờ Mão Đến Giờ Dậu",
+      "start": 2304,
+      "end": 2400,
+      "location": "Thẻ số liệu thiệt hại hạm đội Nguyên",
+      "description": "Con số lớn >400 bằng chữ serif phát sáng dịu giữa nền biển đêm lặng cùng dòng ghi chú thuyền bị bắt.",
+      "action": "Bộ đếm số chạm mốc >400 và đứng vững với ánh bloom vàng kem ấm.",
+      "reads": [
+        {
+          "t": [
+            0.0,
+            4.0
+          ],
+          "read": "Hơn 400 chiến thuyền Nguyên bị bắt giữ"
+        }
+      ],
+      "camera": {
+        "size": "MCU",
+        "angle": "eye",
+        "lens_mm": 50,
+        "move": {
+          "line": "dolly in, 4 s, slow ease-in-out, on the glowing 400 figure",
+          "type": "dolly-in",
+          "speed": "slow",
+          "moving_at_start": true
+        }
+      },
+      "sound": "Single solemn low cello tone",
+      "transition": "cut",
+      "status": "planned",
+      "vo": "Hơn bốn trăm thuyền bị bắt giữ.",
+      "text_on_screen": [
+        {
+          "t": [
+            0.5,
+            3.8
+          ],
+          "text": ">400 THUYỀN NGUYÊN BỊ BẮT",
+          "placement": "center"
+        }
+      ]
+    },
+    {
+      "id": "S21",
+      "chapter": "C3 Từ Giờ Mão Đến Giờ Dậu",
+      "start": 2400,
+      "end": 2496,
+      "location": "Vịnh Hạ Long sương sớm thanh bình",
+      "description": "Khói chiến trường tan dần vào sương sớm trên núi đá vôi Hạ Long (ảnh thật chỉnh sáng nhẹ).",
+      "action": "Lớp khói tối trôi dần sang phải để lộ vách núi đá vôi và mặt sông bạc phẳng.",
+      "reads": [
+        {
+          "t": [
+            0.0,
+            4.0
+          ],
+          "read": "Tướng Ô Mã Nhi bị bắt sống"
+        }
+      ],
+      "camera": {
+        "size": "WS",
+        "angle": "eye",
+        "lens_mm": 35,
+        "move": {
+          "line": "dolly out, 4 s, slow ease-in-out, retreating into calm dawn mist",
+          "type": "dolly-out",
+          "speed": "slow",
+          "moving_at_start": true
+        }
+      },
+      "sound": "Soft morning wind over gentle estuary ripples",
+      "transition": "cut",
+      "status": "planned",
+      "vo": "Tướng Ô Mã Nhi bị bắt sống.",
+      "text_on_screen": [
+        {
+          "t": [
+            0.6,
+            3.8
+          ],
+          "text": "Ô MÃ NHI BỊ BẮT SỐNG",
+          "placement": "top-left"
+        }
+      ]
+    },
+    {
+      "id": "S22",
+      "chapter": "C3 Từ Giờ Mão Đến Giờ Dậu",
+      "start": 2496,
+      "end": 2592,
+      "location": "Cửa biển Nam Triệu mở rộng lúc sáng sớm",
+      "description": "Mặt biển phẳng lặng trống trải không còn bóng chiến thuyền ngoại xâm dưới bầu trời xám bạc.",
+      "action": "Mặt nước gợn nhẹ chạy dài ra chân trời trống trải không còn một cánh buồm.",
+      "reads": [
+        {
+          "t": [
+            0.0,
+            4.0
+          ],
+          "read": "Nhà Nguyên không bao giờ quay lại nữa"
+        }
+      ],
+      "camera": {
+        "size": "WS",
+        "angle": "high",
+        "lens_mm": 24,
+        "move": {
+          "line": "crane up, 4 s, slow ease-in-out, rising over the empty horizon",
+          "type": "crane-up",
+          "speed": "slow",
+          "moving_at_start": true
+        }
+      },
+      "sound": "Low string note softens into quiet dawn air",
+      "transition": "dissolve",
+      "status": "planned",
+      "vo": "Nhà Nguyên không quay lại nữa.",
+      "text_on_screen": [
+        {
+          "t": [
+            0.6,
+            3.8
+          ],
+          "text": "CHẤM DỨT BA LẦN XÂM LƯỢC",
+          "placement": "top-left"
+        }
+      ]
+    },
+    {
+      "id": "S23",
+      "chapter": "C4 Kết · Dấu Tích Còn Lại",
+      "start": 2592,
+      "end": 2880,
+      "location": "Sông Bạch Đằng, sát mặt nước",
+      "description": "Callback về S01: chiếc cọc gỗ lim đơn độc đứng yên trên bãi bùn khi triều rút cạn, hòa sang ảnh hiện vật thật 1288.",
+      "action": "Ánh bình minh xám bạc lướt qua thớ gỗ lim đứng lặng rồi hòa vào ảnh hiện vật 1288 và giữ hình 6 giây.",
+      "reads": [
+        {
+          "t": [
+            0.0,
+            5.5
+          ],
+          "read": "Bảy thế kỷ, gỗ lim vẫn còn"
+        },
+        {
+          "t": [
+            5.5,
+            12.0
+          ],
+          "read": "Giữ hình tĩnh cùng dấu ấn BẠCH ĐẰNG 1288"
+        }
+      ],
+      "camera": {
+        "size": "CU",
+        "angle": "low",
+        "lens_mm": 50,
+        "move": {
+          "line": "dolly in, 12 s, slow ease-out, settling still onto the surviving stake",
+          "type": "dolly-in",
+          "speed": "slow",
+          "moving_at_start": true
+        }
+      },
+      "motif": true,
+      "sound": "Final line ends at 1:54.0; calm river water laps softly for 6.0 s then fades out",
+      "transition": "end on held image (6.0 s)",
+      "status": "planned",
+      "vo": "Bảy thế kỷ, gỗ lim vẫn còn.",
+      "text_on_screen": [
+        {
+          "t": [
+            5.5,
+            11.6
+          ],
+          "text": "BẠCH ĐẰNG, 1288",
+          "placement": "bottom-center"
+        }
+      ]
+    }
+  ]
+}

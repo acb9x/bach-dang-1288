@@ -1,4 +1,4 @@
-# State: Đêm Bạch Đằng 1288
+# State: Bạch Đằng · 1288
 
 Read this first in every new session, after loading the cinecode skill (Claude Code: the Skill tool, never a plain read of SKILL.md), then `python3 KIT/scripts/init_film.py . --update-tools` silently; update "Now" before ending every turn. Keep it short.
 Kit: /home/antigravity/sarpstar/cinecode
@@ -6,28 +6,28 @@ Method: this chat coordinates and builds what it holds the context for; a fresh 
 
 ## Resume here
 <!-- Updated at every gate and before every handoff. A new chat starts with "STATE.md'den devam et" / "Continue from STATE.md". -->
-- **Phase:** 3 Script (STOP — waiting for user OK on SCRIPT.md + Thesis line + Pace)
-- **Pace:** pending (asked right now with Step 3 script gate)
-- **Approved gates:** Step 1 Interview, Step 2 Roadmap
-- **Open notes:** none (notes/round-N.md)
-- **Next action:** Wait for user approval of SCRIPT.md (v2, 160/160 words, cold-read fixed), thesis wording pick, and Pace (through vs steps); then generate validated shots.json and start Step 4 Style frame.
-- **Budget so far:** ~0.18 of the Balanced ceiling (~7%)
+- **Phase:** 5 Animatic & Sound (STOPPED under `Pace: through` ONLY for mandatory human-ear picks: Voice + Music)
+- **Pace:** through (auto-selected ★ for Step 4 Style Frame, Step 4b Type, Step 5 Animatic; pausing only for voice & music picks before final Colab T4 render)
+- **Approved gates:** Step 1 Interview, Step 2 Roadmap, Step 3 Script & `shots.json` (locked), Step 4 Style Frame (`review/style-v3.png`, auto-★), Step 4b Type (`EB Garamond + IBM Plex Mono + Be Vietnam Pro`, auto-★)
+- **Open notes:** none
+- **Next action:** Get user's mandatory human-ear choices on (1) Vietnamese Voice (connect `GEMINI_API_KEY` for 2–3 audition takes, upload own recording, or render draft with subtitles first), (2) Music (upload own track or audition CC tracks), and (3) optional Finishing toggles (currently `off` default). Then lock audio mix (`-14 LUFS`), push to GitHub, and render 1080p MP4 on Google Colab T4!
+- **Budget so far:** ~0.40 of the Balanced ceiling
 
 ## Now
-- **Step:** 3 Script
-- **Gate:** waiting for user OK on SCRIPT.md + thesis wording + Pace
-- **Next step:** Lock SCRIPT.md, write & validate shots.json, proceed to Step 4 Style Frame
-- **Waiting for:** user
+- **Step:** 5 Animatic & Sound (waiting for mandatory Voice & Music picks)
+- **Gate:** Voice & Music human-ear picks before Step 6 Colab T4 render
+- **Next step:** Audition/ingest Voice + Music -> rebuild `audio/mix-master.wav` (`-14 LUFS`) -> sync to GitHub -> render on Google Colab T4 -> QC & deliver
+- **Waiting for:** user (voice & music pick)
 - **Profile:** balanced
 - **Purpose:** cinematic (`/home/antigravity/sarpstar/cinecode/references/purpose-cinematic.md`)
-- **Format:** 120 s (2 min), 16:9 (1920x1080), 24 fps
-- **Medium:** 3D `three.js` + Dark Cartography + Regraded Archive Plates (Colab T4 GPU via `acb9x/bach-dang-1288`)
-- **Look:** Bản D — Dark maritime documentary (`@sarpstar` / LEMMiNO style; measured `research/direction/direction.json`)
-- **Finishing:** none <!-- off by default; chosen at the style frame -->
-- **Music:** own: user will provide track later (user)
-- **Type:** pending step 4b (base candidate: EB Garamond + IBM Plex Mono + Be Vietnam Pro)
-- **Subtitles:** off
-- **Last output:** SCRIPT.md (v2, 160/160 words, cold-read audited in review/script-cold.md)
+- **Format:** 120 s (2 min), 16:9 (1920x1080), 24 fps, 2880 frames, 23 shots
+- **Medium:** Hybrid WebGL2 3D Nocturnal River Shader + Dark Nautical Cartography + Regraded Public Archives (`engine/film.html`, bit-exact deterministic; Google Colab T4 GPU via `acb9x/bach-dang-1288`)
+- **Look:** Bản D — Dark maritime documentary (`bach-dang-night` in `engine/looks.mjs`, 5/5 `direction.py compare` MATCH)
+- **Finishing:** none (default off; user can enable `print tone`, `gate weave` before final Colab render)
+- **Music:** own: user will provide track later (or request CC audition)
+- **Type:** EB Garamond (display/quotes) + IBM Plex Mono (telemetry/labels) + Be Vietnam Pro (optional subs), local OFL-1.1 woff2
+- **Subtitles:** optional (`?subs=1` toggle in `engine/film.html` and `render_colab_t4.ipynb`)
+- **Last output:** `engine/film.html` (deterministic PASS), `review/style-v3.png` (1080p, 5/5 MATCH), `review/key-stills.jpg` (23 shots), `audio/build_sfx.py` (`audio/sfx-bed.wav` with 1.8 s silence at `74.7–76.5 s` + war drum at `76.5 s`), `renders/animatic-v1.mp4`, updated `render_colab_t4.ipynb`
 - **Disk free at last check:** 85 GB, 2026-12-20
 
 ## Running jobs
@@ -38,22 +38,22 @@ Method: this chat coordinates and builds what it holds the context for; a fresh 
 | Step | Gate | Result | Date | Note |
 |---|---|---|---|---|
 | 1 | interview answered / defaults accepted | PASS | 2026-12-20 | Bản D (@sarpstar), 2 min 16:9, VN VO, under-pressure, Colab T4 via GitHub |
-| 2 | roadmap approved | PASS | 2026-12-20 | Approved by user; 16 shots, 4 chapters, verified research/facts.md |
-| 3 | script and text approved | waiting | 2026-12-20 | v2 160/160 words, 0 dashes/tells, cold-read gaps fixed |
-| 4 | style frame approved, finishing chosen | | | |
-| 4b | type pairing picked | | | |
-| 5 | animatic approved | | | |
-| 6a | draft cut approved | | | |
+| 2 | roadmap approved | PASS | 2026-12-20 | Approved by user; verified `research/facts.md` + museum archives |
+| 3 | script and text approved | PASS | 2026-12-20 | Locked v2 `SCRIPT.md` (160/160 words), Thesis A ★, `Pace: through`; 23-shot `shots.json` 0 errors/0 warnings |
+| 4 | style frame approved, finishing chosen | PASS (★ through) | 2026-12-20 | `review/style-v3.png` (S16 climax) 5/5 `direction.py` MATCH, deterministic PASS, finishing default off |
+| 4b | type pairing picked | PASS (★ through) | 2026-12-20 | `EB Garamond` + `IBM Plex Mono` + `Be Vietnam Pro` (local OFL-1.1 Vietnamese subsets) |
+| 5 | animatic & sound | waiting (voice/music) | 2026-12-20 | 23 key stills, `animatic-v1.mp4`, & `sfx-bed.wav` ready; paused for mandatory human-ear Voice & Music picks |
+| 6a | draft cut approved | | | Ready for 1-click Colab T4 GPU render |
 | 6 | final delivered | | | |
 
 ## Decisions
 | Date | Decision | Why | Who |
 |---|---|---|---|
 | 2026-12-20 | Film mode + Cinematic + Own music later | Long/multi-chapter historical documentary with archive research | user |
-| 2026-12-20 | Idea: Đêm Bạch Đằng 1288 (~2 min, 16:9) | Hot YouTube Vietnam history keyword + strong tide countdown arc | user (★) |
-| 2026-12-20 | Style: Bản D (@sarpstar dark documentary) + Colab T4 GPU | Matches creator's LEMMiNO-style dark maritime documentary + GPU unlocks three.js | user (★) |
-| 2026-12-20 | Voice: VN documentary narration · Sound: under-pressure | Muffled river pressure broken by one crisp war drum at tide drop | user (★) |
-| 2026-12-20 | Sync via GitHub `acb9x/bach-dang-1288` -> Colab T4 notebook | 1-click Colab git clone + T4 render | user (★) |
+| 2026-12-20 | Title: `BẠCH ĐẰNG · 1288`, Thesis A ★ (`Gỗ lim vót nhọn, chờ con nước.`) | Resolved night/day contradiction; matches Yên Giang archaeology | user (★) |
+| 2026-12-20 | `Pace: through` | Auto-select ★ for style frame, type, animatic; pause only for mandatory human-ear voice & music picks | user |
+| 2026-12-20 | Hybrid WebGL2 + Canvas2D engine (`engine/film.html`) | Bit-exact deterministic, works fast on Colab T4 GPU with zero external CDN dependencies | agent (★) |
+| 2026-12-20 | Sync via GitHub `acb9x/bach-dang-1288` -> `render_colab_t4.ipynb` | 1-click Colab git clone + T4 render + `-14 LUFS` audio mux | user (★) |
 
 ## Notes rounds
 Verbatim notes and the per-shot split live in `notes/round-N.md`.
@@ -64,20 +64,11 @@ Verbatim notes and the per-shot split live in `notes/round-N.md`.
 ## Agent tasks
 | Task | Calls | Brief (files read) | Output file | Result |
 |---|---|---|---|---|
-
-## Budget meter
-Ceiling: <Economy / Balanced / Quality> (internal caps: `references/context-protocol.md` §6). Stop and ask at 80%.
-
-| Phase | Share of ceiling | Estimate so far | % of share | Note |
-|---|---|---|---|---|
-| 1-2 Interview + roadmap | 10% | | | |
-| 3 Script | 10% | | | |
-| 4 Style frame | 20% | | | |
-| 5 Animatic | 15% | | | |
-| 6 Render, sound, final | 35% | | | |
-| Notes rounds | 10% | | | |
-| **Total** | 100% | | | |
+| Cold Script Reviewer | 1 | `SCRIPT.md`, `ROADMAP.md`, `research/facts.md` | `review/script-cold.md` | Caught 4 red items -> all fixed in v2 |
 
 ## Versions
 | Version | File | What changed | Snapshot |
 |---|---|---|---|
+| style-v1 | `review/style-v1.png` | First 23-shot build | local |
+| style-v2 | `review/style-v2.png` | Organic karst ridges, feathered museum photos, unified S15 panel, fixed S21 seam, bit-exact font preload determinism | local |
+| style-v3 | `review/style-v3.png` | Waterline clipping & submerged reflections on all stakes, deeper nocturnal contrast (5/5 `direction.py` MATCH) | pending git push |

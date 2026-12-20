@@ -22,9 +22,13 @@ research/.cache/
 *.ttf
 .env
 .DS_Store
+.capture-stamp
 __pycache__/
-# brand fonts supplied by the user stay local; open OFL fonts and open-license archive assets sync for Colab rendering
+# brand fonts supplied by the user stay local; open OFL fonts and open-license archive & sound assets sync for Colab rendering
 fonts/
 !fonts/*.woff2
 !assets/archive/
 !assets/archive/*
+!assets/sound/
+!assets/sound/*
+

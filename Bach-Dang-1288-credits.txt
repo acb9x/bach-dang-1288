@@ -1,0 +1,22 @@
+BẠCH ĐẰNG · 1288 — Credits & Open-License Attributions
+======================================================
+
+Visual Archives & Museum Plates:
+- "Halong Bay in dense fog.jpg" by Vyacheslav Argenberg, Wikimedia Commons, CC BY (https://commons.wikimedia.org/wiki/File:Halong_Bay_in_dense_fog.jpg) [Used in: S02; S21]
+- "The Battle of Tsukushi, from the Earlier Chronicle of Grand Pacification (Zen Ta" by Utagawa Sadahide, The Metropolitan Museum of Art, CC0 (https://www.metmuseum.org/art/collection/search/893331) [Used in: S08]
+- "Cọc nhọn Bạch Đằng 1288.JPG" by Bình Giang, Wikimedia Commons, Public domain (https://commons.wikimedia.org/wiki/File:C%E1%BB%8Dc_nh%E1%BB%8Dn_B%E1%BA%A1ch_%C4%90%E1%BA%B1ng_1288.JPG) [Used in: S11; S12; S23]
+
+Sound Effects (SFX):
+- impactWood_heavy_000 by Kenney (kenney.nl) (CC0) (https://kenney.nl/assets/impact-sounds) [Used in: S10; S17]
+- impactWood_heavy_001 by Kenney (kenney.nl) (CC0) (https://kenney.nl/assets/impact-sounds) [Used in: S17]
+- impactWood_heavy_002 by Kenney (kenney.nl) (CC0) (https://kenney.nl/assets/impact-sounds) [Used in: S17]
+- "TAIKO DRUM 001.wav" by sandyrb is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/. (https://freesound.org/people/sandyrb/sounds/82712) [Used in: S16]
+- "fire crackles" by florianreichelt is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. (https://freesound.org/people/florianreichelt/sounds/563766) [Used in: S16; S17; S18; S19]
+- "Fire - Effects - Swooshes - Bursts, evolving" by GregorQuendel is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/. (https://freesound.org/people/GregorQuendel/sounds/421879) [Used in: S18]
+- "Stream.wav" by sterferny is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. (https://freesound.org/people/sterferny/sounds/382322) [Used in: S01-S15; S16-S23]
+- "Underwater (small river).mp3" by melarancida is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. (https://freesound.org/people/melarancida/sounds/48408) [Used in: S01-S15]
+
+Typography (SIL Open Font License 1.1):
+- EB Garamond by Georg Duffner & Octavio Pardo — OFL-1.1 (https://fonts.google.com/specimen/EB+Garamond)
+- IBM Plex Mono by Mike Abbink / Bold Monday (IBM) — OFL-1.1 (https://fonts.google.com/specimen/IBM+Plex+Mono)
+- Be Vietnam Pro by Gabriel Lam / Tony Le / Vietanh Nguyen — OFL-1.1 (https://fonts.google.com/specimen/Be+Vietnam+Pro)
