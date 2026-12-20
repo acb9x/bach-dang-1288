@@ -6,17 +6,17 @@ Method: this chat coordinates and builds what it holds the context for; a fresh 
 
 ## Resume here
 <!-- Updated at every gate and before every handoff. A new chat starts with "STATE.md'den devam et" / "Continue from STATE.md". -->
-- **Phase:** 2 Roadmap (STOP — waiting for user OK)
-- **Pace:** pending (asked with Step 3 script gate)
-- **Approved gates:** Step 1 Interview
+- **Phase:** 3 Script (STOP — waiting for user OK on SCRIPT.md + Thesis line + Pace)
+- **Pace:** pending (asked right now with Step 3 script gate)
+- **Approved gates:** Step 1 Interview, Step 2 Roadmap
 - **Open notes:** none (notes/round-N.md)
-- **Next action:** Wait for user OK on ROADMAP.md (120 s, 16 shots, 4 chapters, Bản D @sarpstar dark documentary style), then proceed to Step 3 Script (SCRIPT.md + shots.json + cold read).
-- **Budget so far:** ~0.12 of the Balanced ceiling (~5%)
+- **Next action:** Wait for user approval of SCRIPT.md (v2, 160/160 words, cold-read fixed), thesis wording pick, and Pace (through vs steps); then generate validated shots.json and start Step 4 Style frame.
+- **Budget so far:** ~0.18 of the Balanced ceiling (~7%)
 
 ## Now
-- **Step:** 2 Roadmap
-- **Gate:** waiting for user OK on ROADMAP.md
-- **Next step:** Step 3 Script & shots.json after Roadmap approval
+- **Step:** 3 Script
+- **Gate:** waiting for user OK on SCRIPT.md + thesis wording + Pace
+- **Next step:** Lock SCRIPT.md, write & validate shots.json, proceed to Step 4 Style Frame
 - **Waiting for:** user
 - **Profile:** balanced
 - **Purpose:** cinematic (`/home/antigravity/sarpstar/cinecode/references/purpose-cinematic.md`)
@@ -27,7 +27,7 @@ Method: this chat coordinates and builds what it holds the context for; a fresh 
 - **Music:** own: user will provide track later (user)
 - **Type:** pending step 4b (base candidate: EB Garamond + IBM Plex Mono + Be Vietnam Pro)
 - **Subtitles:** off
-- **Last output:** ROADMAP.md + research/facts.md + render_colab_t4.ipynb (GitHub: https://github.com/acb9x/bach-dang-1288)
+- **Last output:** SCRIPT.md (v2, 160/160 words, cold-read audited in review/script-cold.md)
 - **Disk free at last check:** 85 GB, 2026-12-20
 
 ## Running jobs
@@ -38,8 +38,8 @@ Method: this chat coordinates and builds what it holds the context for; a fresh 
 | Step | Gate | Result | Date | Note |
 |---|---|---|---|---|
 | 1 | interview answered / defaults accepted | PASS | 2026-12-20 | Bản D (@sarpstar), 2 min 16:9, VN VO, under-pressure, Colab T4 via GitHub |
-| 2 | roadmap approved | waiting | 2026-12-20 | 16 shots, 4 chapters, verified research/facts.md |
-| 3 | script and text approved | | | |
+| 2 | roadmap approved | PASS | 2026-12-20 | Approved by user; 16 shots, 4 chapters, verified research/facts.md |
+| 3 | script and text approved | waiting | 2026-12-20 | v2 160/160 words, 0 dashes/tells, cold-read gaps fixed |
 | 4 | style frame approved, finishing chosen | | | |
 | 4b | type pairing picked | | | |
 | 5 | animatic approved | | | |
