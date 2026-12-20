@@ -6,28 +6,30 @@ Method: this chat coordinates and builds what it holds the context for; a fresh 
 
 ## Resume here
 <!-- Updated at every gate and before every handoff. A new chat starts with "STATE.md'den devam et" / "Continue from STATE.md". -->
-- **Phase:** 5 Animatic & Sound (STOPPED under `Pace: through` ONLY for mandatory human-ear picks: Voice + Music)
-- **Pace:** through (auto-selected ★ for Step 4 Style Frame, Step 4b Type, Step 5 Animatic; pausing only for voice & music picks before final Colab T4 render)
-- **Approved gates:** Step 1 Interview, Step 2 Roadmap, Step 3 Script & `shots.json` (locked), Step 4 Style Frame (`review/style-v3.png`, auto-★), Step 4b Type (`EB Garamond + IBM Plex Mono + Be Vietnam Pro`, auto-★)
+- **Phase:** 6 Render & Final Delivery (Audio master `-14 LUFS` & 23-shot deterministic WebGL2 engine synced to GitHub `acb9x/bach-dang-1288` for 1-click Google Colab NVIDIA T4 1080p render!)
+- **Pace:** through (all gates passed; voice & music chosen by user by ear)
+- **Approved gates:** Step 1 Interview, Step 2 Roadmap, Step 3 Script & `shots.json`, Step 4 Style Frame (`style-v3.png`), Step 4b Type, Step 5 Animatic + Voice (`Charon`, `close/room`) + Music (`The Reveal` — Kevin MacLeod, CC-BY 3.0)
 - **Open notes:** none
-- **Next action:** Get user's mandatory human-ear choices on (1) Vietnamese Voice (connect `GEMINI_API_KEY` for 2–3 audition takes, upload own recording, or render draft with subtitles first), (2) Music (upload own track or audition CC tracks), and (3) optional Finishing toggles (currently `off` default). Then lock audio mix (`-14 LUFS`), push to GitHub, and render 1080p MP4 on Google Colab T4!
-- **Budget so far:** ~0.40 of the Balanced ceiling
+- **Next action:** User listens to full 120s soundtrack master on headphones + phone speaker and clicks 1-click Google Colab T4 notebook (`render_colab_t4.ipynb`) to render `Bach-Dang-1288.mp4` (`1920x1080`, 24 fps, `-14 LUFS`, 256k AAC). Apply any user notes round on specific shots or audio tweaks if requested.
+- **Budget so far:** ~0.58 of the Balanced ceiling
 
 ## Now
-- **Step:** 5 Animatic & Sound (waiting for mandatory Voice & Music picks)
-- **Gate:** Voice & Music human-ear picks before Step 6 Colab T4 render
-- **Next step:** Audition/ingest Voice + Music -> rebuild `audio/mix-master.wav` (`-14 LUFS`) -> sync to GitHub -> render on Google Colab T4 -> QC & deliver
-- **Waiting for:** user (voice & music pick)
+- **Step:** 6 Final Render (Colab T4 ready)
+- **Gate:** User listening check & 1-click Colab T4 GPU render (`Bach-Dang-1288.mp4`)
+- **Next step:** Run `render_colab_t4.ipynb` on Colab T4 GPU (or adjust any shot/sound note from user)
+- **Waiting for:** user (listen check & Colab render)
 - **Profile:** balanced
 - **Purpose:** cinematic (`/home/antigravity/sarpstar/cinecode/references/purpose-cinematic.md`)
 - **Format:** 120 s (2 min), 16:9 (1920x1080), 24 fps, 2880 frames, 23 shots
-- **Medium:** Hybrid WebGL2 3D Nocturnal River Shader + Dark Nautical Cartography + Regraded Public Archives (`engine/film.html`, bit-exact deterministic; Google Colab T4 GPU via `acb9x/bach-dang-1288`)
-- **Look:** Bản D — Dark maritime documentary (`bach-dang-night` in `engine/looks.mjs`, 5/5 `direction.py compare` MATCH)
-- **Finishing:** none (default off; user can enable `print tone`, `gate weave` before final Colab render)
-- **Music:** own: user will provide track later (or request CC audition)
-- **Type:** EB Garamond (display/quotes) + IBM Plex Mono (telemetry/labels) + Be Vietnam Pro (optional subs), local OFL-1.1 woff2
-- **Subtitles:** optional (`?subs=1` toggle in `engine/film.html` and `render_colab_t4.ipynb`)
-- **Last output:** `engine/film.html` (deterministic PASS), `review/style-v3.png` (1080p, 5/5 MATCH), `review/key-stills.jpg` (23 shots), `audio/build_sfx.py` (`audio/sfx-bed.wav` with 1.8 s silence at `74.7–76.5 s` + war drum at `76.5 s`), `renders/animatic-v1.mp4`, updated `render_colab_t4.ipynb`
+- **Medium:** Hybrid WebGL2 3D Nocturnal River Shader + Dark Nautical Cartography + Regraded Public Archives (`engine/film.html`, bit-exact deterministic)
+- **Look:** Bản D — Dark maritime documentary (`bach-dang-night`, 5/5 `direction.py compare` MATCH)
+- **Finishing:** none (default off; toggleable in Colab notebook: `PRINT_TONE`, `GATE_WEAVE_PX`, `SUBTITLES`)
+- **Voice:** Gemini TTS `Charon` (23 lines, `close/room` via `voice_treat.py`, lossless `audio/vo-final.flac`)
+- **Music:** Kevin MacLeod — *The Reveal* (CC-BY 3.0, Wikimedia Commons, sidechain-ducked, silent at `74.5–76.8 s`)
+- **Sound Identity:** *Dưới áp lực con nước* (`under-pressure`, 1.8 s silence at `74.7–76.5 s`, crisp war drum at `76.5 s`, wood impacts at `S17`, fire-raft roar at `S18`)
+- **Type:** EB Garamond + IBM Plex Mono + Be Vietnam Pro (local OFL-1.1 Vietnamese subsets)
+- **Subtitles:** off by default (`SUBTITLES = False` in Colab; 1-click toggleable)
+- **Last output:** `audio/vo-final.flac`, `audio/mix-master.wav` (`-14 LUFS`), `renders/animatic-v2.mp4`, `Bach-Dang-1288-credits.txt`, synced `render_colab_t4.ipynb` on `acb9x/bach-dang-1288`
 - **Disk free at last check:** 85 GB, 2026-12-20
 
 ## Running jobs
@@ -41,34 +43,16 @@ Method: this chat coordinates and builds what it holds the context for; a fresh 
 | 2 | roadmap approved | PASS | 2026-12-20 | Approved by user; verified `research/facts.md` + museum archives |
 | 3 | script and text approved | PASS | 2026-12-20 | Locked v2 `SCRIPT.md` (160/160 words), Thesis A ★, `Pace: through`; 23-shot `shots.json` 0 errors/0 warnings |
 | 4 | style frame approved, finishing chosen | PASS (★ through) | 2026-12-20 | `review/style-v3.png` (S16 climax) 5/5 `direction.py` MATCH, deterministic PASS, finishing default off |
-| 4b | type pairing picked | PASS (★ through) | 2026-12-20 | `EB Garamond` + `IBM Plex Mono` + `Be Vietnam Pro` (local OFL-1.1 Vietnamese subsets) |
-| 5 | animatic & sound | waiting (voice/music) | 2026-12-20 | 23 key stills, `animatic-v1.mp4`, & `sfx-bed.wav` ready; paused for mandatory human-ear Voice & Music picks |
-| 6a | draft cut approved | | | Ready for 1-click Colab T4 GPU render |
-| 6 | final delivered | | | |
+| 4b | type pairing picked | PASS (★ through) | 2026-12-20 | `EB Garamond` + `IBM Plex Mono` + `Be Vietnam Pro` (local OFL-1.1) |
+| 5 | animatic, voice & music approved | PASS | 2026-12-20 | User picked Voice 1 (`Charon` + `close/room`) & Music 1 (`The Reveal`, Kevin MacLeod CC-BY 3.0); `-14 LUFS` master verified |
+| 6a | draft / animatic v2 with full audio | PASS | 2026-12-20 | `renders/animatic-v2.mp4` + full `-14 LUFS` soundtrack preview delivered |
+| 6 | final 1080p GPU render | ready on Colab T4 | 2026-12-20 | 1-click `render_colab_t4.ipynb` synced on `acb9x/bach-dang-1288` |
 
 ## Decisions
 | Date | Decision | Why | Who |
 |---|---|---|---|
-| 2026-12-20 | Film mode + Cinematic + Own music later | Long/multi-chapter historical documentary with archive research | user |
+| 2026-12-20 | Film mode + Cinematic + Bản D (@sarpstar dark documentary) | Prestige YouTube Vietnamese historical documentary | user (★) |
 | 2026-12-20 | Title: `BẠCH ĐẰNG · 1288`, Thesis A ★ (`Gỗ lim vót nhọn, chờ con nước.`) | Resolved night/day contradiction; matches Yên Giang archaeology | user (★) |
-| 2026-12-20 | `Pace: through` | Auto-select ★ for style frame, type, animatic; pause only for mandatory human-ear voice & music picks | user |
-| 2026-12-20 | Hybrid WebGL2 + Canvas2D engine (`engine/film.html`) | Bit-exact deterministic, works fast on Colab T4 GPU with zero external CDN dependencies | agent (★) |
-| 2026-12-20 | Sync via GitHub `acb9x/bach-dang-1288` -> `render_colab_t4.ipynb` | 1-click Colab git clone + T4 render + `-14 LUFS` audio mux | user (★) |
-
-## Notes rounds
-Verbatim notes and the per-shot split live in `notes/round-N.md`.
-
-| Round | File | Shots touched | Unchanged | Status |
-|---|---|---|---|---|
-
-## Agent tasks
-| Task | Calls | Brief (files read) | Output file | Result |
-|---|---|---|---|---|
-| Cold Script Reviewer | 1 | `SCRIPT.md`, `ROADMAP.md`, `research/facts.md` | `review/script-cold.md` | Caught 4 red items -> all fixed in v2 |
-
-## Versions
-| Version | File | What changed | Snapshot |
-|---|---|---|---|
-| style-v1 | `review/style-v1.png` | First 23-shot build | local |
-| style-v2 | `review/style-v2.png` | Organic karst ridges, feathered museum photos, unified S15 panel, fixed S21 seam, bit-exact font preload determinism | local |
-| style-v3 | `review/style-v3.png` | Waterline clipping & submerged reflections on all stakes, deeper nocturnal contrast (5/5 `direction.py` MATCH) | pending git push |
+| 2026-12-20 | `Pace: through` | Auto-select ★ for visual gates; human-ear pick on voice & music | user |
+| 2026-12-20 | Voice 1 (`Charon` · `close/room`) + Music 1 (`The Reveal` · Kevin MacLeod) | Auditioned by ear in chat; matches `@sarpstar` dark documentary tone | user (★) |
+| 2026-12-20 | Sync lossless `audio/vo-final.flac` + `assets/music/*` + `assets/sound/*` -> Colab T4 | 1-click Google Colab T4 1080p render + `-14 LUFS` master mux | user (★) |

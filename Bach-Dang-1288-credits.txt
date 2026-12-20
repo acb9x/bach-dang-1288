@@ -1,6 +1,12 @@
 BẠCH ĐẰNG · 1288 — Credits & Open-License Attributions
 ======================================================
 
+Music:
+- "The Reveal (ISRC USUAN1100047).mp3" by Kevin MacLeod, Wikimedia Commons, CC BY (https://commons.wikimedia.org/wiki/File:The_Reveal_(ISRC_USUAN1100047).mp3) [Used in: S01-S15; S16-S23]
+
+Narration (AI Voice):
+- Narration synthesized with Google Gemini 3.8 Flash TTS (Charon), studio-treated (close/room) (https://aistudio.google.com/docs/speech-generation)
+
 Visual Archives & Museum Plates:
 - "Halong Bay in dense fog.jpg" by Vyacheslav Argenberg, Wikimedia Commons, CC BY (https://commons.wikimedia.org/wiki/File:Halong_Bay_in_dense_fog.jpg) [Used in: S02; S21]
 - "The Battle of Tsukushi, from the Earlier Chronicle of Grand Pacification (Zen Ta" by Utagawa Sadahide, The Metropolitan Museum of Art, CC0 (https://www.metmuseum.org/art/collection/search/893331) [Used in: S08]

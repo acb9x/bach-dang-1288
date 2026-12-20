@@ -925,7 +925,7 @@ function renderShot(g, sh, lt, u) {
     g.restore();
     g.strokeStyle = 'rgba(224, 154, 82, 0.42)'; g.lineWidth = 1.6 * S; g.strokeRect(px, py, pw, ph);
     g.font = `400 ${14 * S}px "IBM Plex Mono", monospace`; g.fillStyle = 'rgba(218, 212, 200, 0.78)';
-    trackedText(g, 'THE METROPOLITAN MUSEUM OF ART · CC0 PUBLIC DOMAIN', px + 18 * S, py + ph - 16 * S, 1.8 * S, 'left');
+    trackedText(g, 'BẢN KHẮC HẢI CHIẾN Á ĐÔNG · BẢO TÀNG MET', px + 18 * S, py + ph - 16 * S, 1.8 * S, 'left');
     drawVignette(g, 0.66);
     drawCornerLabel(g, sh.txt, 'QUY MÔ THỦY QUÂN NHÀ NGUYÊN', smoothstep((lt - 0.3) / 0.5));
   }
@@ -1084,7 +1084,7 @@ function renderShot(g, sh, lt, u) {
       mask.addColorStop(0.64, 'rgba(7, 10, 15, 0.78)');
       mask.addColorStop(1, 'rgba(6, 9, 13, 0.98)');
       g.fillStyle = mask; g.fillRect(0, 0, W, H);
-      drawCornerLabel(g, sh.txt, 'BẢO TÀNG LỊCH SỬ QUỐC GIA · PUBLIC DOMAIN', smoothstep((lt - 0.25) / 0.5));
+      drawCornerLabel(g, sh.txt, 'BẢO TÀNG LỊCH SỬ QUỐC GIA · HÀ NỘI', smoothstep((lt - 0.25) / 0.5));
     } else {
       // S12 THESIS LINE: Extreme close-up crane up along the carved lim-wood tip + luminous serif statement
       const sc = 2.05;

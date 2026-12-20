@@ -2,118 +2,141 @@
   "lines": [
     {
       "id": "VO01",
-      "start": "0:01.0",
-      "text": "Bạch Đằng, tháng tư năm 1288."
+      "start": "0:00.8",
+      "text": "Bạch Đằng, tháng tư năm 1288.",
+      "style": "calm, low, deliberate Vietnamese historical documentary narrator, opening intrigue, clear Northern Vietnamese pronunciation"
     },
     {
       "id": "VO02",
-      "start": "0:05.5",
-      "text": "Năm trăm chiến thuyền Nguyên ra biển."
+      "start": "0:04.8",
+      "text": "Năm trăm chiến thuyền Nguyên ra biển.",
+      "style": "measured, steady documentary narrator, quiet sense of vast scale"
     },
     {
       "id": "VO03",
-      "start": "0:09.2",
-      "text": "Tới chiều, cả hạm đội biến mất."
+      "start": "0:08.7",
+      "text": "Tới chiều, cả hạm đội biến mất.",
+      "style": "low, restrained suspense, slight downward gravity on the last two words"
     },
     {
       "id": "VO04",
-      "start": "0:12.6",
-      "text": "Bia tướng Nguyên Lý Thiên Hựu chép:"
+      "start": "0:12.4",
+      "text": "Bia tướng Nguyên Lý Thiên Hựu chép:",
+      "style": "neutral, observant, archival documentary tone, leading into a historical quotation"
     },
     {
       "id": "VO05",
       "start": "0:19.0",
-      "text": "Thuyền lương Nguyên cháy ở Vân Đồn."
+      "text": "Thuyền lương Nguyên cháy ở Vân Đồn.",
+      "style": "clear, analytical historical documentary tone, steady pace"
     },
     {
       "id": "VO06",
-      "start": "0:26.5",
-      "text": "Tướng Ô Mã Nhi rút qua Bạch Đằng."
+      "start": "0:26.3",
+      "text": "Tướng Ô Mã Nhi rút qua Bạch Đằng.",
+      "style": "calm, factual documentary narration, steady and unhurried"
     },
     {
       "id": "VO07",
-      "start": "0:30.2",
-      "text": "Quân Nguyên từng qua đây hai lần."
+      "start": "0:30.7",
+      "text": "Quân Nguyên từng qua đây hai lần.",
+      "style": "matter-of-fact, slightly open inflection, setting up a misconception"
     },
     {
       "id": "VO08",
-      "start": "0:35.2",
-      "text": "Hai lần an toàn khiến họ chủ quan."
+      "start": "0:35.0",
+      "text": "Hai lần an toàn khiến họ chủ quan.",
+      "style": "quiet, understated irony, calm documentary gravity"
     },
     {
       "id": "VO09",
-      "start": "0:41.2",
-      "text": "Thuyền lớn nhà Nguyên ăn nước sâu."
+      "start": "0:41.0",
+      "text": "Thuyền lớn nhà Nguyên ăn nước sâu.",
+      "style": "precise, analytical tone, highlighting a crucial physical detail"
     },
     {
       "id": "VO10",
-      "start": "0:47.5",
-      "text": "Quân Trần giấu cọc dưới triều cao."
+      "start": "0:47.0",
+      "text": "Quân Trần giấu cọc dưới triều cao.",
+      "style": "lower pitch, hushed strategic tension, revealing a hidden trap"
     },
     {
       "id": "VO11",
-      "start": "0:55.0",
-      "text": "Hiện vật Yên Giang còn đến nay:"
+      "start": "0:53.8",
+      "text": "Hiện vật Yên Giang còn đến nay:",
+      "style": "quiet reverence, museum archive narrator introducing real physical evidence"
     },
     {
       "id": "VO12",
-      "start": "0:58.5",
-      "text": "Gỗ lim vót nhọn, chờ con nước."
+      "start": "0:57.8",
+      "text": "Gỗ lim vót nhọn, chờ con nước.",
+      "style": "deep, slow, resonant centerpiece statement, quiet awe and weight"
     },
     {
       "id": "VO13",
-      "start": "1:03.2",
-      "text": "Quân Đại Việt phục kín hai bờ."
+      "start": "1:02.8",
+      "text": "Quân Đại Việt phục kín hai bờ.",
+      "style": "tight, controlled suspense, steady documentary cadence"
     },
     {
       "id": "VO14",
-      "start": "1:07.0",
-      "text": "Tướng Nguyễn Khoái chặn cửa biển."
+      "start": "1:07.2",
+      "text": "Tướng Nguyễn Khoái chặn cửa biển.",
+      "style": "firm, decisive, tightening pace as the trap closes"
     },
     {
       "id": "VO15",
-      "start": "1:11.0",
-      "text": "Sáng giờ Mão, nước triều rút mạnh."
+      "start": "1:10.7",
+      "text": "Sáng giờ Mão, nước triều rút mạnh.",
+      "style": "quiet, taut, slightly faster hushed anticipation right before silence"
     },
     {
       "id": "VO16",
       "start": "1:17.2",
-      "text": "Nước tụt sâu. Cọc chặn kín luồng."
+      "text": "Nước tụt sâu. Cọc chặn kín luồng.",
+      "style": "crisp, firm, authoritative documentary climax, clear separation between the two short sentences"
     },
     {
       "id": "VO17",
-      "start": "1:23.5",
-      "text": "Thuyền lớn mắc cạn giữa bãi cọc."
+      "start": "1:21.8",
+      "text": "Thuyền lớn mắc cạn giữa bãi cọc.",
+      "style": "tense, vivid, grounded documentary urgency without shouting"
     },
     {
       "id": "VO18",
-      "start": "1:27.5",
-      "text": "Bè hỏa công lao vào hạm đội."
+      "start": "1:26.6",
+      "text": "Bè hỏa công lao vào hạm đội.",
+      "style": "intense, dramatic yet controlled documentary delivery"
     },
     {
       "id": "VO19",
-      "start": "1:33.2",
-      "text": "Nguyên sử chép đánh tới giờ Dậu."
+      "start": "1:32.3",
+      "text": "Nguyên sử chép đánh tới giờ Dậu.",
+      "style": "cooling back down, sober archival witness tone"
     },
     {
       "id": "VO20",
-      "start": "1:37.0",
-      "text": "Hơn bốn trăm thuyền bị bắt giữ."
+      "start": "1:36.4",
+      "text": "Hơn bốn trăm thuyền bị bắt giữ.",
+      "style": "clear, weighty historical fact, measured gravitas"
     },
     {
       "id": "VO21",
-      "start": "1:41.8",
-      "text": "Tướng Ô Mã Nhi bị bắt sống."
+      "start": "1:40.4",
+      "text": "Tướng Ô Mã Nhi bị bắt sống.",
+      "style": "calm, definitive historical conclusion"
     },
     {
       "id": "VO22",
-      "start": "1:45.4",
-      "text": "Nhà Nguyên không quay lại nữa."
+      "start": "1:44.4",
+      "text": "Nhà Nguyên không quay lại nữa.",
+      "style": "quiet finality, soft breath before the closing stillness"
     },
     {
       "id": "VO23",
-      "start": "1:50.5",
-      "text": "Bảy thế kỷ, gỗ lim vẫn còn."
+      "start": "1:49.5",
+      "text": "Bảy thế kỷ, gỗ lim vẫn còn.",
+      "style": "slow, deeply reflective, serene closing documentary cadence"
     }
   ]
 }

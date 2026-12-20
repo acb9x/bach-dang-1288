@@ -1,0 +1,62 @@
+{
+ "query": "cello dark orchestral",
+ "type": "sound",
+ "results": [
+  {
+   "source": "wikimedia",
+   "id": "64750714",
+   "title": "An Upsetting Theme (ISRC USUAN1100333).mp3",
+   "creator": "Kevin MacLeod",
+   "licence": "cc-by",
+   "page": "https://commons.wikimedia.org/wiki/File:An_Upsetting_Theme_(ISRC_USUAN1100333).mp3",
+   "file": "https://upload.wikimedia.org/wikipedia/commons/a/a7/An_Upsetting_Theme_%28ISRC_USUAN1100333%29.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumb": null,
+   "type": "sound",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "licence_name": "CC BY 3.0",
+   "n": 1
+  },
+  {
+   "source": "wikimedia",
+   "id": "64757090",
+   "title": "The Reveal (ISRC USUAN1100047).mp3",
+   "creator": "Kevin MacLeod",
+   "licence": "cc-by",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Reveal_(ISRC_USUAN1100047).mp3",
+   "file": "https://upload.wikimedia.org/wikipedia/commons/7/76/The_Reveal_%28ISRC_USUAN1100047%29.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumb": null,
+   "type": "sound",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "licence_name": "CC BY 3.0",
+   "n": 2
+  },
+  {
+   "source": "wikimedia",
+   "id": "64729111",
+   "title": "Aggressor (ISRC USUAN1700051).mp3",
+   "creator": "Kevin MacLeod",
+   "licence": "cc-by",
+   "page": "https://commons.wikimedia.org/wiki/File:Aggressor_(ISRC_USUAN1700051).mp3",
+   "file": "https://upload.wikimedia.org/wikipedia/commons/4/43/Aggressor_%28ISRC_USUAN1700051%29.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumb": null,
+   "type": "sound",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "licence_name": "CC BY 3.0",
+   "n": 3
+  },
+  {
+   "source": "wikimedia",
+   "id": "64753642",
+   "title": "Guess Who (ISRC USUAN1100214).mp3",
+   "creator": "Kevin MacLeod",
+   "licence": "cc-by",
+   "page": "https://commons.wikimedia.org/wiki/File:Guess_Who_(ISRC_USUAN1100214).mp3",
+   "file": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Guess_Who_%28ISRC_USUAN1100214%29.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumb": null,
+   "type": "sound",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "licence_name": "CC BY 3.0",
+   "n": 4
+  }
+ ]
+}

@@ -31,4 +31,8 @@ fonts/
 !assets/archive/*
 !assets/sound/
 !assets/sound/*
+!assets/music/
+!assets/music/*
+!audio/vo-final.flac
+
 
