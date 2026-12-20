@@ -1,69 +1,87 @@
-# Roadmap: <working title>
+# Roadmap: Đêm Bạch Đằng 1288
 
-Status: DRAFT / APPROVED on <date> · Profile: <Quality / Balanced / Economy> · Format: <e.g. 30 s, 9:16, 1080x1920, 24 fps>
-
-Keep it to one screen. The user approves it (or changes lines) before the script is written.
+Status: DRAFT · Profile: Balanced · Format: 120 s (2 min), 16:9 (1920x1080), 24 fps · Render: Google Colab T4 GPU (`acb9x/bach-dang-1288`)
 
 ## 1. Concept
-- **Logline:** <one sentence: who or what · the change · what is at stake>
-- **The turn** (when the story has one): Before: <…> / After: <…>
-- **Ending:** <the last image or line, and what it leaves>
-- **How code shows it:** <the medium and the renderer, and how the subject is on screen at the key beats>
-- **Specificity / world test** (references/writing.md §12): <Ad & product: 8-12 subject-only facts, the one-sentence concept, the competitor swap · Cinematic: imagery and sound from this story's own world>
+- **Logline:** Vào mùa xuân năm 1288, khi hạm đội hơn bốn trăm chiến thuyền Nguyên Mông tiến ra cửa biển Bạch Đằng trong sương sớm, con nước thủy triều rút xuống biến lòng sông phẳng lặng thành một pháo đài cọc gỗ lim khóa chặt toàn bộ đạo thủy quân của đế chế lớn nhất thế giới.
+- **The turn:** Before: Hạm đội Nguyên Mông khổng lồ băng qua con sông họ từng đi qua an toàn hai lần trước đó, tưởng đường ra biển đã mở. / After: Khi mực nước tụt xuống hơn hai mét từ giờ Mão sang giờ Dậu, lòng sông vô hình hóa thành trận địa cọc ngầm và hỏa công, đánh sập toàn bộ thủy quân của Ô Mã Nhi.
+- **Ending:** Trở lại đúng chiếc cọc gỗ lim đầu phim nhưng nay đứng lặng giữa lớp bùn và sương sớm sau khi triều rút hẳn, chuyển hòa chậm sang tư liệu hiện vật cọc Yên Giang thật còn tồn tại sau hơn bảy thế kỷ; giữ hình 4,5 giây trong tiếng nước rút nhỏ dần.
+- **How code shows it:** Kết hợp 3D `three.js` + `postprocessing` (mặt nước đêm phản chiếu, sương mù cửa sông, ánh lửa bè hỏa công, hạt phim & bloom, render bằng GPU Colab T4), hải đồ vector nền tối (`D1` — đường bờ biển, đường hành trình nét đứt, tam giác phục kích phát sáng, biểu đồ triều rút) và ảnh/tranh tư liệu mở chỉnh màu đêm 2.5D parallax (`D2` — ảnh núi đá vôi sương mù Hạ Long Wikimedia CC-BY, tranh hải chiến cổ Met CC0, ảnh hiện vật cọc Bạch Đằng thật). Chủ thể thật luôn ở trên màn hình qua nước, cọc, hải đồ, thuyền chiến và sử liệu; không vẽ cận mặt người tả thực.
+- **Specificity / world test (`writing.md` §12, light world test):** Mọi chất liệu hình ảnh và âm thanh đều thuộc riêng thế giới cửa sông Bạch Đằng tháng 4/1288: núi đá vôi sương mù vịnh Hạ Long, gỗ lim/táu vót nhọn cắm nghiêng dưới bùn, xích sắt lòng sâu, biên độ thủy triều cửa sông Nam Triệu, lời chép thật trong *Nguyên sử* (truyện Phàn Tiếp) và *Bia Lý Thiên Hựu*, tiếng gỗ thuyền kẽo kẹt dưới áp lực nước và một nhịp trống lệnh đơn độc.
 
-**Tempo:** <energetic ~4 s · standard ~6 s · contemplative 8–12 s per shot: the ★ from this story, and why> · average shot <s> · shots <n> · BPM <n> (references/craft.md §0; the user can change it in plain words)
+**Tempo:** Contemplative-editorial ~7,5 s/cảnh (kiểu phim tài liệu LEMMiNO / `@sarpstar`, giãn chậm ở các cảnh tạo không khí và co nhanh 3–4 s ở nhịp bẫy sập) · average shot 7,5 s · **16 shots** (chia 4 chương ngầm) · BPM ~68 (căn theo nhịp nhạc nền anh cung cấp sau).
 
-## 2. Shots (count by length: references/craft.md §0; over 60 s, grouped by chapter, and over 3 min by act, with one row per key shot here and the full list in shots.json)
-| # | Time | Type (craft.md §3) | What we see | Action (what the subject does) | Camera (size · lens · move) | Read (what the viewer gets) | Sound |
+## 2. Shots (120 s · 4 chapters · 16 shots)
+
+| # | Time | Type (`craft.md` §3) | What we see | Action (what the subject does) | Camera (size · lens · move) | Read (what the viewer gets) | Sound |
 |---|---|---|---|---|---|---|---|
-| S01 | 0:00-0:03 | <start · build · turn…> | | from frame 1 | moving with the action | | starts on frame 1 |
-| S02 | | | | | | | |
+| **Chương 0 · Mở đầu lạnh (Cold Open, 0:00–0:18)** | | | | | | | |
+| S01 | 0:00–0:05 | start / hook | Cận cảnh 3D mặt nước đêm đen đặc trên sông Bạch Đằng rút chậm qua đầu một chiếc cọc gỗ lim ướt sũng | Dòng nước chảy xiết và tụt dần để lộ mũi cọc gỗ nhọn ngay từ khung hình 1 | Close · 50 mm · dolly in chậm 5 s theo mực nước tụt | Vũ khí ẩn dưới mặt nước — mở câu hỏi ngay giây đầu | Tiếng nước nén trầm dưới mặt sông + gỗ kẽo kẹt từ khung hình 1 |
+| S02 | 0:05–0:12 | build | Biển sương đêm thật (ảnh Hạ Long chỉnh màu đêm) với bóng hạm đội thuyền chiến mờ dần tiến ra từ màn sương, ánh đèn lồng hổ phách hắt lên sóng | Ba chiến thuyền trôi chậm từ trái sang phải, gợn nước phản chiếu ánh lửa li ti | Wide · 24 mm · truck phải rất chậm 7 s | Quy mô hạm đội Nguyên Mông giữa sương mù trước bình minh | Nền gió sông trầm + lời thuyết minh mở đầu (≤ 2 s) |
+| S03 | 0:12–0:18 | build | Thẻ trích sử liệu tối giản trên nền biển tối: lời chép trên *Bia Lý Thiên Hựu* ("Đến lúc nước triều rút, thuyền không tiến được...") rồi mở tiêu đề *ĐÊM BẠCH ĐẰNG · 1288* | Chữ serif sáng dần bằng optical bloom, dòng gạch mảnh quét ngang | Medium · 35 mm · hold nhẹ kèm drift 0,5% | Câu hỏi lớn của phim: vì sao hạm đội bất bại lại đứng chết trân? | Nhạc nền trầm vào nhẹ; gạch ngang khẽ bật tiếng kim loại mảnh |
+| **Chương I · Con Đường Rút Lui (0:18–0:46)** | | | | | | | |
+| S04 | 0:18–0:26 | travel | Hải đồ vector nền tối vùng Đông Bắc Đại Việt (`D1`): Thăng Long → Vân Đồn → cửa sông Bạch Đằng | Đường nét đứt đỏ/hổ phách vẽ tuyến lương thực Trương Văn Hổ bị cắt đứt tại Vân Đồn (tâm radar chớp tắt) | Overhead · 24 mm · push-in từ toàn vùng vào cửa sông 8 s | Lý do sống còn buộc Ô Mã Nhi phải rút quân ra biển | Tiếng bút chì/radar định vị nhẹ, nền áp lực nước giữ thấp |
+| S05 | 0:26–0:34 | build | Cận cảnh bản đồ luồng sông Bạch Đằng với mốc thời gian `1284` và `1287` mờ hiện trên dòng chảy | Hai vệt mũi tên xám lướt qua sông dễ dàng, rồi chuyển sang vệt sáng `1288` tiến vào | Medium overhead · 35 mm · pan dọc theo khúc uốn sông 8 s | Sự chủ quan chí mạng: quân Nguyên từng qua đây an toàn hai lần | Tiếng mái chèo đều nhịp, tăng cảm giác tự tin giả tạo |
+| S06 | 0:34–0:40 | build | Bản in tư liệu hải chiến Á Đông (Met CC0) chỉnh màu đêm trượt 2.5D parallax trong khung mảnh, nhãn `Ô MÃ NHI · ~500 CHIẾN THUYỀN` | Lớp tiền cảnh thuyền và lớp khói tách độ sâu trôi ngược chiều | Medium · 50 mm · dolly in nhẹ 6 s | Sức mạnh áp đảo của đạo thủy quân Nguyên Mông | Tiếng buồm căng gió + tiếng thân tàu gỗ rền trầm |
+| S07 | 0:40–0:46 | change | Biểu đồ so sánh mực nước mớn tàu tối giản nền tối: thuyền nhẹ Đại Việt vs đại chiến thuyền đáy sâu của nhà Nguyên | Hai đường cắt mực nước hiện rõ độ chênh đáy thuyền — điểm yếu chí tử lộ diện | Graphic close · 35 mm · punch-in mượt 6 s | Điểm mấu chốt chiến thuật: thuyền lớn cần nước sâu | Tiếng hạ trầm sub-bass gọn khi đường mớn nước chạm đáy |
+| **Chương II · Trận Địa Dưới Lòng Sông (0:46–1:16)** | | | | | | | |
+| S08 | 0:46–0:54 | build | Mặt cắt tối giản đáy sông Bạch Đằng trong bóng đêm (`D1` cutaway): hàng cọc gỗ lim/táu vót nhọn cắm nghiêng + đường xích sắt ở luồng sâu | Từng thân cọc dựng lên theo góc nghiêng dưới bùn, nước triều cao phủ kín phía trên làm chúng biến mất hoàn toàn | Cross-section · 35 mm · tilt xuống dưới mặt nước 8 s | Cách Trần Hưng Đạo giấu cả một trận địa bằng gỗ lim cứng | Tiếng búa gỗ đóng cọc trầm bị nước làm nghẹt (`under-pressure`) |
+| S09 | 0:54–1:02 | build | Tư liệu ảnh hiện vật cọc gỗ Bạch Đằng 1288 (Wikimedia / Bảo tàng Lịch sử Quốc gia) chỉnh màu đêm trong khung mảnh, chú thích `YÊN GIANG · GỖ LIM VÓT NHỌN` | Ánh đèn rọi chậm dọc theo thớ gỗ và mũi vót nhọn 700 năm tuổi | Close · 85 mm · pan dọc chậm từ gốc lên mũi cọc 8 s | Sự thật khảo cổ: vũ khí đánh gục đế chế là gỗ lim vót nhọn, không cần phép màu | Giảm nhạc nền, còn tiếng thớ gỗ khô và gió khe khẽ |
+| S10 | 1:02–1:10 | travel | Hải đồ chiến thuật đêm (`D1`) dựng hoàn chỉnh **Tam giác phục kích** phát sáng hổ phách: Điền Công (Trần Hưng Đạo) · Tràng Kênh · Yên Giang · Sông Giá (Hai Vua) · Nguyễn Khoái chặn hạ lưu | Ba mũi tên phục kích và vành đai bãi cọc sáng lần lượt theo nhịp kể | Overhead · 24 mm · orbit nhẹ + zoom về tâm bãi cọc 8 s | Toàn cảnh thế gọng kìm khép kín từ 3 hướng | Nhịp trống cầm canh rất khẽ bắt đầu gõ đều như đồng hồ nước |
+| S11 | 1:10–1:16 | quiet | Đồng hồ mực thủy triều hạ dần từ `+3,2m` xuống `+1,4m` bên cạnh mặt nước đêm 3D lặng như tờ, sương phủ đặc | Mặt nước 3D gợn nhẹ, đường biểu đồ tiến sát vạch đỏ `MŨI CỌC` | Close · 50 mm · hold căng thẳng 6 s | Khoảnh khắc nín thở ngay trước khi cái bẫy sập | **Khoảng lặng 1,2 giây** — cắt nhạc, chỉ còn nước chảy rì rầm |
+| **Chương III · Từ Giờ Mão Đến Giờ Dậu (1:16–1:48)** | | | | | | | |
+| S12 | 1:16–1:22 | turn | **CÚ LẬT:** Một nhịp trống lệnh xé không gian — mặt nước 3D tụt sâu, hàng loạt mũi cọc gỗ đen nhọn đồng loạt trồi lên giữa luồng sông trong ánh lửa hắt đỏ | Nước rút mạnh, đầu cọc phá vỡ mặt sóng; cánh thuyền nhẹ Đại Việt quay ngược phản công | Low wide · 24 mm · crane thấp tiến nhanh vào bãi cọc 6 s | Bẫy sập! Dòng sông đổi chủ trong vài phút | **Âm thanh đặc trưng:** 1 tiếng trống trận vang gọn, tiếp nối tiếng gỗ vỡ nứt |
+| S13 | 1:22–1:32 | journey | Toàn cảnh đêm 3D/2.5D chiến trường sông Bạch Đằng (`D2` cao trào): bè hỏa công bốc cháy trôi thẳng vào đại chiến thuyền Nguyên Mông đang nghiêng gãy trên bãi cọc, tàn lửa bay rợp màn sương | Bè lửa áp sát, lửa và khói cuộn lên hắt sáng vàng cam rực lên buồm đen và hàng cọc | Wide · 24 mm · dolly ngang bám theo bè lửa 10 s | Hỏa công + bãi cọc tạo thành đòn hủy diệt không lối thoát | Lửa cháy ràn rạt, gỗ gãy, tiếng nước sôi — nhạc nền lên cao trào nhất |
+| S14 | 1:32–1:40 | change | Hải đồ đêm `09 APR 1288 · GIỜ MÃO – GIỜ DẬU` với các điểm tàu địch tắt dần từng chấm sáng; hiện trích dẫn *Nguyên sử* (Phàn Tiếp mắc cạn) và con số `>400 CHIẾN THUYỀN` | Chấm sáng hạm đội tắt dần thành tro xám, đường rút ra cửa Nam Triệu bị gạch khóa | Overhead · 35 mm · pull-out chậm 8 s | Sự sụp đổ hoàn toàn từ chính lời ghi chép của đối phương | Tiếng trống tắt hẳn, chỉ còn dư âm trầm dài |
+| S15 | 1:40–1:48 | connection | Cảnh sương sớm chuyển sắc xám bạc thanh bình trên núi đá vôi Hạ Long (`D2`), khói tàn tan dần, nhãn `Ô MÃ NHI · PHÀN TIẾP · TÍCH LỆ CƠ — BỊ BẮT SỐNG` | Màn sương trôi ngang qua vách núi đá vôi, mặt nước lắng xuống thành mặt gương | Wide · 35 mm · dolly out chậm 8 s | Kết thúc vĩnh viễn tham vọng xâm lược Đại Việt của đế chế Nguyên Mông | Nhạc nền hạ êm về nốt dây trầm kéo dài |
+| **Kết · Dấu Tích Còn Lại (1:48–2:00)** | | | | | | | |
+| S16 | 1:48–2:00 | ending | **Callback về S01:** Chiếc cọc gỗ lim đơn độc đứng lặng trên bãi bùn khi triều đã rút cạn, ánh sáng bình minh xám bạc hắt lên thớ gỗ; câu kết vang xong ở `1:55` và khung hình giữ yên `4,5 giây` đến `2:00` cùng dòng `BẠCH ĐẰNG · 1288` | Ánh sương lướt qua đầu cọc bất động; chữ sáng nhẹ rồi giữ yên | Medium close · 50 mm · hold chậm dần về tĩnh 12 s | Dòng sông trở lại bình yên, nhưng dấu cọc gỗ lim vẫn còn đến hôm nay | Lời cuối kết ở 1:55; tiếng nước sông êm dịu ngân thêm 4,5 s rồi tắt hẳn |
 
-**Names on screen** (place, product, brand or promo pieces): <labels or lower thirds, the shots they appear in, or "none">
+**Names on screen:** Nhãn địa danh & sử liệu góc trái bằng `IBM Plex Mono` (`09 APR 1288`, `CỬA SÔNG BẠCH ĐẰNG`, `VÂN ĐỒN`, `TRÀNG KÊNH`, `BÃI CỌC YÊN GIANG`, `ĐIỀN CÔNG`, `CỬA NAM TRIỆU`, `NGUYÊN SỬ · TRUYỆN PHÀN TIẾP`, `BIA LÝ THIÊN HỰU`).
 
 ## 3. Look
-- **Base preset:** <id from starter/looks.mjs, or "custom from refs/">
-- **Changes for this film:** <palette, light, finish: only what differs from the preset>
-- **References used:** <refs/ files or links, one line each on what they teach>
+- **Base preset:** Custom dark maritime documentary (`Bản D` — phát triển từ `cinematic-realistic` + bản đo màu `research/direction/direction.json`, palette đêm hải quân `#080C11`, `#101B27`, `#273440`, ánh bạc sương `#9CB2C4`, điểm nhấn duy nhất vàng kem/đồng hổ phách `#E09A52` & `#F2E7D2`).
+- **Changes for this film:** Nâng điểm đen tối thiểu lên ~3–4% (không dùng `#000000` bệt), ánh sáng phản chiếu có vai cuộn mềm (*soft highlight roll-off*), optical bloom nhẹ cho tiêu đề serif & đường hải đồ hổ phách, hạt phim 35mm seeded và tối góc mềm (*vignette*).
+- **References used:**
+  - `assets/archive/wikimedia-86447630-halong-bay-in-dense-fog-jpg.jpg` (CC-BY): cấu trúc núi đá vôi, sương mù cửa biển và phản xạ mặt nước thật.
+  - `assets/archive/met-893331-the-battle-of-tsukushi-from-the-earlier-.jpg` (CC0): tạo hình hải chiến Á Đông và bố cục thuyền gỗ thế kỷ 13.
+  - `research/dir-c-curated` (Met/AIC CC0): ánh sáng trăng và sương đêm trên mặt biển.
 
 ## 4. Sound identity
-- **Chosen concept:** <one line>
-- **Palette:** <sources: recorded / synthesised / instruments / voice>
-- **Signature sound:** <the one sound the viewer remembers, and when it returns>
-- **Silence:** <where, how long>
-- **Voice · music:** <none / type> · <yes / no, style>
-- **Ambience per space · shared reverb:** <one bed per space · the one room every sound sits in>
-- **Arrangement (music only):** sections × parts, who plays where (`references/sound.md` §3); leads plucked or low-passed
-
-| Section | Time | <part> | <part> | <part> |
-|---|---|---|---|---|
-| | | | | |
-
-## 4b. Curiosity map (5 min and up; references/writing.md §13)
-| Question | Opens at | Paid at | How it is planted (a question or an image, never an early answer) |
-|---|---|---|---|
-| <the big one> | 0:0x | <near the end> | |
-At most two big questions open at once; each stretch answers part of one and opens a smaller one.
+- **Chosen concept:** *Dưới áp lực con nước (`under-pressure`)* — tiếng sông đêm, gió sương và thân thuyền gỗ kẽo kẹt bị nén trầm nặng nề suốt nửa đầu phim, tạo sức ép liên tục cho đến khi **1 tiếng trống trận vang trong** xé toạc khoảng lặng 1,2 giây ở giây `1:16` lúc triều rút.
+- **Palette:** Thu âm thật từ Freesound/Archive (sóng đêm, gỗ tàu kẽo kẹt, mái chèo, lửa cháy, trống da trầm) + giọng thuyết minh tiếng Việt xử lý không gian phòng tài liệu (`voice_treat.py`) + nhạc nền do anh cung cấp.
+- **Signature sound:** Nhịp **trống da trầm đơn độc** kết hợp tiếng **nước rút/gỗ rạn** — xuất hiện khẽ ở `1:02` (đếm ngược), bùng nổ sắc nét ở `1:16` (cú lật bẫy sập), và chỉ còn dư âm xa ở `1:42`.
+- **Silence:** `1:14.8–1:16.0` (1,2 giây trước khi cọc lộ diện: cắt hoàn toàn nhạc nền, chỉ còn tiếng nước chảy rất nhỏ).
+- **Voice · music:** Thuyết minh tiếng Việt (giọng trầm tài liệu, lời đầu bắt đầu trước 2 s, mỗi câu có khoảng thở cho hình tự kể; anh cung cấp file thu âm hoặc chọn giọng qua Gemini TTS sau khi chốt kịch bản) · Nhạc nền riêng do anh cung cấp (tự động nén âm lượng *-14 dB ducking* dưới giọng đọc, master tổng `-14 LUFS`).
+- **Ambience per space · shared reverb:** 3 lớp nền không gian (mặt sông đêm sương mù · dưới mặt nước nén trầm · chiến trường lửa & khói), nối chung trong một không gian vang mở nhẹ ngoài trời (*open-air estuary tail*) để mọi âm thanh nằm chung một thế giới.
 
 ## 5. Hook (first 2 s)
-<what moves on frame 1, and what sound starts with it>
+Ngay từ khung hình 1 (`0:00`), mặt nước 3D đen thẫm chảy xiết và tụt xuống dọc theo thân một chiếc cọc gỗ lim ướt sũng trong khi ống kính dolly tiến chậm sát đầu cọc; tiếng dòng chảy nén trầm dưới mặt nước và tiếng gỗ thuyền rền vang lên cùng lúc, câu thoại đầu tiên mở ngay trong 2 giây đầu.
 
 ## 6. Risks (top 3)
 | Risk | Why | Plan |
 |---|---|---|
-| | | |
+| 1. Sai lệch sử học (ví dụ khẳng định mọi cọc 1288 đều bịt sắt) | Khán giả YouTube lịch sử Việt Nam soi rất kỹ chi tiết khảo cổ & chính sử | Mọi số liệu, địa danh, trích dẫn đều lấy từ `research/facts.md`; nói rõ hiện vật Yên Giang là gỗ lim/táu vót nhọn, tách bạch sự kiện thật và giả thuyết sử học |
+| 2. Cảnh `three.js` render trên Colab T4 gặp lỗi Chrome `--no-sandbox` hoặc rơi về CPU | Container Linux trên Colab chạy bằng root và cần đúng cờ EGL/Vulkan | Đã tạo sẵn `render_colab_t4.ipynb` tự động dò EGL/Vulkan + wrapper `CHROME_PATH` và kiểm tra bằng `capture.mjs --probe` trước khi render |
+| 3. Chưa có file nhạc nền & giọng đọc cuối ở giai đoạn animatic | Anh sẽ gửi nhạc sau và chưa chọn nguồn thu giọng | Dùng nhịp trống/ambience tạm và nhịp đọc chuẩn (~2,5 từ/giây) cho Bước 5 Animatic, sau đó khóa khớp khung hình chính xác khi ghép giọng đọc & nhạc thật của anh |
 
 ## 7. Director card
-- **Structure:** <what carries the film, in one sentence: a skeleton for the length bent to the idea (`references/writing.md` §14), or its own form>
-- **Look:** <the direction picked on the board + why> · **Camera:** <character + signature move> · **Motion:** <spring word>
-- **Tempo:** (above) · **Transitions:** <kinds and where> · **Sound:** <identity line; with a narrator the voice treatment: medium in space (+ imprint)>
-- **Light:** <one light idea per scene with its source, and how it changes across the film when it does (looks.md §11)> · **Signature:** <a move, motif, effect or sound that returns, changed, and the shots it marks>
-- **How each thing is seen:** <one clause per kind of thing on screen in this film's medium: its shape, the part the light picks out, where we see it from>
-- **Atmosphere, one line per place:** <its light (where it comes from, how hard) · near, middle and far · how light meets matter · how the medium marks every surface; weather, haze or night only when the story has them> · **Colour laid:** <how colour sits in this medium: plates, washes, glow, spill>
-- **Motion design:** <the devices and the job each does, with its beat (`motion-design.md`); or none, and why>
-- **Type:** at step 4b · **Texture:** <grain, tone, anything in the air, as this story wants it, or none, and why> · **Finishing:** at the style frame, the user's choice (motion blur, print tone, gate weave; off by default)
-- Every line names things a stranger could draw from it: "cinematic", "moody" or "atmospheric" alone decide nothing.
-- Every line carries its reason from this story; shots use what this card names. Variety is the rule: camera moves, shot sizes, light and type change as often as the tempo asks (energetic: a new move or size every 2–4 s; standard: about every 5–6 s; contemplative: long holds that keep revealing), adjacent shots never repeat a move or size, and never the same designed transition twice in a row (a plain cut may follow a cut), and something new reaches the eye or the ear every few seconds. What stays constant is the film's identity: one visual language and a signature (a move, motif, effect or sound) that returns, changed. A device is never added for its own sake; monotony is a fault just like clutter.
+- **Structure:** Biến tấu Story Circle cho phim tài liệu 2 phút: Cold open (vũ khí ẩn dưới nước) → Bối cảnh buộc rút lui → Giải phẫu cơ chế bãi cọc & thủy triều → Khoảng lặng đếm ngược → Cú lật giờ Mão–giờ Dậu → Hậu quả & Callback về hiện vật cọc còn lại hôm nay.
+- **Look:** Bản D — Phim tài liệu hàng hải nền tối kiểu `@sarpstar` (LEMMiNO), chọn vì giữ được sự trang nghiêm lịch sử và làm nổi bật sự tương phản giữa bóng đêm dòng sông với ánh lửa hỏa công / đường hải đồ hổ phách.
+- **Camera:** Trượt chậm kiểu phim tài liệu điện ảnh có quán tính (`EASE.inertia`), không giật cắt nhanh; cú máy đặc trưng là **dolly in rất chậm qua lớp sương** và **pull-out từ hải đồ chiến thuật**.
+- **Motion:** Trầm nặng, có lực cản của nước (*viscous / heavy ease-out*, không nảy bounce).
+- **Tempo:** Contemplative-editorial ~7,5 s/cảnh (16 cảnh trong 120 s; co còn 5–6 s ở chuỗi cao trào S11–S12, giãn 10–12 s ở S13 & S16 để tạo tương phản nhịp).
+- **Transitions:** Cắt thẳng (*plain cut*) là mặc định; dùng *cross-dissolve* chậm (0,8 s) ở 2 điểm chuyển chương (S03→S04, S15→S16) và *graphic match* từ đường mực nước S11 sang mặt nước 3D tụt xuống ở S12 (không bao giờ lặp 2 chuyển cảnh hiệu ứng liên tiếp).
+- **Sound:** *Dưới áp lực con nước* (`under-pressure`); giọng thuyết minh tiếng Việt xử lý ấm-trầm trong không gian phòng tài liệu nhẹ (medium: close studio condenser · space: dry wooden room).
+- **Light:** Ánh sáng có nguồn thực tế rõ theo hồi: mở đầu ánh trăng lạnh rọi chéo từ trái qua sương (`#9CB2C4`), chuyển sang ánh đèn bàn hải đồ tối giản ở chương I–II, bùng lên ánh lửa cam-đỏ ấm ngược sáng (*rim light* `#E09A52`) từ bè hỏa công ở chương III, và lắng về ánh bình minh xám bạc phẳng dịu ở kết phim.
+- **Signature:** **Mực nước rút qua chiếc cọc gỗ lim** (mở đầu ở S01 trong đêm đen, quay lại đổi nghĩa ở S12 khi bẫy sập giữa lửa cháy, và kết thúc tĩnh lặng ở S16 trong ánh sáng bình minh).
+- **How each thing is seen:** Dòng sông = mặt nước tối phản chiếu ánh sáng ngang thấp ở tầm mắt sát sóng; Hạm đội = bóng dáng chiến thuyền buồm cánh dơi 3 cột nhiều tầng nổi viền sáng lửa/trăng, không vẽ mặt người; Bãi cọc = hàng cọc gỗ lim sẫm dựng nghiêng ướt nước; Bản đồ = đường vector mảnh xám bạc trên nền xanh đen, nổi duy nhất vùng chiến thuật hổ phách.
+- **Atmosphere, one line per place:** Cửa sông Bạch Đằng trước bình minh = ánh sáng trăng khuếch tán mềm qua sương mù dày, 3 lớp núi đá vôi xa mờ dần theo chiều sâu khí quyển, hạt phim 35mm mịn · Bàn hải đồ đêm = ánh sáng từ dữ liệu phát sáng nhẹ trên nền xanh than mờ, tối bốn góc nhẹ · Chiến trường hỏa công = nguồn sáng lửa cam mạnh từ tầm mặt nước hắt bóng dài, tàn lửa và khói đen cuộn ngang theo gió sông.
+- **Colour laid:** Lớp nền xanh đen hải quân sâu (`#080C11`–`#101B27`), ảnh/tranh tư liệu phủ lớp grade xanh-xám đêm thống nhất, màu nhấn hổ phách/vàng kem (`#E09A52` / `#F2E7D2`) chỉ dùng cho yếu tố quyết định (vùng bẫy, lửa, số năm `1288`).
+- **Motion design:** 3 công cụ có nhiệm vụ riêng (`motion-design.md`): (1) Hải đồ vector đường bờ biển & tuyến hành quân (`where`, S04–S05–S10–S14), (2) Mặt cắt độ sâu đáy sông & biểu đồ mớn tàu/triều rút (`how it works`, S07–S08–S11), (3) Nhãn thời gian & trích dẫn sử liệu góc màn hình (`when / evidence`, S03–S09–S14). Không dùng HUD trang trí hay chữ chạy kiểu máy đánh chữ.
+- **Type:** Chốt ở Bước 4b (đề xuất nền tảng từ bộ `EB Garamond` + `IBM Plex Mono` + `Be Vietnam Pro` đã thử ở Bản D).
+- **Texture:** Hạt phim 35mm mịn seeded mỗi khung hình, vignette mềm; không dùng nền giấy cũ hay hiệu ứng nhiễu VHS.
+- **Finishing:** Chốt ở Bước 4 Style Frame (motion blur, print tone, gate weave — mặc định tắt, anh chọn sau).
 
 ## 8. Next gates
-Script → style frame (+ type) → animatic → draft cut → final.
+Script (`SCRIPT.md` + `shots.json`) → Style frame (`review/style-v1.png` + finishing) & Type (`4b`) → Animatic (`renders/animatic-v1.mp4`) → Draft cut (Colab T4 GPU) → Final (`Đêm Bạch Đằng 1288.mp4`, `-14 LUFS`).

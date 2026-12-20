@@ -1,0 +1,103 @@
+{
+ "from": [
+  "research/dir-c-curated/thumbs/01.img",
+  "research/dir-c-curated/thumbs/02.img",
+  "research/dir-c-curated/thumbs/03.img",
+  "research/dir-c-curated/thumbs/04.img"
+ ],
+ "measured": {
+  "palette": [
+   {
+    "hex": "#272e29",
+    "share": 0.268,
+    "chroma": 5.3
+   },
+   {
+    "hex": "#5d5642",
+    "share": 0.179,
+    "chroma": 12.8
+   },
+   {
+    "hex": "#84847a",
+    "share": 0.206,
+    "chroma": 5.7
+   },
+   {
+    "hex": "#b2a47d",
+    "share": 0.217,
+    "chroma": 22.2
+   },
+   {
+    "hex": "#e8ddc6",
+    "share": 0.13,
+    "chroma": 12.9
+   }
+  ],
+  "p5": 20.044,
+  "p50": 50.015,
+  "p95": 83.391,
+  "contrast": 63.348,
+  "dark": 0.071,
+  "bright": 0.099,
+  "chroma": 13.379,
+  "warmth": 14.628,
+  "vignette": 0.956,
+  "key": [
+   -0.07794431494664555,
+   -0.20409762508197152
+  ]
+ },
+ "per_still": [
+  {
+   "p50": 64.315,
+   "contrast": 54.657,
+   "chroma": 18.266,
+   "warmth": 17.798,
+   "dark": 0.004
+  },
+  {
+   "p50": 22.281,
+   "contrast": 61.581,
+   "chroma": 16.995,
+   "warmth": 27.284,
+   "dark": 0.234
+  },
+  {
+   "p50": 55.818,
+   "contrast": 77.547,
+   "chroma": 10.667,
+   "warmth": 8.502,
+   "dark": 0.048
+  },
+  {
+   "p50": 57.646,
+   "contrast": 59.605,
+   "chroma": 7.588,
+   "warmth": 4.929,
+   "dark": 0.0
+  }
+ ],
+ "words": "mid-key, medium contrast, muted, warm; key light frontal, high (estimate)",
+ "look_patch": {
+  "palette": [
+   "#272e29",
+   "#5d5642",
+   "#84847a",
+   "#e8ddc6",
+   "#b2a47d"
+  ],
+  "light": {
+   "azimuthDeg": 180,
+   "elevationDeg": 43,
+   "ambient": 0.6,
+   "exposure": 1.25
+  },
+  "post": {
+   "contrast": 0.06,
+   "saturation": -0.14,
+   "vignette": {
+    "darkness": 0.06
+   }
+  }
+ }
+}

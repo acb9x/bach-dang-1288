@@ -6,28 +6,28 @@ Method: this chat coordinates and builds what it holds the context for; a fresh 
 
 ## Resume here
 <!-- Updated at every gate and before every handoff. A new chat starts with "STATE.md'den devam et" / "Continue from STATE.md". -->
-- **Phase:** 1 Interview (Direction board & proof frames)
-- **Pace:** pending (asked with the script gate)
-- **Approved gates:** none
+- **Phase:** 2 Roadmap (STOP — waiting for user OK)
+- **Pace:** pending (asked with Step 3 script gate)
+- **Approved gates:** Step 1 Interview
 - **Open notes:** none (notes/round-N.md)
-- **Next action:** Show direction board (review/directions.jpg) and 3 proof frames (review/proof-frames.jpg) for Đêm Bạch Đằng 1288, then ask Q3 (style/medium) and Q4 (tone & references).
-- **Budget so far:** ~0.05 of the Balanced ceiling (~2%)
+- **Next action:** Wait for user OK on ROADMAP.md (120 s, 16 shots, 4 chapters, Bản D @sarpstar dark documentary style), then proceed to Step 3 Script (SCRIPT.md + shots.json + cold read).
+- **Budget so far:** ~0.12 of the Balanced ceiling (~5%)
 
 ## Now
-- **Step:** 1 Interview
-- **Gate:** building direction board and proof frames for Q3
-- **Next step:** Send direction board + 3 Bạch Đằng 1288 proof frames, ask Q3 & Q4
-- **Waiting for:** user (after board is shown)
+- **Step:** 2 Roadmap
+- **Gate:** waiting for user OK on ROADMAP.md
+- **Next step:** Step 3 Script & shots.json after Roadmap approval
+- **Waiting for:** user
 - **Profile:** balanced
 - **Purpose:** cinematic (`/home/antigravity/sarpstar/cinecode/references/purpose-cinematic.md`)
-- **Format:** ~2 min (1-3 min YouTube), 16:9 (1920x1080), 24 fps
-- **Medium:** compare Motion design, Hand-made (woodcut/ink), and 2D stylized cinema visually on board + proof frames (user asked to see options)
-- **Look:** pending Q3 pick
+- **Format:** 120 s (2 min), 16:9 (1920x1080), 24 fps
+- **Medium:** 3D `three.js` + Dark Cartography + Regraded Archive Plates (Colab T4 GPU via `acb9x/bach-dang-1288`)
+- **Look:** Bản D — Dark maritime documentary (`@sarpstar` / LEMMiNO style; measured `research/direction/direction.json`)
 - **Finishing:** none <!-- off by default; chosen at the style frame -->
 - **Music:** own: user will provide track later (user)
-- **Type:** pending step 4b
+- **Type:** pending step 4b (base candidate: EB Garamond + IBM Plex Mono + Be Vietnam Pro)
 - **Subtitles:** off
-- **Last output:** project initialized at /home/antigravity/Phim/bach-dang-1288
+- **Last output:** ROADMAP.md + research/facts.md + render_colab_t4.ipynb (GitHub: https://github.com/acb9x/bach-dang-1288)
 - **Disk free at last check:** 85 GB, 2026-12-20
 
 ## Running jobs
@@ -37,8 +37,8 @@ Method: this chat coordinates and builds what it holds the context for; a fresh 
 ## Gates
 | Step | Gate | Result | Date | Note |
 |---|---|---|---|---|
-| 1 | interview answered / defaults accepted | | | |
-| 2 | roadmap approved | | | |
+| 1 | interview answered / defaults accepted | PASS | 2026-12-20 | Bản D (@sarpstar), 2 min 16:9, VN VO, under-pressure, Colab T4 via GitHub |
+| 2 | roadmap approved | waiting | 2026-12-20 | 16 shots, 4 chapters, verified research/facts.md |
 | 3 | script and text approved | | | |
 | 4 | style frame approved, finishing chosen | | | |
 | 4b | type pairing picked | | | |
@@ -49,6 +49,11 @@ Method: this chat coordinates and builds what it holds the context for; a fresh 
 ## Decisions
 | Date | Decision | Why | Who |
 |---|---|---|---|
+| 2026-12-20 | Film mode + Cinematic + Own music later | Long/multi-chapter historical documentary with archive research | user |
+| 2026-12-20 | Idea: Đêm Bạch Đằng 1288 (~2 min, 16:9) | Hot YouTube Vietnam history keyword + strong tide countdown arc | user (★) |
+| 2026-12-20 | Style: Bản D (@sarpstar dark documentary) + Colab T4 GPU | Matches creator's LEMMiNO-style dark maritime documentary + GPU unlocks three.js | user (★) |
+| 2026-12-20 | Voice: VN documentary narration · Sound: under-pressure | Muffled river pressure broken by one crisp war drum at tide drop | user (★) |
+| 2026-12-20 | Sync via GitHub `acb9x/bach-dang-1288` -> Colab T4 notebook | 1-click Colab git clone + T4 render | user (★) |
 
 ## Notes rounds
 Verbatim notes and the per-shot split live in `notes/round-N.md`.

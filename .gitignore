@@ -23,5 +23,8 @@ research/.cache/
 .env
 .DS_Store
 __pycache__/
-# brand fonts supplied by the user stay local
+# brand fonts supplied by the user stay local; open OFL fonts and open-license archive assets sync for Colab rendering
 fonts/
+!fonts/*.woff2
+!assets/archive/
+!assets/archive/*

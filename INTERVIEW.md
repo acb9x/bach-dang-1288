@@ -104,13 +104,13 @@ For the agent:
 
 | # | Topic | Answer | Source (user / accepted ★ / default) |
 |---|---|---|---|
-| 1 | Idea (and the chosen interpretation) | Đêm Bạch Đằng 1288 — đếm ngược 6 giờ theo con nước thủy triều đánh gục hạm đội Nguyên Mông | accepted ★ |
-| 2 | Length · format · fps · medium | 1–3 phút (~2 phút) · 16:9 (1920x1080) · 24 fps · xem thử 3 hướng (Motion Design / Woodcut / 2D Cinema) trước khi chốt | accepted ★ / user |
-| 3 | Style (the direction picked on the board) | pending Q3 pick (proof frames A, B, C shown) | pending |
-| 4 | Tone words · references | pending Q4 | pending |
-| 5 | Voice · music · sound identity | Music: user will provide own track later · Voice & sound identity pending Q5 | user / pending |
-| 6 | Profile | pending Q6 (default Balanced) | pending |
-| — | Defaults (accepted / changed lines) | Browser code render, frame-1 hook, no subtitles unless asked, on-screen text allowed, stylized/map visuals instead of realistic faces, -14 LUFS master + poster | default |
+| 1 | Idea (and the chosen interpretation) | Đêm Bạch Đằng 1288 — đếm ngược theo con nước thủy triều đánh gục hạm đội Nguyên Mông (góc nhìn vật chứng: dòng nước & cọc gỗ lim) | accepted ★ |
+| 2 | Length · format · fps · medium | ~2 phút (120 s) · 16:9 (1920x1080) · 24 fps · 3D `three.js` + Dark Cartography + Regraded Archive Plates (render bằng GPU Google Colab T4) | accepted ★ / user |
+| 3 | Style (the direction picked on the board) | Bản D — Phim tài liệu đêm kiểu `@sarpstar` (LEMMiNO / Dark Maritime Documentary): hải đồ vector nền tối, ảnh/tranh cổ chỉnh màu đêm, chữ serif phát sáng + nhãn mono góc trái | accepted ★ (after viewing proof frames A, B, C, D1, D2) |
+| 4 | Tone words · references | Trầm hùng · Căng thẳng · Bí ẩn · tìm tư liệu mở (Wikimedia, Met, AIC, Poly Haven, Freesound) + không cần key trả phí | accepted ★ / default |
+| 5 | Voice · music · sound identity | Voice: Thuyết minh tiếng Việt (giọng trầm phim tài liệu — anh gửi file thu âm hoặc gắn GEMINI_API_KEY miễn phí sau) · Music: file nhạc riêng của anh (cung cấp sau) · Sound identity: Dưới áp lực con nước (`under-pressure`: tiếng sông đêm và thân thuyền gỗ nén trầm nặng nề, rồi một nhịp trống lệnh vang trong xé toạc tĩnh lặng khi triều rút) | accepted ★ / user |
+| 6 | Profile | Balanced (render nhẹ/kiểm tra khung hình tại VM, render bản nháp & Final Full HD trên Google Colab T4 GPU qua GitHub `acb9x/bach-dang-1288`) | default / user |
+| — | Defaults (accepted / changed lines) | Three.js + Canvas 2D pipeline rendered on Colab T4 GPU, frame-1 hook, no subtitles unless asked (Vietnamese narration + clean editorial captions/labels), stylized/archive visuals instead of realistic faces, -14 LUFS master + poster | default |
 
 ## User references
 

@@ -1,0 +1,70 @@
+{
+ "query": "wooden ship creak ocean night",
+ "type": "sound",
+ "results": [
+  {
+   "source": "openverse",
+   "id": "deed86e3-446b-410a-9fcd-85e90ac4bd09",
+   "title": "Door, Wooden, Close, A (H1).wav",
+   "creator": "InspectorJ",
+   "licence": "cc-by",
+   "page": "https://freesound.org/people/InspectorJ/sounds/411791",
+   "file": "https://cdn.freesound.org/previews/411/411791_5121236-hq.mp3",
+   "thumb": null,
+   "type": "sound",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "\"Door, Wooden, Close, A (H1).wav\" by InspectorJ is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/.",
+   "provider": "freesound",
+   "duration": 1.3,
+   "n": 1
+  },
+  {
+   "source": "openverse",
+   "id": "010335f8-d647-4542-bac4-daf54d0feb04",
+   "title": "Footsteps on Wooden Floor.aif",
+   "creator": "ftpalad",
+   "licence": "cc0",
+   "page": "https://freesound.org/people/ftpalad/sounds/119914",
+   "file": "https://cdn.freesound.org/previews/119/119914_1990698-hq.mp3",
+   "thumb": null,
+   "type": "sound",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "attribution": "\"Footsteps on Wooden Floor.aif\" by ftpalad is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+   "provider": "freesound",
+   "duration": 5.8,
+   "n": 2
+  },
+  {
+   "source": "openverse",
+   "id": "86925de3-aecb-437f-87ca-765ef805c334",
+   "title": "steps on the wooden floor",
+   "creator": "mario1298",
+   "licence": "cc0",
+   "page": "https://freesound.org/people/mario1298/sounds/155345",
+   "file": "https://cdn.freesound.org/previews/155/155345_499617-hq.mp3",
+   "thumb": null,
+   "type": "sound",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "attribution": "\"steps on the wooden floor\" by mario1298 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+   "provider": "freesound",
+   "duration": 26.7,
+   "n": 3
+  },
+  {
+   "source": "openverse",
+   "id": "3ec10ad2-5274-4136-bf6d-134ea53ea8ad",
+   "title": "open and close wooden door by fresco.wav",
+   "creator": "fresco",
+   "licence": "cc-by",
+   "page": "https://freesound.org/people/fresco/sounds/35617",
+   "file": "https://cdn.freesound.org/previews/35/35617_26333-hq.mp3",
+   "thumb": null,
+   "type": "sound",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "\"open and close wooden door by fresco.wav\" by fresco is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/.",
+   "provider": "freesound",
+   "duration": 2.1,
+   "n": 4
+  }
+ ]
+}

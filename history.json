@@ -12,8 +12,8 @@
     "l6"
    ],
    "redeal_reason": null,
-   "pick": null,
-   "reason": null,
+   "pick": "own",
+   "reason": "Bản D: Dark maritime documentary (@sarpstar / LEMMiNO style) — deep slate-navy cartography, regraded fog & museum plates, luminous serif + mono type, 3D three.js rendered on Colab T4 GPU",
    "at": "2026-12-20T03:34",
    "texts": {
     "l1": "Risograph: misregistered spot colours",
@@ -33,8 +33,8 @@
     "opposite-premise"
    ],
    "redeal_reason": null,
-   "pick": null,
-   "reason": null,
+   "pick": "object-pov",
+   "reason": "The tide & submerged hardwood stakes drive the 6-hour countdown turning an invisible river floor into a fortress",
    "at": "2026-12-20T03:34"
   },
   {
@@ -46,8 +46,8 @@
     "only-the-microphone"
    ],
    "redeal_reason": null,
-   "pick": null,
-   "reason": null,
+   "pick": "under-pressure",
+   "reason": "Muffled creaking hulls and heavy dark river pressure broken by one crisp war drum when the tide turns",
    "at": "2026-12-20T03:34"
   }
  ]
