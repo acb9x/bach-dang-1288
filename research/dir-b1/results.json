@@ -1,0 +1,102 @@
+{
+ "query": "woodblock river boat wave",
+ "type": "image",
+ "results": [
+  {
+   "source": "aic",
+   "id": "77333",
+   "title": "Under the Wave off Kanagawa (Kanagawa oki nami ura), also known as The Great Wav",
+   "creator": "Katsushika Hokusai \u845b\u98fe \u5317\u658e",
+   "licence": "cc0",
+   "page": "https://www.artic.edu/artworks/77333",
+   "file": "https://www.artic.edu/iiif/2/05cd1ba7-67d1-96c5-0e78-2eb4114b65e7/full/3000,/0/default.jpg",
+   "thumb": "https://www.artic.edu/iiif/2/05cd1ba7-67d1-96c5-0e78-2eb4114b65e7/full/200,/0/default.jpg",
+   "type": "image",
+   "n": 1
+  },
+  {
+   "source": "aic",
+   "id": "89503",
+   "title": "Under the Wave off Kanagawa (Kanagawa oki nami ura), also known as The Great Wav",
+   "creator": "Katsushika Hokusai \u845b\u98fe \u5317\u658e",
+   "licence": "cc0",
+   "page": "https://www.artic.edu/artworks/89503",
+   "file": "https://www.artic.edu/iiif/2/2fa24f36-cc26-41b6-4b49-12bba2a6c1c8/full/3000,/0/default.jpg",
+   "thumb": "https://www.artic.edu/iiif/2/2fa24f36-cc26-41b6-4b49-12bba2a6c1c8/full/200,/0/default.jpg",
+   "type": "image",
+   "n": 2
+  },
+  {
+   "source": "aic",
+   "id": "24645",
+   "title": "Under the Wave off Kanagawa (Kanagawa oki nami ura), also known as The Great Wav",
+   "creator": "Katsushika Hokusai \u845b\u98fe \u5317\u658e",
+   "licence": "cc0",
+   "page": "https://www.artic.edu/artworks/24645",
+   "file": "https://www.artic.edu/iiif/2/b3974542-b9b4-7568-fc4b-966738f61d78/full/3000,/0/default.jpg",
+   "thumb": "https://www.artic.edu/iiif/2/b3974542-b9b4-7568-fc4b-966738f61d78/full/200,/0/default.jpg",
+   "type": "image",
+   "n": 3
+  },
+  {
+   "source": "aic",
+   "id": "147056",
+   "title": "The Battle of Actium from The Story of Caesar and Cleopatra",
+   "creator": "After a design by Justus van Egmont (1601\u20131674)",
+   "licence": "cc0",
+   "page": "https://www.artic.edu/artworks/147056",
+   "file": "https://www.artic.edu/iiif/2/fd1e3838-4a1c-b45d-6fe5-6e43600cd427/full/3000,/0/default.jpg",
+   "thumb": "https://www.artic.edu/iiif/2/fd1e3838-4a1c-b45d-6fe5-6e43600cd427/full/200,/0/default.jpg",
+   "type": "image",
+   "n": 4
+  },
+  {
+   "source": "met",
+   "id": "36614",
+   "title": "Pleasure Boat on the Sumida River",
+   "creator": "Torii Kiyonaga",
+   "licence": "cc0",
+   "page": "https://www.metmuseum.org/art/collection/search/36614",
+   "file": "https://images.metmuseum.org/CRDImages/as/original/DP144658.jpg",
+   "thumb": "https://images.metmuseum.org/CRDImages/as/web-large/DP144658.jpg",
+   "type": "image",
+   "n": 5
+  },
+  {
+   "source": "met",
+   "id": "54424",
+   "title": "Boat Ferrying Across River",
+   "creator": "Keisai Eisen",
+   "licence": "cc0",
+   "page": "https://www.metmuseum.org/art/collection/search/54424",
+   "file": "https://images.metmuseum.org/CRDImages/as/original/DP143996.jpg",
+   "thumb": "https://images.metmuseum.org/CRDImages/as/web-large/DP143996.jpg",
+   "type": "image",
+   "n": 6
+  },
+  {
+   "source": "met",
+   "id": "56036",
+   "title": "Disembarking from a Pleasure Boat on the Sumida River",
+   "creator": "Torii Kiyonaga",
+   "licence": "cc0",
+   "page": "https://www.metmuseum.org/art/collection/search/56036",
+   "file": "https://images.metmuseum.org/CRDImages/as/original/DP124156.jpg",
+   "thumb": "https://images.metmuseum.org/CRDImages/as/web-large/DP124156.jpg",
+   "type": "image",
+   "n": 7
+  },
+  {
+   "source": "met",
+   "id": "54204",
+   "title": "Ferry Boat Crossing the Sumida River",
+   "creator": "Keisai Eisen",
+   "licence": "cc0",
+   "page": "https://www.metmuseum.org/art/collection/search/54204",
+   "file": "https://images.metmuseum.org/CRDImages/as/original/DP141366.jpg",
+   "thumb": "https://images.metmuseum.org/CRDImages/as/web-large/DP141366.jpg",
+   "type": "image",
+   "n": 8
+  }
+ ]
+}

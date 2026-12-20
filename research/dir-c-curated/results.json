@@ -1,0 +1,54 @@
+{
+  "query": "dir-c-curated",
+  "type": "image",
+  "results": [
+    {
+      "source": "aic",
+      "id": "152747",
+      "title": "York Harbor, Coast of Maine",
+      "creator": "Martin Johnson Heade (American, 1819\u20131904)",
+      "licence": "cc0",
+      "page": "https://www.artic.edu/artworks/152747",
+      "file": "https://www.artic.edu/iiif/2/3192ae4d-ffca-fe91-af12-2ca681f43e13/full/3000,/0/default.jpg",
+      "thumb": "https://www.artic.edu/iiif/2/3192ae4d-ffca-fe91-af12-2ca681f43e13/full/200,/0/default.jpg",
+      "type": "image",
+      "n": 1
+    },
+    {
+      "source": "met",
+      "id": "11979",
+      "title": "Moonlight Marine",
+      "creator": "Albert Pinkham Ryder",
+      "licence": "cc0",
+      "page": "https://www.metmuseum.org/art/collection/search/11979",
+      "file": "https://images.metmuseum.org/CRDImages/ad/original/DT240273.jpg",
+      "thumb": "https://images.metmuseum.org/CRDImages/ad/web-large/DT240273.jpg",
+      "type": "image",
+      "n": 2
+    },
+    {
+      "source": "met",
+      "id": "765742",
+      "title": "Clipper Ship \"Dreadnought\" off Tuskar Light, 12 1/2 Days from New York on her Ce",
+      "creator": "Charles Parsons",
+      "licence": "cc0",
+      "page": "https://www.metmuseum.org/art/collection/search/765742",
+      "file": "https://images.metmuseum.org/CRDImages/dp/original/DP-39478-001.jpg",
+      "thumb": "https://images.metmuseum.org/CRDImages/dp/web-large/DP-39478-001.jpg",
+      "type": "image",
+      "n": 3
+    },
+    {
+      "source": "met",
+      "id": "929275",
+      "title": "A sailing boat off a coastal inlet at moonlight, probably Trincomalee",
+      "creator": "Constance Frederica Gordon-Cumming",
+      "licence": "cc0",
+      "page": "https://www.metmuseum.org/art/collection/search/929275",
+      "file": "https://images.metmuseum.org/CRDImages/dp/original/DP-42885-001.jpg",
+      "thumb": "https://images.metmuseum.org/CRDImages/dp/web-large/DP-42885-001.jpg",
+      "type": "image",
+      "n": 4
+    }
+  ]
+}

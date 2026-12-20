@@ -1,0 +1,54 @@
+{
+ "deals": [
+  {
+   "category": "look",
+   "seed": "2026-12-20:bach-dang-1288#1",
+   "dealt": [
+    "l1",
+    "l2",
+    "l3",
+    "l4",
+    "l5",
+    "l6"
+   ],
+   "redeal_reason": null,
+   "pick": null,
+   "reason": null,
+   "at": "2026-12-20T03:34",
+   "texts": {
+    "l1": "Risograph: misregistered spot colours",
+    "l2": "Fashion editorial: bold set, hard flash",
+    "l3": "Cyanotype: sun prints, Prussian blue",
+    "l4": "Satyajit Ray: humanist black and white, everyday light",
+    "l5": "Mary Blair: mid-century colour, flat shapes",
+    "l6": "Infographic explainer: data with character"
+   }
+  },
+  {
+   "category": "angle",
+   "seed": "2026-12-20:bach-dang-1288#1",
+   "dealt": [
+    "object-pov",
+    "rule-breaks-once",
+    "opposite-premise"
+   ],
+   "redeal_reason": null,
+   "pick": null,
+   "reason": null,
+   "at": "2026-12-20T03:34"
+  },
+  {
+   "category": "sound",
+   "seed": "2026-12-20:bach-dang-1288#1",
+   "dealt": [
+    "under-pressure",
+    "retro-pulse",
+    "only-the-microphone"
+   ],
+   "redeal_reason": null,
+   "pick": null,
+   "reason": null,
+   "at": "2026-12-20T03:34"
+  }
+ ]
+}

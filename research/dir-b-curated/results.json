@@ -1,0 +1,54 @@
+{
+  "query": "dir-b-curated",
+  "type": "image",
+  "results": [
+    {
+      "source": "aic",
+      "id": "77333",
+      "title": "Under the Wave off Kanagawa (Kanagawa oki nami ura), also known as The Great Wav",
+      "creator": "Katsushika Hokusai \u845b\u98fe \u5317\u658e",
+      "licence": "cc0",
+      "page": "https://www.artic.edu/artworks/77333",
+      "file": "https://www.artic.edu/iiif/2/05cd1ba7-67d1-96c5-0e78-2eb4114b65e7/full/3000,/0/default.jpg",
+      "thumb": "https://www.artic.edu/iiif/2/05cd1ba7-67d1-96c5-0e78-2eb4114b65e7/full/200,/0/default.jpg",
+      "type": "image",
+      "n": 1
+    },
+    {
+      "source": "met",
+      "id": "36614",
+      "title": "Pleasure Boat on the Sumida River",
+      "creator": "Torii Kiyonaga",
+      "licence": "cc0",
+      "page": "https://www.metmuseum.org/art/collection/search/36614",
+      "file": "https://images.metmuseum.org/CRDImages/as/original/DP144658.jpg",
+      "thumb": "https://images.metmuseum.org/CRDImages/as/web-large/DP144658.jpg",
+      "type": "image",
+      "n": 2
+    },
+    {
+      "source": "met",
+      "id": "54424",
+      "title": "Boat Ferrying Across River",
+      "creator": "Keisai Eisen",
+      "licence": "cc0",
+      "page": "https://www.metmuseum.org/art/collection/search/54424",
+      "file": "https://images.metmuseum.org/CRDImages/as/original/DP143996.jpg",
+      "thumb": "https://images.metmuseum.org/CRDImages/as/web-large/DP143996.jpg",
+      "type": "image",
+      "n": 3
+    },
+    {
+      "source": "met",
+      "id": "893331",
+      "title": "The Battle of Tsukushi, from the Earlier Chronicle of Grand Pacification (Zen Ta",
+      "creator": "Utagawa Sadahide",
+      "licence": "cc0",
+      "page": "https://www.metmuseum.org/art/collection/search/893331",
+      "file": "https://images.metmuseum.org/CRDImages/as/original/DP149171.jpg",
+      "thumb": "https://images.metmuseum.org/CRDImages/as/web-large/DP149171.jpg",
+      "type": "image",
+      "n": 4
+    }
+  ]
+}

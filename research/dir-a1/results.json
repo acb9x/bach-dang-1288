@@ -1,0 +1,102 @@
+{
+ "query": "antique river map cartography",
+ "type": "image",
+ "results": [
+  {
+   "source": "aic",
+   "id": "40593",
+   "title": "Statue of Meleager",
+   "creator": "Roman",
+   "licence": "cc0",
+   "page": "https://www.artic.edu/artworks/40593",
+   "file": "https://www.artic.edu/iiif/2/59ecc9ae-3858-57af-dcda-619c47d5c279/full/1688,/0/default.jpg",
+   "thumb": "https://www.artic.edu/iiif/2/59ecc9ae-3858-57af-dcda-619c47d5c279/full/200,/0/default.jpg",
+   "type": "image",
+   "n": 1
+  },
+  {
+   "source": "aic",
+   "id": "10262",
+   "title": "Coin Portraying Emperor Constantine II or Emperor Constantius Gallus",
+   "creator": "Roman",
+   "licence": "cc0",
+   "page": "https://www.artic.edu/artworks/10262",
+   "file": "https://www.artic.edu/iiif/2/cd36ae79-1931-dba4-0415-92cd23412ee7/full/3000,/0/default.jpg",
+   "thumb": "https://www.artic.edu/iiif/2/cd36ae79-1931-dba4-0415-92cd23412ee7/full/200,/0/default.jpg",
+   "type": "image",
+   "n": 2
+  },
+  {
+   "source": "aic",
+   "id": "96052",
+   "title": "Solidus (Coin) Portraying Emperor Constantine I",
+   "creator": "Roman; minted in Antioch (in present-day Turkey)",
+   "licence": "cc0",
+   "page": "https://www.artic.edu/artworks/96052",
+   "file": "https://www.artic.edu/iiif/2/a08aeb63-ae88-b875-f6e4-e1ec2c95fec8/full/3000,/0/default.jpg",
+   "thumb": "https://www.artic.edu/iiif/2/a08aeb63-ae88-b875-f6e4-e1ec2c95fec8/full/200,/0/default.jpg",
+   "type": "image",
+   "n": 3
+  },
+  {
+   "source": "aic",
+   "id": "2158",
+   "title": "Noah Smith",
+   "creator": "Ralph Earl",
+   "licence": "cc0",
+   "page": "https://www.artic.edu/artworks/2158",
+   "file": "https://www.artic.edu/iiif/2/59bf5216-383d-c2d4-912a-f8cfcbdaa55a/full/1475,/0/default.jpg",
+   "thumb": "https://www.artic.edu/iiif/2/59bf5216-383d-c2d4-912a-f8cfcbdaa55a/full/200,/0/default.jpg",
+   "type": "image",
+   "n": 4
+  },
+  {
+   "source": "met",
+   "id": "73299",
+   "title": "Ten Thousand Miles along the Yellow River",
+   "creator": "Unidentified artist",
+   "licence": "cc0",
+   "page": "https://www.metmuseum.org/art/collection/search/73299",
+   "file": "https://images.metmuseum.org/CRDImages/as/original/DP163345_crd.jpg",
+   "thumb": "https://images.metmuseum.org/CRDImages/as/web-large/DP163345_crd.jpg",
+   "type": "image",
+   "n": 5
+  },
+  {
+   "source": "met",
+   "id": "719667",
+   "title": "Peru, from \"Court Game of Geography\"",
+   "creator": "William and Henry Rock",
+   "licence": "cc0",
+   "page": "https://www.metmuseum.org/art/collection/search/719667",
+   "file": "https://images.metmuseum.org/CRDImages/dp/original/DP862925.jpg",
+   "thumb": "https://images.metmuseum.org/CRDImages/dp/web-large/DP862925.jpg",
+   "type": "image",
+   "n": 6
+  },
+  {
+   "source": "met",
+   "id": "208075",
+   "title": "Snuffbox",
+   "creator": "unknown",
+   "licence": "cc0",
+   "page": "https://www.metmuseum.org/art/collection/search/208075",
+   "file": "https://images.metmuseum.org/CRDImages/es/original/SF1992_174.jpg",
+   "thumb": "https://images.metmuseum.org/CRDImages/es/web-large/SF1992_174.jpg",
+   "type": "image",
+   "n": 7
+  },
+  {
+   "source": "met",
+   "id": "720009",
+   "title": "Tataria, from \"Court Game of Geography\"",
+   "creator": "William and Henry Rock",
+   "licence": "cc0",
+   "page": "https://www.metmuseum.org/art/collection/search/720009",
+   "file": "https://images.metmuseum.org/CRDImages/dp/original/DP862910.jpg",
+   "thumb": "https://images.metmuseum.org/CRDImages/dp/web-large/DP862910.jpg",
+   "type": "image",
+   "n": 8
+  }
+ ]
+}

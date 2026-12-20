@@ -1,0 +1,1198 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Đêm Bạch Đằng 1288 — Proof Frames (A / B / C)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #111; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: auto; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+// Deterministic proof frames for Đêm Bạch Đằng 1288 (3 visual directions: 0=A, 1=B, 2=C)
+const q = new URLSearchParams(location.search);
+const W = +q.get('w') || 1280;
+const H = +q.get('h') || 720;
+const SEED = +q.get('seed') || 1288;
+const FPS = 24;
+const FRAMES = 3;
+
+const canvas = document.getElementById('c');
+canvas.width = W;
+canvas.height = H;
+const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+// ---------- Seeded PRNG & Value Noise ----------
+function mulberry32(a) {
+  return function() {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function hash2(x, y, s = 0) {
+  let n = Math.sin(x * 127.1 + y * 311.7 + s * 74.7) * 43758.5453123;
+  return n - Math.floor(n);
+}
+function noise2(x, y, s = 0) {
+  const ix = Math.floor(x), iy = Math.floor(y);
+  const fx = x - ix, fy = y - iy;
+  const ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
+  const a = hash2(ix, iy, s), b = hash2(ix + 1, iy, s);
+  const c = hash2(ix, iy + 1, s), d = hash2(ix + 1, iy + 1, s);
+  return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+}
+function fbm(x, y, oct = 4, s = 0) {
+  let v = 0, amp = 0.5, freq = 1;
+  for (let i = 0; i < oct; i++) { v += amp * noise2(x * freq, y * freq, s + i * 13); freq *= 2.02; amp *= 0.5; }
+  return v;
+}
+
+function addGrain(ctx, w, h, amount, seed, mono = true) {
+  const img = ctx.getImageData(0, 0, w, h);
+  const d = img.data;
+  const rng = mulberry32(seed);
+  for (let i = 0; i < d.length; i += 4) {
+    const n = (rng() - 0.5) * amount;
+    if (mono) {
+      d[i] = Math.max(0, Math.min(255, d[i] + n));
+      d[i+1] = Math.max(0, Math.min(255, d[i+1] + n));
+      d[i+2] = Math.max(0, Math.min(255, d[i+2] + n));
+    } else {
+      d[i] = Math.max(0, Math.min(255, d[i] + n));
+      d[i+1] = Math.max(0, Math.min(255, d[i+1] + (rng() - 0.5) * amount));
+      d[i+2] = Math.max(0, Math.min(255, d[i+2] + (rng() - 0.5) * amount));
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+}
+
+// Helper: torn paper polygon
+function tornRect(ctx, x, y, w, h, rng, tooth = 3.2) {
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  const step = 10;
+  for (let px = x + step; px < x + w; px += step) ctx.lineTo(px, y + (rng() - 0.5) * tooth);
+  ctx.lineTo(x + w, y);
+  for (let py = y + step; py < y + h; py += step) ctx.lineTo(x + w + (rng() - 0.5) * tooth, py);
+  ctx.lineTo(x + w, y + h);
+  for (let px = x + w - step; px > x; px -= step) ctx.lineTo(px, y + h + (rng() - 0.5) * tooth);
+  ctx.lineTo(x, y + h);
+  for (let py = y + h - step; py > y; py -= step) ctx.lineTo(x + (rng() - 0.5) * tooth, py);
+  ctx.closePath();
+}
+
+// Helper: draw stylized historic Mongol/Song war junk silhouette (detailed hull, deckhouse, ribbed lug sails)
+function drawWarJunk(ctx, cx, cy, scale, tiltRad, style) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(tiltRad);
+  ctx.scale(scale, scale);
+
+  const isWoodcut = style === 'woodcut';
+  const isMap = style === 'map';
+
+  // Hull path (high stern, sweeping sheer, upturned bow)
+  function hullPath() {
+    ctx.beginPath();
+    ctx.moveTo(-115, -10);
+    ctx.quadraticCurveTo(-98, 28, -55, 36);
+    ctx.lineTo(68, 34);
+    ctx.quadraticCurveTo(106, 20, 122, -26);
+    ctx.lineTo(104, -36);
+    ctx.quadraticCurveTo(75, -14, 30, -10);
+    ctx.lineTo(-55, -12);
+    ctx.quadraticCurveTo(-92, -16, -112, -28);
+    ctx.closePath();
+  }
+
+  // Stern castle / deckhouse
+  function sternCastle() {
+    ctx.beginPath();
+    ctx.moveTo(42, -10);
+    ctx.lineTo(48, -44);
+    ctx.lineTo(102, -52);
+    ctx.lineTo(108, -28);
+    ctx.closePath();
+  }
+
+  // Ribbed junk sail helper
+  function drawSail(mx, my, sw, sh, bend, mastH) {
+    // Mast
+    ctx.strokeStyle = isWoodcut ? '#141416' : (isMap ? '#1E2A38' : '#0A131E');
+    ctx.lineWidth = isWoodcut ? 5.5 : 4.5;
+    ctx.beginPath();
+    ctx.moveTo(mx, 0);
+    ctx.lineTo(mx - bend * 0.2, -mastH);
+    ctx.stroke();
+
+    // Sail silhouette
+    ctx.beginPath();
+    ctx.moveTo(mx - sw * 0.45, -my);
+    ctx.quadraticCurveTo(mx - sw * 0.65 - bend, -my - sh * 0.5, mx - sw * 0.25 - bend * 0.4, -my - sh);
+    ctx.lineTo(mx + sw * 0.55 - bend * 0.2, -my - sh * 0.92);
+    ctx.quadraticCurveTo(mx + sw * 0.72 - bend * 0.4, -my - sh * 0.45, mx + sw * 0.42, -my + 4);
+    ctx.closePath();
+    if (isWoodcut) {
+      ctx.fillStyle = '#141416';
+      ctx.fill();
+      // White carved battens & rim light on left windward edge
+      ctx.strokeStyle = '#EDE2CB';
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+      for (let i = 1; i <= 6; i++) {
+        const f = i / 7;
+        const y = -my - sh * f;
+        ctx.strokeStyle = '#EDE2CB';
+        ctx.lineWidth = i % 2 === 0 ? 2.2 : 1.3;
+        ctx.beginPath();
+        ctx.moveTo(mx - sw * 0.48 - bend * Math.sin(f * Math.PI) * 0.5, y);
+        ctx.lineTo(mx + sw * 0.48 - bend * f * 0.3, y + 5);
+        ctx.stroke();
+      }
+      // Carved highlights on sail belly
+      ctx.strokeStyle = '#EDE2CB';
+      ctx.lineWidth = 1.6;
+      for (let i = 0; i < 12; i++) {
+        const f = (i + 0.5) / 12;
+        const y = -my - sh * f;
+        ctx.beginPath();
+        ctx.moveTo(mx - sw * 0.45 - bend * Math.sin(f * Math.PI) * 0.55, y);
+        ctx.lineTo(mx - sw * 0.15 - bend * Math.sin(f * Math.PI) * 0.35, y + 2);
+        ctx.stroke();
+      }
+    } else if (isMap) {
+      ctx.fillStyle = '#DFC9A4';
+      ctx.fill();
+      ctx.strokeStyle = '#1C2632';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(28,38,50,0.55)';
+      ctx.lineWidth = 1.3;
+      for (let i = 1; i <= 5; i++) {
+        const f = i / 6;
+        const y = -my - sh * f;
+        ctx.beginPath();
+        ctx.moveTo(mx - sw * 0.44 - bend * 0.3, y);
+        ctx.lineTo(mx + sw * 0.44 - bend * 0.15, y + 4);
+        ctx.stroke();
+      }
+    } else {
+      // Cyanotype / fire-lit cinema silhouette
+      const sg = ctx.createLinearGradient(mx - sw * 0.6, -my, mx + sw * 0.6, -my - sh);
+      sg.addColorStop(0, '#091522');
+      sg.addColorStop(0.75, '#13273B');
+      sg.addColorStop(1, '#263D52');
+      ctx.fillStyle = sg;
+      ctx.fill();
+      // Warm fire-raft rim light along lower-left sail edge
+      ctx.strokeStyle = 'rgba(244,146,56,0.75)';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(mx - sw * 0.45, -my);
+      ctx.quadraticCurveTo(mx - sw * 0.65 - bend, -my - sh * 0.5, mx - sw * 0.25 - bend * 0.4, -my - sh);
+      ctx.stroke();
+      // Battens
+      ctx.strokeStyle = 'rgba(130,175,205,0.22)';
+      ctx.lineWidth = 1.4;
+      for (let i = 1; i <= 6; i++) {
+        const f = i / 7;
+        const y = -my - sh * f;
+        ctx.beginPath();
+        ctx.moveTo(mx - sw * 0.46 - bend * Math.sin(f * Math.PI) * 0.5, y);
+        ctx.lineTo(mx + sw * 0.46 - bend * f * 0.3, y + 4);
+        ctx.stroke();
+      }
+    }
+  }
+
+  // Draw masts & sails (fore, main, mizzen)
+  drawSail(-58, 16, 48, 86, 12, 118);
+  drawSail(2, 14, 72, 134, 18, 166);
+  drawSail(64, 34, 42, 74, 10, 120);
+
+  // Flag pennant at top of main mast
+  ctx.beginPath();
+  ctx.moveTo(-2, -165);
+  ctx.quadraticCurveTo(-24, -172, -46, -158);
+  ctx.quadraticCurveTo(-26, -155, -2, -154);
+  ctx.closePath();
+  ctx.fillStyle = isWoodcut ? '#C63424' : (isMap ? '#B83424' : '#E87A24');
+  ctx.fill();
+
+  // Deckhouse
+  sternCastle();
+  if (isWoodcut) {
+    ctx.fillStyle = '#141416'; ctx.fill();
+    ctx.strokeStyle = '#EDE2CB'; ctx.lineWidth = 2; ctx.stroke();
+    // Carved cabin windows
+    ctx.fillStyle = '#EDE2CB';
+    ctx.fillRect(58, -36, 9, 9);
+    ctx.fillRect(74, -38, 9, 9);
+    ctx.fillRect(90, -40, 8, 9);
+  } else if (isMap) {
+    ctx.fillStyle = '#5B3D28'; ctx.fill();
+    ctx.strokeStyle = '#1C2632'; ctx.lineWidth = 2; ctx.stroke();
+  } else {
+    ctx.fillStyle = '#0A1624'; ctx.fill();
+    ctx.fillStyle = 'rgba(245,160,65,0.85)';
+    ctx.fillRect(59, -35, 8, 7);
+    ctx.fillRect(75, -37, 8, 7);
+  }
+
+  // Hull
+  hullPath();
+  if (isWoodcut) {
+    ctx.fillStyle = '#141416';
+    ctx.fill();
+    ctx.strokeStyle = '#EDE2CB';
+    ctx.lineWidth = 2.6;
+    ctx.stroke();
+    // Carved plank lines along hull
+    ctx.strokeStyle = '#EDE2CB';
+    ctx.lineWidth = 1.6;
+    for (let k = 0; k < 4; k++) {
+      const oy = -4 + k * 9;
+      ctx.beginPath();
+      ctx.moveTo(-98 + k * 8, oy);
+      ctx.quadraticCurveTo(-10, oy + 9, 94 - k * 6, oy - 5);
+      ctx.stroke();
+    }
+  } else if (isMap) {
+    ctx.fillStyle = '#7C4F2E';
+    ctx.fill();
+    ctx.strokeStyle = '#1C2632';
+    ctx.lineWidth = 2.4;
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(242,232,213,0.45)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(-88, 2); ctx.lineTo(86, 0);
+    ctx.moveTo(-74, 14); ctx.lineTo(76, 12);
+    ctx.stroke();
+  } else {
+    const hg = ctx.createLinearGradient(-115, -20, 120, 35);
+    hg.addColorStop(0, '#1B2D3E');
+    hg.addColorStop(0.5, '#091420');
+    hg.addColorStop(1, '#060D16');
+    ctx.fillStyle = hg;
+    ctx.fill();
+    // Firelight bounce along lower bow & gunwale
+    ctx.strokeStyle = 'rgba(242,138,48,0.85)';
+    ctx.lineWidth = 2.8;
+    ctx.beginPath();
+    ctx.moveTo(-112, -26);
+    ctx.quadraticCurveTo(-92, 22, -45, 34);
+    ctx.lineTo(25, 34);
+    ctx.stroke();
+  }
+
+  ctx.restore();
+}
+
+// =========================================================================
+// FRAME 0 — DIRECTION A: MOTION DESIGN (TACTICAL CARTOGRAPHY & TIDE CUTAWAY)
+// =========================================================================
+function drawDirectionA() {
+  const rng = mulberry32(SEED + 101);
+
+  // 1. Warm desk / parchment paper base (#F2E7D3)
+  const bg = ctx.createRadialGradient(W * 0.45, H * 0.42, 80, W * 0.5, H * 0.5, W * 0.78);
+  bg.addColorStop(0, '#F7EFE0');
+  bg.addColorStop(0.7, '#EFE2C9');
+  bg.addColorStop(1, '#E0CFAF');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle cartographic grid lines
+  ctx.strokeStyle = 'rgba(30, 52, 74, 0.08)';
+  ctx.lineWidth = 1;
+  for (let x = 0; x < W; x += 64) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y < H; y += 64) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+  // 2. Topographic contour islands (left & upper-right banks of Bạch Đằng estuary)
+  function drawLandMass(points, baseColor) {
+    ctx.save();
+    for (let layer = 0; layer < 4; layer++) {
+      ctx.beginPath();
+      const shrink = layer * 16;
+      points.forEach((pt, i) => {
+        const px = pt[0] + (pt[2] || 0) * shrink;
+        const py = pt[1] + (pt[3] || 0) * shrink;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.closePath();
+      if (layer === 0) {
+        ctx.fillStyle = baseColor;
+        ctx.fill();
+        ctx.strokeStyle = '#8C7A5B';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      } else {
+        ctx.strokeStyle = `rgba(115, 96, 68, ${0.32 - layer * 0.06})`;
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  // River Prussian-blue bathymetry band curving from upper-left to bottom-center
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(150, -20);
+  ctx.bezierCurveTo(260, 140, 290, 260, 420, 360);
+  ctx.bezierCurveTo(540, 455, 580, 560, 520, 740);
+  ctx.lineTo(940, 740);
+  ctx.bezierCurveTo(900, 520, 810, 390, 680, 280);
+  ctx.bezierCurveTo(560, 180, 510, 80, 450, -20);
+  ctx.closePath();
+  const riverG = ctx.createLinearGradient(250, 0, 780, 720);
+  riverG.addColorStop(0, '#2B5773');
+  riverG.addColorStop(0.5, '#1F445E');
+  riverG.addColorStop(1, '#17344A');
+  ctx.fillStyle = riverG;
+  ctx.fill();
+
+  // Inner shallow bathymetry contours (sandbars & stake zones)
+  ctx.strokeStyle = 'rgba(205, 226, 238, 0.22)';
+  ctx.lineWidth = 1.5;
+  for (let i = 1; i <= 3; i++) {
+    ctx.beginPath();
+    ctx.moveTo(180 + i * 28, -10);
+    ctx.bezierCurveTo(285 + i * 22, 140, 320 + i * 20, 260, 445 + i * 18, 355);
+    ctx.bezierCurveTo(565 + i * 15, 450, 600 + i * 16, 560, 550 + i * 16, 730);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Land masses framing river (Yên Giang, Tràng Kênh)
+  drawLandMass([[0,0,0,0],[165,0,-1,0],[255,155,-1,0.3],[355,305,-1,0.5],[480,455,-1,0.6],[505,720,-1,0],[0,720,0,0]], '#E5D5B5');
+  drawLandMass([[445,0,1,0],[1280,0,0,0],[1280,460,0,0],[840,420,1,-0.4],[665,270,1,-0.3],[520,115,1,-0.2]], '#E2D1B0');
+
+  // Halftone dot shading over river channel
+  ctx.fillStyle = 'rgba(12, 26, 40, 0.16)';
+  for (let y = 12; y < H; y += 12) {
+    for (let x = 200; x < 920; x += 12) {
+      if ((x + y) % 24 === 0 && x > 220 + y * 0.35 && x < 540 + y * 0.55) {
+        ctx.beginPath(); ctx.arc(x, y, 1.5, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+  }
+
+  // Submerged stake field markers (dotted iron pins across the choke point)
+  for (let row = 0; row < 3; row++) {
+    for (let col = 0; col < 11; col++) {
+      const sx = 435 + col * 24 + (row % 2) * 11;
+      const sy = 345 + row * 19 - col * 5.2;
+      ctx.fillStyle = '#E8C068';
+      ctx.beginPath(); ctx.arc(sx, sy, 3.8, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#182430'; ctx.lineWidth = 1.2; ctx.stroke();
+    }
+  }
+
+  // Hand-drawn vermilion felt-tip marker circle around BÃI CỌC YÊN GIANG
+  ctx.save();
+  ctx.strokeStyle = '#C63124';
+  ctx.lineWidth = 5.5;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  for (let a = 0; a <= Math.PI * 2.08; a += 0.14) {
+    const rx = 148 + Math.sin(a * 3) * 5;
+    const ry = 56 + Math.cos(a * 2) * 4;
+    const px = 565 + Math.cos(a - 0.25) * rx;
+    const py = 335 + Math.sin(a - 0.25) * ry;
+    if (a === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+  ctx.restore();
+
+  // Tactical dashed arrow: Mongol fleet advancing downriver (amber/ochre)
+  ctx.save();
+  ctx.strokeStyle = '#E6A832';
+  ctx.lineWidth = 5;
+  ctx.setLineDash([14, 9]);
+  ctx.beginPath();
+  ctx.moveTo(315, 72);
+  ctx.quadraticCurveTo(420, 185, 520, 292);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  // Arrowhead
+  ctx.fillStyle = '#E6A832';
+  ctx.beginPath();
+  ctx.moveTo(532, 304); ctx.lineTo(506, 294); ctx.lineTo(520, 278); ctx.closePath(); ctx.fill();
+
+  // Small stylized ship icons along Mongol route
+  for (let i = 0; i < 4; i++) {
+    const bx = 340 + i * 42, by = 108 + i * 44;
+    ctx.save(); ctx.translate(bx, by); ctx.rotate(0.78);
+    ctx.fillStyle = '#F7EFE0'; ctx.strokeStyle = '#182430'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(14, 0); ctx.lineTo(-10, -7); ctx.lineTo(-6, 0); ctx.lineTo(-10, 7); ctx.closePath();
+    ctx.fill(); ctx.stroke(); ctx.restore();
+  }
+
+  // Đại Việt ambush arrows from both flanks (vermilion)
+  ctx.strokeStyle = '#C63124';
+  ctx.lineWidth = 4.5;
+  function drawAmbushArrow(x1, y1, cx, cy, x2, y2) {
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo(cx, cy, x2, y2); ctx.stroke();
+    const ang = Math.atan2(y2 - cy, x2 - cx);
+    ctx.fillStyle = '#C63124';
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - Math.cos(ang - 0.45) * 16, y2 - Math.sin(ang - 0.45) * 16);
+    ctx.lineTo(x2 - Math.cos(ang + 0.45) * 16, y2 - Math.sin(ang + 0.45) * 16);
+    ctx.closePath(); ctx.fill();
+  }
+  drawAmbushArrow(245, 360, 340, 375, 425, 355);
+  drawAmbushArrow(680, 175, 650, 235, 610, 285);
+  ctx.restore();
+
+  // Map labels on clean paper tags
+  function mapTag(x, y, text, sub, accent = '#182430') {
+    ctx.save();
+    ctx.font = 'bold 15px "DejaVu Sans", sans-serif';
+    const tw = Math.max(ctx.measureText(text).width, sub ? ctx.measureText(sub).width * 0.85 : 0) + 26;
+    const th = sub ? 44 : 28;
+    ctx.shadowColor = 'rgba(20, 28, 38, 0.25)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 4;
+    ctx.fillStyle = '#FBF6EC';
+    tornRect(ctx, x, y, tw, th, rng, 2.2);
+    ctx.fill();
+    ctx.shadowColor = 'transparent';
+    ctx.fillStyle = accent;
+    ctx.fillRect(x, y, 5, th);
+    ctx.fillStyle = '#182430';
+    ctx.fillText(text, x + 13, y + 19);
+    if (sub) {
+      ctx.font = '12px "DejaVu Sans", sans-serif';
+      ctx.fillStyle = '#536270';
+      ctx.fillText(sub, x + 13, y + 36);
+    }
+    ctx.restore();
+  }
+  mapTag(68, 226, 'HẠM ĐỘI Ô MÃ NHI', '400 chiến thuyền tiến vào', '#C78D24');
+  mapTag(64, 344, 'PHỤC BINH ĐẠI VIỆT', 'Chờ hiệu lệnh nước rút', '#C63124');
+  mapTag(445, 412, 'BÃI CỌC YÊN GIANG', 'Đóng ngầm dưới mực triều cao', '#C63124');
+
+  // 3. TOP-LEFT STATEMENT CARD (Vox torn-paper title strip)
+  ctx.save();
+  ctx.shadowColor = 'rgba(20, 28, 38, 0.28)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 6;
+  ctx.fillStyle = '#FBF7EE';
+  tornRect(ctx, 42, 34, 466, 128, rng, 3.5);
+  ctx.fill();
+  ctx.shadowColor = 'transparent';
+  // Highlighter yellow strip behind "CÁI BẪY THỦY TRIỀU"
+  ctx.fillStyle = '#F1C644';
+  ctx.fillRect(62, 108, 290, 26);
+  ctx.fillStyle = '#C63124';
+  ctx.font = 'bold 13px "DejaVu Sans", sans-serif';
+  ctx.fillText('BẢN A · MOTION DESIGN / ATLAS CHIẾN THUẬT', 64, 60);
+  ctx.fillStyle = '#14213D';
+  ctx.font = 'bold 31px "DejaVu Sans", sans-serif';
+  ctx.fillText('ĐÊM BẠCH ĐẰNG 1288', 64, 98);
+  ctx.font = 'bold 19px "DejaVu Sans", sans-serif';
+  ctx.fillText('CÁI BẪY THỦY TRIỀU 6 GIỜ', 68, 128);
+  ctx.restore();
+
+  // 4. RIGHT-SIDE TORN PAPER CUTAWAY CARD: RIVER CROSS-SECTION (HOW IT WORKS)
+  const cx = 740, cy = 48, cw = 496, ch = 530;
+  ctx.save();
+  ctx.shadowColor = 'rgba(18, 28, 40, 0.34)'; ctx.shadowBlur = 22; ctx.shadowOffsetX = 6; ctx.shadowOffsetY = 10;
+  ctx.fillStyle = '#FBF6EB';
+  tornRect(ctx, cx, cy, cw, ch, rng, 3.8);
+  ctx.fill();
+  ctx.shadowColor = 'transparent';
+
+  // Card header
+  ctx.fillStyle = '#14213D';
+  ctx.fillRect(cx + 22, cy + 20, cw - 44, 34);
+  ctx.fillStyle = '#FBF6EB';
+  ctx.font = 'bold 14px "DejaVu Sans", sans-serif';
+  ctx.fillText('MẶT CẮT ĐÁY SÔNG · CƠ CHẾ TRIỀU RÚT', cx + 34, cy + 42);
+
+  // Inner cutaway diagram viewport
+  const vx = cx + 22, vy = cy + 68, vw = cw - 44, vh = 356;
+  ctx.save();
+  ctx.beginPath(); ctx.rect(vx, vy, vw, vh); ctx.clip();
+
+  // Sky inside cutaway
+  const skyA = ctx.createLinearGradient(vx, vy, vx, vy + 160);
+  skyA.addColorStop(0, '#DCE6EC');
+  skyA.addColorStop(1, '#F2E7D3');
+  ctx.fillStyle = skyA;
+  ctx.fillRect(vx, vy, vw, vh);
+
+  // High tide dashed reference line (04:00 · +3.2m)
+  const highY = vy + 150;
+  const lowY = vy + 240;
+  ctx.fillStyle = 'rgba(43, 87, 115, 0.14)';
+  ctx.fillRect(vx, highY, vw, lowY - highY);
+  ctx.strokeStyle = '#2B5773';
+  ctx.lineWidth = 2;
+  ctx.setLineDash([7, 5]);
+  ctx.beginPath(); ctx.moveTo(vx, highY); ctx.lineTo(vx + vw, highY); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Current low tide water body (09:00 · +0.6m)
+  const watG = ctx.createLinearGradient(vx, lowY, vx, vy + vh);
+  watG.addColorStop(0, '#2C6182');
+  watG.addColorStop(1, '#153449');
+  ctx.fillStyle = watG;
+  ctx.fillRect(vx, lowY, vw, vh - (lowY - vy));
+
+  // Riverbed mud cutaway
+  ctx.fillStyle = '#5D4834';
+  ctx.beginPath();
+  ctx.moveTo(vx, vy + vh);
+  ctx.lineTo(vx, vy + vh - 68);
+  ctx.quadraticCurveTo(vx + vw * 0.5, vy + vh - 86, vx + vw, vy + vh - 62);
+  ctx.lineTo(vx + vw, vy + vh);
+  ctx.closePath();
+  ctx.fill();
+
+  // Iron-tipped wooden stakes embedded in riverbed
+  const stakeXs = [vx + 56, vx + 124, vx + 196, vx + 272, vx + 342];
+  stakeXs.forEach((sx, idx) => {
+    const topY = vy + 168 + (idx % 2) * 8;
+    // Wooden shaft
+    ctx.fillStyle = '#8C5B32';
+    ctx.strokeStyle = '#182430';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(sx - 8, vy + vh - 25);
+    ctx.lineTo(sx - 6, topY + 26);
+    ctx.lineTo(sx + 6, topY + 26);
+    ctx.lineTo(sx + 8, vy + vh - 25);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    // Forged iron spear tip
+    ctx.fillStyle = idx === 2 ? '#C63124' : '#3E4C59';
+    ctx.beginPath();
+    ctx.moveTo(sx - 7, topY + 26);
+    ctx.lineTo(sx, topY);
+    ctx.lineTo(sx + 7, topY + 26);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+  });
+
+  // Mongol war junk tilting onto stake #3
+  drawWarJunk(ctx, vx + 224, lowY - 26, 0.88, -0.14, 'map');
+
+  // Impact ring around pierced hull
+  ctx.strokeStyle = '#C63124';
+  ctx.lineWidth = 3.5;
+  ctx.beginPath(); ctx.arc(vx + 196, lowY - 38, 25, 0, Math.PI * 2); ctx.stroke();
+
+  // Water surface crisp wave line
+  ctx.strokeStyle = '#E8F3F8';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  for (let px = vx; px <= vx + vw; px += 12) {
+    const wy = lowY + Math.sin(px * 0.08) * 3;
+    if (px === vx) ctx.moveTo(px, wy); else ctx.lineTo(px, wy);
+  }
+  ctx.stroke();
+
+  // Clean pill badges for depth labels (zero overlap with ship or stakes!)
+  function pill(x, y, txt, fg, bg) {
+    ctx.font = 'bold 11.5px "DejaVu Sans", sans-serif';
+    const w = ctx.measureText(txt).width + 14;
+    ctx.fillStyle = bg;
+    ctx.fillRect(x, y - 14, w, 20);
+    ctx.fillStyle = fg;
+    ctx.fillText(txt, x + 7, y);
+  }
+  pill(vx + 10, vy + 24, '04:00 · TRIỀU LÊN (+3.2m)', '#14213D', 'rgba(251,246,235,0.92)');
+  pill(vx + 10, vy + 276, '09:00 · TRIỀU RÚT (+0.6m) — CỌC XUYÊN THÂN THUYỀN', '#FBF6EB', '#C63124');
+
+  // Vertical drop arrow (-2.6m) cleanly in right clear channel
+  const ax = vx + vw - 36;
+  ctx.strokeStyle = '#C63124'; ctx.lineWidth = 2.6;
+  ctx.beginPath(); ctx.moveTo(ax, highY + 6); ctx.lineTo(ax, lowY - 6); ctx.stroke();
+  ctx.fillStyle = '#C63124';
+  ctx.beginPath(); ctx.moveTo(ax, lowY - 2); ctx.lineTo(ax - 6, lowY - 14); ctx.lineTo(ax + 6, lowY - 14); ctx.closePath(); ctx.fill();
+  pill(ax - 58, (highY + lowY) * 0.5 + 4, '-2.6m', '#C63124', 'rgba(251,246,235,0.94)');
+
+  ctx.restore();
+  ctx.strokeStyle = '#14213D'; ctx.lineWidth = 2; ctx.strokeRect(vx, vy, vw, vh);
+
+  // Caption under cutaway
+  ctx.fillStyle = '#14213D';
+  ctx.font = 'bold 14px "DejaVu Sans", sans-serif';
+  ctx.fillText('Cọc gỗ lim dài 2–3m, đầu bịt sắt nhọn', cx + 24, cy + 452);
+  ctx.fillStyle = '#4B5A68';
+  ctx.font = '13px "DejaVu Sans", sans-serif';
+  ctx.fillText('Đủ thấp để thuyền nhẹ Đại Việt lướt qua lúc nước lớn,', cx + 24, cy + 474);
+  ctx.fillText('nhưng khóa chặt đại chiến thuyền Nguyên Mông khi triều rút.', cx + 24, cy + 494);
+  ctx.restore();
+
+  // 5. BOTTOM COUNTDOWN TIMELINE BAR
+  const bx = 42, by = 612, bw = 1194, bh = 74;
+  ctx.save();
+  ctx.shadowColor = 'rgba(20, 28, 38, 0.22)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 4;
+  ctx.fillStyle = '#14213D';
+  tornRect(ctx, bx, by, bw, bh, rng, 2.5);
+  ctx.fill();
+  ctx.shadowColor = 'transparent';
+
+  ctx.fillStyle = '#F1C644';
+  ctx.font = 'bold 13px "DejaVu Sans", sans-serif';
+  ctx.fillText('ĐẾM NGƯỢC CON NƯỚC · 09/04/1288', bx + 24, by + 26);
+
+  // Progress bar
+  const px0 = bx + 24, py0 = by + 40, pw = bw - 48;
+  ctx.fillStyle = 'rgba(251, 246, 235, 0.18)';
+  ctx.fillRect(px0, py0, pw, 8);
+  ctx.fillStyle = '#C63124';
+  ctx.fillRect(px0, py0, pw * 0.78, 8);
+
+  const ticks = [
+    { p: 0.0, t: '04:00 · Nhử địch' },
+    { p: 0.30, t: '06:00 · Phản công' },
+    { p: 0.62, t: '08:00 · Triều rút mạnh' },
+    { p: 0.78, t: '09:00 · BẪY CỌC SẬP' },
+    { p: 1.0, t: '10:00 · Toàn thắng' }
+  ];
+  ticks.forEach((tk, idx) => {
+    const tx = px0 + pw * tk.p;
+    ctx.fillStyle = idx === 3 ? '#F1C644' : '#FBF6EB';
+    ctx.beginPath(); ctx.arc(tx, py0 + 4, idx === 3 ? 7 : 4.5, 0, Math.PI * 2); ctx.fill();
+    ctx.font = idx === 3 ? 'bold 13px "DejaVu Sans", sans-serif' : '12px "DejaVu Sans", sans-serif';
+    ctx.textAlign = idx === 0 ? 'left' : (idx === ticks.length - 1 ? 'right' : 'center');
+    if (idx === 3) {
+      ctx.fillStyle = '#F1C644';
+      ctx.fillText(tk.t, tx, by + 26);
+    } else {
+      ctx.fillStyle = 'rgba(251,246,235,0.88)';
+      ctx.fillText(tk.t, tx, by + 66);
+    }
+  });
+  ctx.textAlign = 'left';
+  ctx.restore();
+
+  addGrain(ctx, W, H, 12, SEED + 11, true);
+}
+
+// =========================================================================
+// FRAME 1 — DIRECTION B: HAND-MADE WOODCUT & INK WASH ON MULBERRY PAPER
+// =========================================================================
+function drawDirectionB() {
+  const rng = mulberry32(SEED + 202);
+
+  // 1. Laid mulberry paper margin (giấy dó)
+  ctx.fillStyle = '#EADEC7';
+  ctx.fillRect(0, 0, W, H);
+  // Subtle laid paper horizontal chain lines
+  ctx.strokeStyle = 'rgba(130, 108, 76, 0.11)';
+  ctx.lineWidth = 1;
+  for (let y = 0; y < H; y += 6) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y + (rng() - 0.5) * 1.2); ctx.stroke();
+  }
+
+  // 2. Printed black woodblock plate inside margin (wider bottom margin for letterpress caption)
+  const mx = 52, my = 38, pw = W - 104, ph = H - 122;
+  ctx.save();
+  tornRect(ctx, mx, my, pw, ph, rng, 4.5);
+  ctx.fillStyle = '#121316';
+  ctx.fill();
+  ctx.clip();
+
+  // U-gouge radial sky rays carved out behind the crescent moon (light = carved paper white!)
+  const moonX = mx + pw * 0.21, moonY = my + ph * 0.19;
+  for (let i = 0; i < 120; i++) {
+    const ang = (i / 120) * Math.PI * 2 + (rng() - 0.5) * 0.03;
+    const r0 = 46 + rng() * 30;
+    const r1 = r0 + 80 + rng() * 340;
+    ctx.strokeStyle = '#EADEC7';
+    ctx.lineWidth = 1.6 + Math.max(0, 1 - r0 / 320) * 4.5;
+    ctx.lineCap = 'butt';
+    ctx.beginPath();
+    ctx.moveTo(moonX + Math.cos(ang) * r0, moonY + Math.sin(ang) * r0);
+    ctx.lineTo(moonX + Math.cos(ang) * r1, moonY + Math.sin(ang) * r1);
+    ctx.stroke();
+  }
+  // Carved crescent moon
+  ctx.fillStyle = '#EADEC7';
+  ctx.beginPath(); ctx.arc(moonX, moonY, 38, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#121316';
+  ctx.beginPath(); ctx.arc(moonX + 13, moonY - 7, 33, 0, Math.PI * 2); ctx.fill();
+
+  // Horizontal sweeping sky gouges on right side (storm clouds)
+  for (let k = 0; k < 140; k++) {
+    const gx = mx + pw * 0.35 + rng() * pw * 0.65;
+    const gy = my + 12 + rng() * ph * 0.40;
+    const len = 35 + rng() * 110;
+    ctx.strokeStyle = '#EADEC7';
+    ctx.lineWidth = 1.2 + rng() * 2.8;
+    ctx.beginPath();
+    ctx.moveTo(gx, gy);
+    ctx.quadraticCurveTo(gx + len * 0.5, gy - 6 + rng() * 12, gx + len, gy + (rng() - 0.5) * 8);
+    ctx.stroke();
+  }
+
+  // 3. Limestone karst mountains of Bạch Đằng (black wood + carved sunlit slope hatching!)
+  const peaks = [
+    { x: mx + 120, w: 280, h: 210 },
+    { x: mx + 360, w: 300, h: 245 },
+    { x: mx + 640, w: 260, h: 175 },
+    { x: mx + 920, w: 320, h: 255 },
+    { x: mx + 1120, w: 240, h: 195 }
+  ];
+  const horizonY = my + ph * 0.56;
+  peaks.forEach((pk, idx) => {
+    ctx.beginPath();
+    ctx.moveTo(pk.x - pk.w * 0.6, horizonY);
+    ctx.lineTo(pk.x - pk.w * 0.34, horizonY - pk.h * 0.65);
+    ctx.lineTo(pk.x - pk.w * 0.12, horizonY - pk.h * 0.96);
+    ctx.lineTo(pk.x + pk.w * 0.05, horizonY - pk.h);
+    ctx.lineTo(pk.x + pk.w * 0.25, horizonY - pk.h * 0.72);
+    ctx.lineTo(pk.x + pk.w * 0.58, horizonY);
+    ctx.closePath();
+    ctx.fillStyle = '#121316';
+    ctx.fill();
+    // White knife contour halo along moonlit left ridge
+    ctx.strokeStyle = '#EADEC7';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(pk.x - pk.w * 0.58, horizonY);
+    ctx.lineTo(pk.x - pk.w * 0.34, horizonY - pk.h * 0.65);
+    ctx.lineTo(pk.x - pk.w * 0.12, horizonY - pk.h * 0.96);
+    ctx.lineTo(pk.x + pk.w * 0.05, horizonY - pk.h);
+    ctx.stroke();
+    // Directional slope gouges on moonlit face
+    for (let s = 0; s < 22; s++) {
+      const f = s / 22;
+      const sx = pk.x - pk.w * 0.05 - f * pk.w * 0.32;
+      const sy = horizonY - pk.h * (0.92 - f * 0.65);
+      ctx.strokeStyle = '#EADEC7';
+      ctx.lineWidth = 1.4 + (1 - f) * 1.4;
+      ctx.beginPath();
+      ctx.moveTo(sx, sy);
+      ctx.lineTo(sx - 22 - rng() * 24, sy + 28 + rng() * 26);
+      ctx.stroke();
+    }
+  });
+
+  // 4. River water base + dramatic Hokusai/woodcut carved wave arcs
+  ctx.fillStyle = '#121316';
+  ctx.fillRect(mx, horizonY, pw, my + ph - horizonY);
+
+  // Carved horizontal & swirling wave cuts (dense far, coarse near!)
+  for (let row = 0; row < 34; row++) {
+    const t = row / 33;
+    const wy = horizonY + 8 + t * t * (ph * 0.44);
+    const segs = 12 + Math.floor((1 - t) * 14);
+    for (let s = 0; s < segs; s++) {
+      const wx = mx + (s + rng() * 0.6) * (pw / segs);
+      const wl = (30 + t * 88) * (0.65 + rng() * 0.5);
+      ctx.strokeStyle = '#EADEC7';
+      ctx.lineWidth = 1.2 + t * 3.8;
+      ctx.beginPath();
+      ctx.moveTo(wx, wy);
+      ctx.quadraticCurveTo(wx + wl * 0.5, wy - (4 + t * 14), wx + wl, wy + (rng() - 0.5) * 6);
+      ctx.stroke();
+    }
+  }
+
+  // 5. Distant Mongol ships (left midground) + HERO tilting war junk (right center)
+  drawWarJunk(ctx, mx + 290, horizonY + 55, 0.72, 0.06, 'woodcut');
+  drawWarJunk(ctx, mx + 745, horizonY + 92, 1.55, -0.17, 'woodcut');
+
+  // 6. ONE COLOUR PLATE ONLY: Mineral Cinnabar Red & Flame Amber (printed ONLY on carved light!)
+  // Fire-raft flames bursting around the lead hull + war banners + glowing embers
+  function drawWoodcutFlame(fx, fy, scale) {
+    // First carve white paper out so the red ink plate glows from white, never sits flat on black
+    ctx.save();
+    ctx.translate(fx, fy);
+    ctx.scale(scale, scale);
+    const tongues = [[-22, 0, -34, -68, -6, -96], [-4, 0, -14, -85, 10, -125], [14, 0, 26, -74, 34, -90], [28, 0, 44, -46, 52, -62]];
+    tongues.forEach(tg => {
+      ctx.beginPath();
+      ctx.moveTo(tg[0] - 12, tg[1]);
+      ctx.quadraticCurveTo(tg[2], tg[3], tg[4], tg[5]);
+      ctx.quadraticCurveTo(tg[2] + 22, tg[3] + 10, tg[0] + 14, tg[1]);
+      ctx.closePath();
+      ctx.fillStyle = '#EADEC7';
+      ctx.fill();
+      // Slight woodblock misregistration (+3px, -2px) cinnabar ink plate!
+      ctx.save();
+      ctx.translate(3, -2);
+      ctx.fillStyle = 'rgba(198, 48, 32, 0.88)';
+      ctx.fill();
+      ctx.restore();
+    });
+    // Hot core cuts
+    ctx.fillStyle = '#E8A838';
+    ctx.beginPath(); ctx.ellipse(4, -22, 18, 28, -0.1, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+  drawWoodcutFlame(mx + 565, horizonY + 138, 1.08);
+  drawWoodcutFlame(mx + 472, horizonY + 115, 0.62);
+
+  // Carved cinnabar spark stabs rising in wind
+  for (let i = 0; i < 42; i++) {
+    const sx = mx + 440 + rng() * 340;
+    const sy = horizonY - 120 + rng() * 240;
+    ctx.fillStyle = i % 3 === 0 ? '#EADEC7' : '#C63020';
+    ctx.beginPath();
+    ctx.ellipse(sx, sy, 2 + rng() * 5, 1.2 + rng() * 2, -0.45, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // 7. Foreground jagged forest of wooden stakes emerging from receding tide!
+  const fgStakes = [
+    { x: mx + 125, h: 170, w: 22, tilt: 0.08 },
+    { x: mx + 230, h: 135, w: 18, tilt: -0.05 },
+    { x: mx + 355, h: 118, w: 16, tilt: 0.04 },
+    { x: mx + 648, h: 148, w: 20, tilt: -0.07 },
+    { x: mx + 875, h: 165, w: 22, tilt: 0.06 },
+    { x: mx + 1015, h: 192, w: 26, tilt: -0.09 },
+    { x: mx + 1110, h: 145, w: 20, tilt: 0.05 }
+  ];
+  fgStakes.forEach(st => {
+    ctx.save();
+    ctx.translate(st.x, my + ph + 10);
+    ctx.rotate(st.tilt);
+    // Stake body (black wood + sharp white knife outline)
+    ctx.beginPath();
+    ctx.moveTo(-st.w * 0.55, 0);
+    ctx.lineTo(-st.w * 0.42, -st.h + 44);
+    ctx.lineTo(0, -st.h);
+    ctx.lineTo(st.w * 0.42, -st.h + 44);
+    ctx.lineTo(st.w * 0.55, 0);
+    ctx.closePath();
+    ctx.fillStyle = '#121316';
+    ctx.fill();
+    ctx.strokeStyle = '#EADEC7';
+    ctx.lineWidth = 2.8;
+    ctx.stroke();
+    // Carved iron point sheen on left side
+    ctx.fillStyle = '#EADEC7';
+    ctx.beginPath();
+    ctx.moveTo(-st.w * 0.32, -st.h + 42);
+    ctx.lineTo(0, -st.h + 3);
+    ctx.lineTo(-2, -st.h + 42);
+    ctx.closePath();
+    ctx.fill();
+    // Woodgrain gouge streaks
+    ctx.strokeStyle = '#EADEC7'; ctx.lineWidth = 1.3;
+    for (let g = 0; g < 4; g++) {
+      ctx.beginPath();
+      ctx.moveTo(-st.w * 0.28 + g * 3, -st.h + 52 + g * 12);
+      ctx.lineTo(-st.w * 0.26 + g * 3, -18);
+      ctx.stroke();
+    }
+    ctx.restore();
+    // Foaming carved collar wave around stake base
+    ctx.strokeStyle = '#EADEC7';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(st.x, my + ph - 32, st.w * 1.4, Math.PI * 1.05, Math.PI * 1.95);
+    ctx.stroke();
+  });
+
+  // Red woodblock seal stamp in top-right corner of plate
+  ctx.fillStyle = '#EADEC7';
+  ctx.fillRect(mx + pw - 74, my + 24, 46, 82);
+  ctx.fillStyle = '#C63020';
+  ctx.fillRect(mx + pw - 72, my + 26, 42, 78);
+  ctx.strokeStyle = '#EADEC7'; ctx.lineWidth = 2.2;
+  ctx.strokeRect(mx + pw - 67, my + 31, 32, 68);
+  ctx.fillStyle = '#EADEC7';
+  ctx.font = 'bold 17px "DejaVu Serif", serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('12', mx + pw - 51, my + 60);
+  ctx.fillText('88', mx + pw - 51, my + 84);
+  ctx.textAlign = 'left';
+
+  // Subtle wood grain speckles across plate
+  for (let i = 0; i < 220; i++) {
+    ctx.fillStyle = rng() > 0.5 ? 'rgba(234,222,199,0.16)' : 'rgba(18,19,22,0.22)';
+    ctx.fillRect(mx + rng() * pw, my + rng() * ph, 8 + rng() * 44, 1.3);
+  }
+  ctx.restore();
+
+  // 8. Letterpress caption in bottom paper margin (never covering the image!)
+  ctx.fillStyle = '#18181A';
+  ctx.font = 'bold 13px "DejaVu Serif", serif';
+  ctx.fillText('BẢN B · TRANH KHẮC GỖ & THỦY MẶC TRÊN GIẤY DÓ', mx, H - 56);
+  ctx.font = 'bold 24px "DejaVu Serif", serif';
+  ctx.fillText('ĐÊM BẠCH ĐẰNG 1288 — CON NƯỚC RÚT, CỌC NGẦM LỘ DIỆN', mx, H - 24);
+  ctx.fillStyle = '#C63020';
+  ctx.font = 'italic 15px "DejaVu Serif", serif';
+  ctx.textAlign = 'right';
+  ctx.fillText('Khắc bản I · Bãi cọc Yên Giang', W - mx, H - 26);
+  ctx.textAlign = 'left';
+
+  addGrain(ctx, W, H, 15, SEED + 22, true);
+}
+
+// =========================================================================
+// FRAME 2 — DIRECTION C: 2D STYLIZED CINEMA (PRUSSIAN BLUE & TORCHLIGHT)
+// =========================================================================
+function drawDirectionC() {
+  const rng = mulberry32(SEED + 303);
+
+  // 1. Pre-dawn Prussian-blue sky gradient (lifted filmic shadows, never pure #000)
+  const sky = ctx.createLinearGradient(0, 0, 0, H * 0.62);
+  sky.addColorStop(0, '#0C1724');
+  sky.addColorStop(0.42, '#17314B');
+  sky.addColorStop(0.78, '#2D5879');
+  sky.addColorStop(1, '#6C94AD');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, W, H);
+
+  // Soft moon glow breaking through mist (upper-left)
+  const mx = W * 0.22, my = H * 0.22;
+  const moonHalo = ctx.createRadialGradient(mx, my, 12, mx, my, 270);
+  moonHalo.addColorStop(0, 'rgba(225, 238, 245, 0.85)');
+  moonHalo.addColorStop(0.18, 'rgba(162, 198, 220, 0.38)');
+  moonHalo.addColorStop(0.55, 'rgba(68, 114, 148, 0.14)');
+  moonHalo.addColorStop(1, 'rgba(18, 42, 66, 0)');
+  ctx.fillStyle = moonHalo;
+  ctx.fillRect(0, 0, W, H * 0.65);
+
+  ctx.fillStyle = '#E6F0F5';
+  ctx.beginPath(); ctx.arc(mx, my, 20, 0, Math.PI * 2); ctx.fill();
+
+  // 2. Layered atmospheric Hạ Long / Bạch Đằng karst mountain silhouettes (3 depth planes)
+  const horizonY = H * 0.56;
+  function drawKarstLayer(yBase, amp, color, seedOff, mistAlpha) {
+    ctx.beginPath();
+    ctx.moveTo(0, horizonY + 10);
+    for (let x = 0; x <= W; x += 16) {
+      const n = fbm(x * 0.0045 + seedOff, seedOff, 4, SEED);
+      const crag = Math.pow(Math.max(0, Math.sin(x * 0.009 + seedOff * 2.1) * 0.5 + 0.5), 1.7);
+      const h = (n * 0.55 + crag * 0.45) * amp;
+      ctx.lineTo(x, yBase - h);
+    }
+    ctx.lineTo(W, horizonY + 10);
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+
+    // Drifting low volumetric fog band at base of karst
+    const fg = ctx.createLinearGradient(0, yBase - amp * 0.32, 0, horizonY + 8);
+    fg.addColorStop(0, `rgba(142, 180, 202, 0)`);
+    fg.addColorStop(1, `rgba(142, 180, 202, ${mistAlpha})`);
+    ctx.fillStyle = fg;
+    ctx.fillRect(0, yBase - amp * 0.35, W, amp * 0.4 + 20);
+  }
+  drawKarstLayer(horizonY, 175, '#2E5674', 1.2, 0.24);
+  drawKarstLayer(horizonY + 4, 142, '#1D3C56', 4.7, 0.22);
+  drawKarstLayer(horizonY + 8, 96, '#122638', 8.3, 0.16);
+
+  // 3. Dark tidal river water with cold moonlight reflection + warm fire-raft reflection
+  const wat = ctx.createLinearGradient(0, horizonY, 0, H);
+  wat.addColorStop(0, '#2B5370');
+  wat.addColorStop(0.28, '#163047');
+  wat.addColorStop(0.7, '#0D1E2E');
+  wat.addColorStop(1, '#0A1520');
+  ctx.fillStyle = wat;
+  ctx.fillRect(0, horizonY, W, H - horizonY);
+
+  // Shimmering moon ripples across river
+  for (let i = 0; i < 85; i++) {
+    const t = rng();
+    const ry = horizonY + 6 + t * t * (H - horizonY - 20);
+    const spread = 55 + t * 220;
+    const rx = mx + (rng() - 0.5) * spread;
+    const rw = 16 + t * 68;
+    ctx.fillStyle = `rgba(210, 232, 245, ${0.08 + (1 - Math.abs(rx - mx) / spread) * 0.24})`;
+    ctx.fillRect(rx - rw * 0.5, ry, rw, 1.4 + t * 2.2);
+  }
+
+  // 4. Fire-raft atmospheric glow (the warm amber anchor splitting the Prussian blue!)
+  const fireX = W * 0.45, fireY = horizonY + 72;
+  const fGlow = ctx.createRadialGradient(fireX, fireY, 10, fireX, fireY, 360);
+  fGlow.addColorStop(0, 'rgba(255, 206, 118, 0.92)');
+  fGlow.addColorStop(0.18, 'rgba(242, 128, 38, 0.62)');
+  fGlow.addColorStop(0.48, 'rgba(186, 62, 22, 0.22)');
+  fGlow.addColorStop(1, 'rgba(20, 35, 52, 0)');
+  ctx.save();
+  ctx.globalCompositeOperation = 'screen';
+  ctx.fillStyle = fGlow;
+  ctx.fillRect(0, horizonY - 260, W, 560);
+  ctx.restore();
+
+  // Warm orange water reflection ripples below fire-raft
+  for (let i = 0; i < 90; i++) {
+    const t = rng();
+    const ry = fireY + 10 + t * (H - fireY - 12);
+    const rx = fireX + (rng() - 0.5) * (70 + t * 210);
+    const rw = 18 + t * 85;
+    ctx.fillStyle = `rgba(248, 146, 48, ${0.42 * (1 - t * 0.72)})`;
+    ctx.fillRect(rx - rw * 0.5, ry, rw, 1.8 + t * 3);
+  }
+
+  // 5. Mongol war junk fleet emerging from Prussian fog + hero ship struck by fire & stake!
+  ctx.save();
+  ctx.globalAlpha = 0.52;
+  drawWarJunk(ctx, W * 0.28, horizonY + 26, 0.58, 0.03, 'cinema');
+  drawWarJunk(ctx, W * 0.84, horizonY + 34, 0.68, -0.04, 'cinema');
+  ctx.restore();
+  // Hero tilting Mongol flagship illuminated by fire-raft
+  drawWarJunk(ctx, W * 0.61, horizonY + 66, 1.38, -0.15, 'cinema');
+
+  // 6. Blazing Đại Việt Fire-Raft (bè lửa) drifting right into the Mongol bow
+  ctx.save();
+  // Dark billowing smoke plumes drifting up and right behind flames
+  for (let s = 0; s < 14; s++) {
+    const sx = fireX + 20 + s * 22 + (rng() - 0.5) * 28;
+    const sy = fireY - 35 - s * 17 + (rng() - 0.5) * 18;
+    const sr = 24 + s * 6 + rng() * 14;
+    const sg = ctx.createRadialGradient(sx, sy, 2, sx, sy, sr);
+    sg.addColorStop(0, `rgba(14, 18, 26, ${0.42 - s * 0.022})`);
+    sg.addColorStop(1, 'rgba(14, 18, 26, 0)');
+    ctx.fillStyle = sg;
+    ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Wooden raft base silhouette
+  ctx.fillStyle = '#120D0A';
+  ctx.beginPath();
+  ctx.moveTo(fireX - 66, fireY + 14);
+  ctx.lineTo(fireX + 68, fireY + 14);
+  ctx.lineTo(fireX + 54, fireY + 26);
+  ctx.lineTo(fireX - 58, fireY + 26);
+  ctx.closePath();
+  ctx.fill();
+
+  // Sculpted organic flame layers (deep crimson outer -> burnt orange mid -> warm gold inner, zero clipped white!)
+  const flameSpecs = [
+    { dx: -38, h: 68, w: 18 },
+    { dx: -18, h: 112, w: 22 },
+    { dx: 6, h: 132, w: 25 },
+    { dx: 30, h: 96, w: 21 },
+    { dx: 48, h: 58, w: 15 }
+  ];
+  flameSpecs.forEach(sp => {
+    const fx = fireX + sp.dx;
+    // Outer crimson-orange tongue
+    const g1 = ctx.createLinearGradient(fx, fireY + 14, fx + 18, fireY - sp.h);
+    g1.addColorStop(0, '#D9531E');
+    g1.addColorStop(0.55, '#B83314');
+    g1.addColorStop(1, 'rgba(140, 26, 10, 0)');
+    ctx.fillStyle = g1;
+    ctx.beginPath();
+    ctx.moveTo(fx - sp.w, fireY + 14);
+    ctx.quadraticCurveTo(fx - sp.w * 0.5 + 10, fireY - sp.h * 0.55, fx + 18, fireY - sp.h);
+    ctx.quadraticCurveTo(fx + sp.w * 0.9 + 14, fireY - sp.h * 0.4, fx + sp.w, fireY + 14);
+    ctx.closePath();
+    ctx.fill();
+
+    // Inner amber-gold core (warm shoulder, never clipped #FFFFFF)
+    const ih = sp.h * 0.62, iw = sp.w * 0.55;
+    const g2 = ctx.createLinearGradient(fx, fireY + 14, fx + 8, fireY - ih);
+    g2.addColorStop(0, '#F5C469');
+    g2.addColorStop(0.6, '#EC8B2C');
+    g2.addColorStop(1, 'rgba(220, 90, 24, 0)');
+    ctx.fillStyle = g2;
+    ctx.beginPath();
+    ctx.moveTo(fx - iw, fireY + 14);
+    ctx.quadraticCurveTo(fx - iw * 0.3 + 5, fireY - ih * 0.55, fx + 9, fireY - ih);
+    ctx.quadraticCurveTo(fx + iw * 0.8 + 6, fireY - ih * 0.4, fx + iw, fireY + 14);
+    ctx.closePath();
+    ctx.fill();
+  });
+
+  // Rising glowing embers drifting right on the river wind
+  for (let e = 0; e < 68; e++) {
+    const ex = fireX - 30 + rng() * 430;
+    const ey = fireY + 6 - rng() * 300;
+    const er = 1.2 + rng() * 2.5;
+    ctx.fillStyle = `rgba(248, ${142 + Math.floor(rng() * 82)}, 58, ${0.35 + rng() * 0.62})`;
+    ctx.beginPath(); ctx.arc(ex, ey, er, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+
+  // 7. Foreground wet wooden stakes with warm fire rim-light (clear of lower-left title!)
+  const stakesC = [
+    { x: 468, h: 118, w: 15, tilt: 0.04 },
+    { x: 584, h: 158, w: 20, tilt: -0.05 },
+    { x: 715, h: 142, w: 18, tilt: -0.06 },
+    { x: 865, h: 176, w: 22, tilt: 0.05 },
+    { x: 1020, h: 205, w: 25, tilt: -0.07 },
+    { x: 1158, h: 238, w: 28, tilt: -0.08 }
+  ];
+  stakesC.forEach(st => {
+    ctx.save();
+    ctx.translate(st.x, H + 8);
+    ctx.rotate(st.tilt);
+    ctx.beginPath();
+    ctx.moveTo(-st.w * 0.55, 0);
+    ctx.lineTo(-st.w * 0.42, -st.h + 46);
+    ctx.lineTo(0, -st.h);
+    ctx.lineTo(st.w * 0.42, -st.h + 46);
+    ctx.lineTo(st.w * 0.55, 0);
+    ctx.closePath();
+    ctx.fillStyle = '#0A131C';
+    ctx.fill();
+    // Fire rim light facing fireX
+    const dir = st.x < fireX ? 1 : -1;
+    ctx.strokeStyle = 'rgba(244, 152, 64, 0.72)';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(0, -st.h);
+    ctx.lineTo(dir * st.w * 0.42, -st.h + 46);
+    ctx.lineTo(dir * st.w * 0.52, -20);
+    ctx.stroke();
+    ctx.restore();
+    // Ripples around stake
+    ctx.strokeStyle = 'rgba(155, 195, 218, 0.35)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.ellipse(st.x, H - 36, st.w * 1.8, 5, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  });
+
+  // 8. Soft cinematic vignette + minimal cinema title plate
+  const vig = ctx.createRadialGradient(W * 0.5, H * 0.48, W * 0.25, W * 0.5, H * 0.5, W * 0.72);
+  vig.addColorStop(0, 'rgba(0,0,0,0)');
+  vig.addColorStop(1, 'rgba(6,12,20,0.58)');
+  ctx.fillStyle = vig;
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle top/bottom widescreen cinema letterbox bars (46px)
+  ctx.fillStyle = '#090F16';
+  ctx.fillRect(0, 0, W, 44);
+  ctx.fillRect(0, H - 44, W, 44);
+
+  // Refined minimal typography inside frame (lower-left safe area)
+  ctx.fillStyle = 'rgba(232, 162, 82, 0.92)';
+  ctx.font = 'bold 12px "DejaVu Sans", sans-serif';
+  ctx.fillText('BẢN C · ĐIỆN ẢNH 2D XANH PHỔ & LỬA ĐUỐC', 56, H - 104);
+  ctx.fillStyle = '#EAF1F6';
+  ctx.font = 'bold 30px "DejaVu Serif", serif';
+  ctx.fillText('ĐÊM BẠCH ĐẰNG 1288', 56, H - 68);
+  ctx.fillStyle = 'rgba(198, 218, 232, 0.84)';
+  ctx.font = '14px "DejaVu Sans", sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillText('05:40 · TRIỀU RÚT — CỬA SÔNG BẠCH ĐẰNG', W - 56, H - 72);
+  ctx.textAlign = 'left';
+
+  addGrain(ctx, W, H, 13, SEED + 33, true);
+}
+
+window.renderFrame = function(i) {
+  ctx.clearRect(0, 0, W, H);
+  if (i === 0) drawDirectionA();
+  else if (i === 1) drawDirectionB();
+  else drawDirectionC();
+};
+window.captureFrame = function(i) {
+  window.renderFrame(i);
+  return canvas.toDataURL('image/png');
+};
+window.READY = Promise.resolve({
+  frames: FRAMES, fps: FPS, width: W, height: H, renderer: 'canvas2d-proof'
+});
+
+// Preview initial frame when opened directly
+window.renderFrame(+q.get('frame') || 0);
+</script>
+</body>
+</html>

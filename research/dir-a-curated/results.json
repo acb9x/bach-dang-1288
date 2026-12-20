@@ -1,0 +1,54 @@
+{
+  "query": "dir-a-curated",
+  "type": "image",
+  "results": [
+    {
+      "source": "met",
+      "id": "73299",
+      "title": "Ten Thousand Miles along the Yellow River",
+      "creator": "Unidentified artist",
+      "licence": "cc0",
+      "page": "https://www.metmuseum.org/art/collection/search/73299",
+      "file": "https://images.metmuseum.org/CRDImages/as/original/DP163345_crd.jpg",
+      "thumb": "https://images.metmuseum.org/CRDImages/as/web-large/DP163345_crd.jpg",
+      "type": "image",
+      "n": 1
+    },
+    {
+      "source": "met",
+      "id": "719667",
+      "title": "Peru, from \"Court Game of Geography\"",
+      "creator": "William and Henry Rock",
+      "licence": "cc0",
+      "page": "https://www.metmuseum.org/art/collection/search/719667",
+      "file": "https://images.metmuseum.org/CRDImages/dp/original/DP862925.jpg",
+      "thumb": "https://images.metmuseum.org/CRDImages/dp/web-large/DP862925.jpg",
+      "type": "image",
+      "n": 2
+    },
+    {
+      "source": "met",
+      "id": "208075",
+      "title": "Snuffbox",
+      "creator": "unknown",
+      "licence": "cc0",
+      "page": "https://www.metmuseum.org/art/collection/search/208075",
+      "file": "https://images.metmuseum.org/CRDImages/es/original/SF1992_174.jpg",
+      "thumb": "https://images.metmuseum.org/CRDImages/es/web-large/SF1992_174.jpg",
+      "type": "image",
+      "n": 3
+    },
+    {
+      "source": "met",
+      "id": "720009",
+      "title": "Tataria, from \"Court Game of Geography\"",
+      "creator": "William and Henry Rock",
+      "licence": "cc0",
+      "page": "https://www.metmuseum.org/art/collection/search/720009",
+      "file": "https://images.metmuseum.org/CRDImages/dp/original/DP862910.jpg",
+      "thumb": "https://images.metmuseum.org/CRDImages/dp/web-large/DP862910.jpg",
+      "type": "image",
+      "n": 4
+    }
+  ]
+}
