@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Đêm Bạch Đằng 1288 — Bản D (Dark Maritime Documentary kiểu @sarpstar)</title>
+<style>
+  @font-face {
+    font-family: 'EB Garamond';
+    font-style: normal;
+    font-weight: 400;
+    src: url('../fonts/eb-garamond-400-vi.woff2') format('woff2');
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: 'EB Garamond';
+    font-style: normal;
+    font-weight: 400;
+    src: url('../fonts/eb-garamond-400-lat.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'EB Garamond';
+    font-style: normal;
+    font-weight: 700;
+    src: url('../fonts/eb-garamond-700-vi.woff2') format('woff2');
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: 'EB Garamond';
+    font-style: normal;
+    font-weight: 700;
+    src: url('../fonts/eb-garamond-700-lat.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'IBM Plex Mono';
+    font-style: normal;
+    font-weight: 400;
+    src: url('../fonts/ibm-plex-mono-400-vi.woff2') format('woff2');
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: 'IBM Plex Mono';
+    font-style: normal;
+    font-weight: 400;
+    src: url('../fonts/ibm-plex-mono-400-lat.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Be Vietnam Pro';
+    font-style: normal;
+    font-weight: 400;
+    src: url('../fonts/be-vietnam-pro-400-vi.woff2') format('woff2');
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: 'Be Vietnam Pro';
+    font-style: normal;
+    font-weight: 400;
+    src: url('../fonts/be-vietnam-pro-400-lat.woff2') format('woff2');
+  }
+  html, body { margin: 0; padding: 0; background: #080b0f; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: auto; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const q = new URLSearchParams(location.search);
+const W = +q.get('w') || 1280;
+const H = +q.get('h') || 720;
+const SEED = +q.get('seed') || 1288;
+const FPS = 24;
+const FRAMES = 2;
+
+const canvas = document.getElementById('c');
+canvas.width = W;
+canvas.height = H;
+const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+function mulberry32(a) {
+  return function() {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+function addFilmGrain(ctx, w, h, amount, seed) {
+  const img = ctx.getImageData(0, 0, w, h);
+  const d = img.data;
+  const rng = mulberry32(seed);
+  for (let i = 0; i < d.length; i += 4) {
+    const n = (rng() - 0.5) * amount;
+    d[i] = Math.max(8, Math.min(248, d[i] + n));
+    d[i+1] = Math.max(10, Math.min(248, d[i+1] + n));
+    d[i+2] = Math.max(12, Math.min(250, d[i+2] + n));
+  }
+  ctx.putImageData(img, 0, 0);
+}
+
+function loadImg(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = (e) => reject(new Error('Failed to load ' + src));
+    img.src = src;
+  });
+}
+
+function trackedText(ctx, text, x, y, spacing, align = 'left') {
+  const chars = Array.from(text);
+  let totalW = 0;
+  chars.forEach((ch, idx) => {
+    totalW += ctx.measureText(ch).width + (idx < chars.length - 1 ? spacing : 0);
+  });
+  let cx = align === 'center' ? x - totalW / 2 : (align === 'right' ? x - totalW : x);
+  chars.forEach(ch => {
+    ctx.fillText(ch, cx, y);
+    cx += ctx.measureText(ch).width + spacing;
+  });
+}
+
+function drawVignette(ctx, strength = 0.62) {
+  const vig = ctx.createRadialGradient(W * 0.5, H * 0.48, W * 0.22, W * 0.5, H * 0.5, W * 0.72);
+  vig.addColorStop(0, 'rgba(6, 9, 13, 0)');
+  vig.addColorStop(0.68, `rgba(6, 9, 13, ${strength * 0.42})`);
+  vig.addColorStop(1, `rgba(5, 8, 12, ${strength})`);
+  ctx.fillStyle = vig;
+  ctx.fillRect(0, 0, W, H);
+}
+
+function drawSubtitle(ctx, mainLine, subLine) {
+  ctx.save();
+  // Soft bottom shadow band for legibility
+  const bg = ctx.createLinearGradient(0, H - 135, 0, H);
+  bg.addColorStop(0, 'rgba(7, 10, 14, 0)');
+  bg.addColorStop(1, 'rgba(7, 10, 14, 0.78)');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, H - 135, W, 135);
+
+  ctx.textAlign = 'center';
+  ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
+  ctx.shadowBlur = 10;
+  ctx.shadowOffsetY = 2;
+  ctx.font = '400 21px "Be Vietnam Pro", sans-serif';
+  ctx.fillStyle = '#EAE6DC';
+  ctx.fillText(mainLine, W * 0.5, H - 46);
+  if (subLine) {
+    ctx.font = '400 13px "IBM Plex Mono", monospace';
+    ctx.fillStyle = 'rgba(182, 195, 208, 0.62)';
+    ctx.fillText(subLine, W * 0.5, H - 22);
+  }
+  ctx.textAlign = 'left';
+  ctx.restore();
+}
+
+function drawCornerLabel(ctx, line1, line2, x = 56, y = 54) {
+  ctx.save();
+  ctx.fillStyle = 'rgba(218, 174, 118, 0.78)';
+  ctx.fillRect(x, y - 22, 34, 1.5);
+  ctx.font = '400 12px "IBM Plex Mono", monospace';
+  ctx.fillStyle = 'rgba(228, 224, 214, 0.88)';
+  trackedText(ctx, line1, x, y, 2.2, 'left');
+  if (line2) {
+    ctx.font = '400 11px "IBM Plex Mono", monospace';
+    ctx.fillStyle = 'rgba(155, 176, 194, 0.65)';
+    trackedText(ctx, line2, x, y + 20, 1.8, 'left');
+  }
+  ctx.restore();
+}
+
+// =========================================================================
+// FRAME 0 — BẢN D1: DARK NAUTICAL CARTOGRAPHY (KIỂU HẢI ĐỒ BERMUDA @SARPSTAR)
+// =========================================================================
+function drawD1() {
+  const rng = mulberry32(SEED + 401);
+
+  // 1. Deep abyssal maritime slate-navy backdrop
+  const bg = ctx.createRadialGradient(W * 0.44, H * 0.46, 40, W * 0.5, H * 0.5, W * 0.78);
+  bg.addColorStop(0, '#101B27');
+  bg.addColorStop(0.55, '#0A111A');
+  bg.addColorStop(1, '#070B10');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // 2. Subtle nautical latitude/longitude coordinate graticule
+  ctx.strokeStyle = 'rgba(148, 178, 202, 0.08)';
+  ctx.lineWidth = 1;
+  for (let x = 80; x < W; x += 120) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+  }
+  for (let y = 60; y < H; y += 120) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+  // Tiny coordinate crosshairs at intersections
+  ctx.strokeStyle = 'rgba(175, 202, 222, 0.18)';
+  for (let x = 80; x < W; x += 120) {
+    for (let y = 60; y < H; y += 120) {
+      ctx.beginPath();
+      ctx.moveTo(x - 4, y); ctx.lineTo(x + 4, y);
+      ctx.moveTo(x, y - 4); ctx.lineTo(x, y + 4);
+      ctx.stroke();
+    }
+  }
+  // Coordinate edge ticks
+  ctx.font = '400 10px "IBM Plex Mono", monospace';
+  ctx.fillStyle = 'rgba(148, 178, 202, 0.36)';
+  ctx.fillText("21°00'N", W - 76, 56);
+  ctx.fillText("20°55'N", W - 76, 176);
+  ctx.fillText("20°50'N", W - 76, 296);
+  ctx.fillText("20°45'N", W - 76, 416);
+  ctx.fillText("106°42'E", 196, 28);
+  ctx.fillText("106°48'E", 436, 28);
+  ctx.fillText("106°54'E", 676, 28);
+
+  // 3. Detailed vector coastlines of Bạch Đằng estuary, Tràng Kênh, Yên Giang, Đảo Hà Nam & Hạ Long islands
+  function drawPoly(pts, fill, stroke, lw = 1.35) {
+    ctx.beginPath();
+    pts.forEach((p, i) => i === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]));
+    ctx.closePath();
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+  }
+
+  // Bathymetry depth contour rings in the estuary channel
+  ctx.strokeStyle = 'rgba(122, 160, 188, 0.13)';
+  ctx.lineWidth = 1;
+  for (let b = 0; b < 3; b++) {
+    const off = b * 18;
+    ctx.beginPath();
+    ctx.moveTo(260 + off, -10);
+    ctx.bezierCurveTo(320 + off, 140, 395 + off, 250, 465 + off, 365);
+    ctx.bezierCurveTo(535 + off, 475, 595 + off, 565, 650 + off, 730);
+    ctx.stroke();
+  }
+
+  // Western bank (Thủy Nguyên / Tràng Kênh limestone hills)
+  const westBank = [
+    [-10, -10], [220, -10], [248, 65], [292, 128], [278, 176], [335, 232],
+    [392, 298], [368, 345], [412, 412], [472, 478], [452, 535], [518, 610],
+    [548, 730], [-10, 730]
+  ];
+  drawPoly(westBank, '#111A24', 'rgba(148, 178, 202, 0.45)', 1.4);
+
+  // Subtle elevation hatching inside Western bank
+  ctx.strokeStyle = 'rgba(130, 162, 186, 0.12)';
+  ctx.lineWidth = 1;
+  drawPoly([[40, 150], [180, 120], [260, 190], [320, 295], [240, 380], [90, 340]], null, 'rgba(130,162,186,0.12)', 1);
+  drawPoly([[110, 420], [330, 410], [410, 510], [340, 620], [120, 580]], null, 'rgba(130,162,186,0.12)', 1);
+
+  // Eastern bank (Quảng Yên / Yên Giang / Đầm Nhà Mạc)
+  const eastBank = [
+    [432, -10], [1290, -10], [1290, 485], [1145, 455], [1040, 405],
+    [955, 415], [880, 370], [775, 365], [705, 325], [635, 295],
+    [590, 240], [520, 198], [478, 125], [445, 58]
+  ];
+  drawPoly(eastBank, '#111A24', 'rgba(148, 178, 202, 0.45)', 1.4);
+
+  // Hà Nam island / Cát Hải karst islands in lower-right estuary mouth
+  const haNamIsland = [
+    [685, 442], [795, 415], [910, 462], [955, 545], [860, 608], [745, 582], [670, 512]
+  ];
+  drawPoly(haNamIsland, '#101822', 'rgba(148, 178, 202, 0.38)', 1.2);
+  // Small Hạ Long karst islets scattered toward the sea
+  [[1030, 520, 26], [1095, 558, 18], [1010, 610, 22], [1165, 535, 32], [1135, 625, 16]].forEach(([ix, iy, ir]) => {
+    ctx.beginPath();
+    for (let a = 0; a < Math.PI * 2; a += 0.6) {
+      const r = ir * (0.7 + rng() * 0.45);
+      const px = ix + Math.cos(a) * r, py = iy + Math.sin(a) * r * 0.7;
+      a === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fillStyle = '#111A24'; ctx.fill();
+    ctx.strokeStyle = 'rgba(148, 178, 202, 0.34)'; ctx.lineWidth = 1; ctx.stroke();
+  });
+
+  // 4. GLOWING TACTICAL TRIANGLE / CHOKE-POINT CORRIDOR (signature @sarpstar amber/rust vector geometry!)
+  const pTrangKenh = [375, 318];
+  const pYenGiang  = [638, 298];
+  const pChanh     = [585, 462];
+
+  // Soft warm glow underneath the ambush triangle
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(pTrangKenh[0], pTrangKenh[1]);
+  ctx.lineTo(pYenGiang[0], pYenGiang[1]);
+  ctx.lineTo(pChanh[0], pChanh[1]);
+  ctx.closePath();
+  const triG = ctx.createRadialGradient(530, 355, 10, 530, 355, 195);
+  triG.addColorStop(0, 'rgba(218, 140, 68, 0.16)');
+  triG.addColorStop(1, 'rgba(218, 140, 68, 0.02)');
+  ctx.fillStyle = triG;
+  ctx.fill();
+
+  // Outer optical bloom on the triangle lines
+  ctx.shadowColor = 'rgba(232, 148, 66, 0.85)';
+  ctx.shadowBlur = 16;
+  ctx.strokeStyle = 'rgba(226, 152, 78, 0.88)';
+  ctx.lineWidth = 1.8;
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+
+  // Vertex concentric radar/waypoint rings
+  [
+    { pt: pTrangKenh, label: 'TRÀNG KÊNH', dx: -116, dy: 4 },
+    { pt: pYenGiang,  label: 'BÃI CỌC YÊN GIANG', dx: -44, dy: -26 },
+    { pt: pChanh,     label: 'CỬA NAM TRIỆU', dx: 16, dy: 14 }
+  ].forEach(v => {
+    ctx.strokeStyle = 'rgba(226, 152, 78, 0.35)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(v.pt[0], v.pt[1], 16, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(v.pt[0], v.pt[1], 8, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#F2C686';
+    ctx.beginPath(); ctx.arc(v.pt[0], v.pt[1], 3, 0, Math.PI * 2); ctx.fill();
+    ctx.font = '400 10.5px "IBM Plex Mono", monospace';
+    ctx.fillStyle = 'rgba(232, 214, 186, 0.86)';
+    trackedText(ctx, v.label, v.pt[0] + v.dx, v.pt[1] + v.dy, 1.5, 'left');
+  });
+  ctx.restore();
+
+  // Submerged iron-tipped stake grid dots across the river throat
+  for (let row = 0; row < 3; row++) {
+    for (let col = 0; col < 12; col++) {
+      const sx = 434 + col * 14.5 + (row % 2) * 6;
+      const sy = 352 + row * 11 - col * 2.8;
+      ctx.fillStyle = 'rgba(238, 174, 96, 0.78)';
+      ctx.beginPath(); ctx.arc(sx, sy, 2, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  // 5. Dashed tactical advance trajectory of Mongol fleet (Ô Mã Nhi)
+  ctx.save();
+  ctx.strokeStyle = 'rgba(218, 228, 238, 0.72)';
+  ctx.lineWidth = 1.6;
+  ctx.setLineDash([6, 6]);
+  ctx.beginPath();
+  ctx.moveTo(328, 42);
+  ctx.bezierCurveTo(372, 148, 442, 232, 504, 336);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Fleet radar pulsing waypoint at 08:40
+  ctx.strokeStyle = 'rgba(232, 148, 66, 0.45)';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.arc(504, 336, 28, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = 'rgba(232, 148, 66, 0.22)';
+  ctx.beginPath(); ctx.arc(504, 336, 48, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = '#F7DFBA';
+  ctx.beginPath(); ctx.arc(504, 336, 4, 0, Math.PI * 2); ctx.fill();
+
+  ctx.font = '400 10.5px "IBM Plex Mono", monospace';
+  ctx.fillStyle = 'rgba(205, 220, 232, 0.78)';
+  trackedText(ctx, 'HẠM ĐỘI Ô MÃ NHI · 400 THUYỀN', 112, 134, 1.3, 'left');
+  ctx.strokeStyle = 'rgba(205, 220, 232, 0.35)';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(346, 130); ctx.lineTo(390, 165); ctx.stroke();
+  ctx.restore();
+
+  // 6. Subtle tide-drop telemetry widget (lower-left, minimalist @sarpstar HUD style)
+  ctx.save();
+  const tx = 56, ty = 486;
+  ctx.strokeStyle = 'rgba(155, 182, 204, 0.24)';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(tx + 240, ty); ctx.stroke();
+  ctx.font = '400 10.5px "IBM Plex Mono", monospace';
+  ctx.fillStyle = 'rgba(155, 182, 204, 0.7)';
+  trackedText(ctx, 'BIỂU ĐỒ TRIỀU RÚT · 04:00–09:00', tx, ty - 10, 1.4, 'left');
+
+  // Minimal tide drop curve
+  ctx.beginPath();
+  ctx.moveTo(tx, ty + 18);
+  ctx.bezierCurveTo(tx + 65, ty + 18, tx + 115, ty + 34, tx + 185, ty + 68);
+  ctx.lineTo(tx + 235, ty + 78);
+  ctx.strokeStyle = '#E09A52';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Stake tip elevation threshold line
+  ctx.setLineDash([4, 4]);
+  ctx.strokeStyle = 'rgba(220, 92, 68, 0.65)';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(tx, ty + 54); ctx.lineTo(tx + 240, ty + 54); ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.fillStyle = 'rgba(232, 226, 214, 0.85)';
+  ctx.fillText('+3.2m', tx, ty + 34);
+  ctx.fillStyle = '#E09A52';
+  ctx.fillText('+0.6m · CỌC LỘ', tx + 148, ty + 92);
+  ctx.restore();
+
+  // 7. RIGHT-SIDE LUMINOUS SERIF TITLE BLOCK (signature @sarpstar Fraunces/Garamond bloom!)
+  ctx.save();
+  const cx = 996, cy = 278;
+  ctx.textAlign = 'center';
+  // Eyebrow numeral
+  ctx.font = '400 13px "IBM Plex Mono", monospace';
+  ctx.fillStyle = 'rgba(218, 174, 118, 0.82)';
+  trackedText(ctx, 'CHƯƠNG III · 08:40', cx, cy - 86, 3.8, 'center');
+
+  // Hairline rule
+  ctx.strokeStyle = 'rgba(218, 174, 118, 0.35)';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(cx - 48, cy - 68); ctx.lineTo(cx + 48, cy - 68); ctx.stroke();
+
+  // Luminous pale-gold serif display title with subtle optical bloom
+  ctx.shadowColor = 'rgba(242, 212, 162, 0.42)';
+  ctx.shadowBlur = 24;
+  ctx.fillStyle = '#F2E7D2';
+  ctx.font = '400 56px "EB Garamond", serif';
+  trackedText(ctx, 'ĐÊM', cx, cy - 10, 9, 'center');
+  ctx.font = '400 58px "EB Garamond", serif';
+  trackedText(ctx, 'BẠCH ĐẰNG', cx, cy + 54, 7.5, 'center');
+  ctx.shadowBlur = 16;
+  ctx.font = '400 28px "EB Garamond", serif';
+  ctx.fillStyle = 'rgba(232, 198, 146, 0.9)';
+  trackedText(ctx, '1 2 8 8', cx, cy + 102, 8, 'center');
+  ctx.shadowBlur = 0;
+  ctx.textAlign = 'left';
+  ctx.restore();
+
+  // Top-left corner telemetry (exact @sarpstar placement)
+  drawCornerLabel(ctx, '09 APR 1288 · 08:40', 'BẢN D1 · HẢI ĐỒ CHIẾN THUẬT ĐÊM', 56, 54);
+
+  drawVignette(ctx, 0.65);
+  drawSubtitle(ctx, 'Khi mực nước rút hơn hai mét, con đường ra biển khép lại ngay dưới mũi thuyền.', '');
+  addFilmGrain(ctx, W, H, 10, SEED + 41);
+}
+
+// =========================================================================
+// FRAME 1 — BẢN D2: REGRADED REAL FOG PHOTO + ARCHIVE PLATE + NIGHT HORIZON
+// =========================================================================
+function drawD2(fogImg, battleImg) {
+  const rng = mulberry32(SEED + 502);
+
+  // 1. Base real photograph of Ha Long / Bach Dang karst in dense fog, regraded to deep nocturnal maritime tone
+  ctx.fillStyle = '#080D13';
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.save();
+  // Cover-fit image slightly shifted so limestone cliffs anchor right-third
+  const scale = Math.max(W / fogImg.width, H / fogImg.height) * 1.05;
+  const dw = fogImg.width * scale, dh = fogImg.height * scale;
+  const dx = (W - dw) * 0.52, dy = (H - dh) * 0.46;
+  ctx.filter = 'brightness(0.46) contrast(1.22) saturate(0.42)';
+  ctx.drawImage(fogImg, dx, dy, dw, dh);
+  ctx.filter = 'none';
+  ctx.restore();
+
+  // Deep abyssal Prussian-slate color wash (unifies photo into nocturnal cinema grade)
+  const grade = ctx.createLinearGradient(0, 0, 0, H);
+  grade.addColorStop(0, 'rgba(7, 13, 21, 0.72)');
+  grade.addColorStop(0.42, 'rgba(13, 24, 36, 0.36)');
+  grade.addColorStop(0.62, 'rgba(10, 19, 29, 0.48)');
+  grade.addColorStop(1, 'rgba(6, 10, 15, 0.88)');
+  ctx.fillStyle = grade;
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtly veil the tiny modern buoy at base of right karst cliff with drifting mist
+  const mistVeil = ctx.createRadialGradient(W * 0.545, H * 0.56, 4, W * 0.545, H * 0.56, 75);
+  mistVeil.addColorStop(0, 'rgba(34, 48, 58, 0.92)');
+  mistVeil.addColorStop(0.5, 'rgba(26, 39, 49, 0.58)');
+  mistVeil.addColorStop(1, 'rgba(26, 39, 49, 0)');
+  ctx.fillStyle = mistVeil;
+  ctx.fillRect(W * 0.45, H * 0.45, 220, 180);
+
+  // Distant low warm horizon light (like "Columbus's Light" distant glow across night water)
+  const lumX = W * 0.35, lumY = H * 0.54;
+  const lowGlow = ctx.createRadialGradient(lumX, lumY, 4, lumX, lumY, 290);
+  lowGlow.addColorStop(0, 'rgba(244, 194, 122, 0.38)');
+  lowGlow.addColorStop(0.28, 'rgba(218, 126, 54, 0.16)');
+  lowGlow.addColorStop(1, 'rgba(15, 25, 36, 0)');
+  ctx.save();
+  ctx.globalCompositeOperation = 'screen';
+  ctx.fillStyle = lowGlow;
+  ctx.fillRect(0, H * 0.2, W * 0.8, H * 0.65);
+  ctx.restore();
+
+  // Shimmering faint amber reflections on real photographed water ripples
+  for (let i = 0; i < 65; i++) {
+    const t = rng();
+    const ry = H * 0.56 + t * (H * 0.36);
+    const rx = lumX + (rng() - 0.5) * (60 + t * 240);
+    const rw = 12 + t * 52;
+    ctx.fillStyle = `rgba(238, 178, 104, ${(1 - t * 0.72) * 0.26})`;
+    ctx.fillRect(rx - rw * 0.5, ry, rw, 1.3 + t * 1.6);
+  }
+
+  // 2. Subtle dark ghost silhouettes of war junks gliding through the real mist
+  function drawMistyJunk(cx, cy, sc, alpha) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(sc, sc);
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = '#091018';
+    // Hull
+    ctx.beginPath();
+    ctx.moveTo(-62, 0); ctx.quadraticCurveTo(-48, 16, -24, 18);
+    ctx.lineTo(36, 17); ctx.quadraticCurveTo(56, 8, 64, -14);
+    ctx.lineTo(48, -16); ctx.quadraticCurveTo(20, -4, -52, -6);
+    ctx.closePath(); ctx.fill();
+    // 3 sails
+    [[-28, 42, 24], [4, 72, 34], [36, 46, 22]].forEach(([mx, mh, sw]) => {
+      ctx.beginPath();
+      ctx.moveTo(mx - sw * 0.45, -4);
+      ctx.quadraticCurveTo(mx - sw * 0.6, -mh * 0.55, mx - sw * 0.2, -mh);
+      ctx.lineTo(mx + sw * 0.48, -mh * 0.9);
+      ctx.quadraticCurveTo(mx + sw * 0.55, -mh * 0.4, mx + sw * 0.38, -3);
+      ctx.closePath(); ctx.fill();
+    });
+    // Tiny warm lantern speck on stern
+    ctx.fillStyle = 'rgba(248, 184, 96, 0.9)';
+    ctx.beginPath(); ctx.arc(46, -16, 2.2, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+  drawMistyJunk(W * 0.33, H * 0.565, 0.95, 0.72);
+  drawMistyJunk(W * 0.43, H * 0.575, 0.65, 0.52);
+  drawMistyJunk(W * 0.16, H * 0.572, 0.52, 0.44);
+
+  // Foreground dark stakes emerging quietly from water edge with subtle tidal collar ripples
+  [[108, 148, 17], [198, 108, 13], [1082, 148, 17], [1182, 182, 21]].forEach(([sx, sh, sw]) => {
+    ctx.save();
+    ctx.fillStyle = '#070C12';
+    ctx.beginPath();
+    ctx.moveTo(sx - sw * 0.52, H);
+    ctx.lineTo(sx - sw * 0.36, H - sh + 28);
+    ctx.lineTo(sx, H - sh);
+    ctx.lineTo(sx + sw * 0.36, H - sh + 28);
+    ctx.lineTo(sx + sw * 0.52, H);
+    ctx.closePath();
+    ctx.fill();
+    // Subtle silver-amber rim highlight on inner edge facing horizon glow
+    const side = sx < W * 0.5 ? 1 : -1;
+    ctx.strokeStyle = 'rgba(224, 188, 138, 0.38)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(sx, H - sh);
+    ctx.lineTo(sx + side * sw * 0.36, H - sh + 28);
+    ctx.lineTo(sx + side * sw * 0.46, H - 18);
+    ctx.stroke();
+    // Gentle ripple ellipse where stake breaks dark water
+    ctx.strokeStyle = 'rgba(176, 198, 214, 0.24)';
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.ellipse(sx, H - 38, sw * 1.9, 4, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  });
+
+  // 3. Regraded archival museum plate inlay (crop inner 82% to cleanly remove scan margins & color bar!)
+  const px = W - 404, py = 54, pw = 348, ph = 188;
+  ctx.save();
+  ctx.shadowColor = 'rgba(0, 0, 0, 0.68)';
+  ctx.shadowBlur = 24;
+  ctx.shadowOffsetY = 8;
+  ctx.fillStyle = '#0D131A';
+  ctx.fillRect(px, py, pw, ph);
+  ctx.shadowBlur = 0;
+
+  ctx.save();
+  ctx.beginPath(); ctx.rect(px + 6, py + 6, pw - 12, ph - 34); ctx.clip();
+  ctx.filter = 'grayscale(0.65) sepia(0.26) brightness(0.72) contrast(1.22)';
+  // Source crop removing left/right/top/bottom museum border & calibration strip
+  const sx = battleImg.width * 0.05;
+  const sy = battleImg.height * 0.08;
+  const sw = battleImg.width * 0.84;
+  const sh = battleImg.height * 0.84;
+  ctx.drawImage(battleImg, sx, sy, sw, sh, px + 6, py + 6, pw - 12, ph - 34);
+  ctx.filter = 'none';
+  // Subtle dark tone overlay to sit in the same night world
+  ctx.fillStyle = 'rgba(12, 22, 34, 0.30)';
+  ctx.fillRect(px + 6, py + 6, pw - 12, ph - 34);
+  ctx.restore();
+
+  // Thin editorial plate border & archival caption
+  ctx.strokeStyle = 'rgba(218, 174, 118, 0.36)';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(px, py, pw, ph);
+  ctx.font = '400 10px "IBM Plex Mono", monospace';
+  ctx.fillStyle = 'rgba(216, 212, 202, 0.78)';
+  trackedText(ctx, 'TƯ LIỆU HẢI CHIẾN Á ĐÔNG · MET CC0', px + 10, py + ph - 10, 1.1, 'left');
+  ctx.restore();
+
+  // 4. CENTERED LUMINOUS SERIF CHAPTER CARD (exact @sarpstar "1492" / "III · 1945" feel!)
+  ctx.save();
+  const cx = W * 0.35, cy = H * 0.36;
+  ctx.textAlign = 'center';
+  ctx.font = '400 12px "IBM Plex Mono", monospace';
+  ctx.fillStyle = 'rgba(222, 184, 130, 0.85)';
+  trackedText(ctx, 'I · 09 THÁNG 4', cx, cy - 68, 3.6, 'center');
+
+  ctx.shadowColor = 'rgba(246, 216, 168, 0.45)';
+  ctx.shadowBlur = 28;
+  ctx.fillStyle = '#F3EAD7';
+  ctx.font = '400 84px "EB Garamond", serif';
+  trackedText(ctx, '1288', cx, cy + 12, 10, 'center');
+
+  ctx.shadowBlur = 12;
+  ctx.font = '400 14px "IBM Plex Mono", monospace';
+  ctx.fillStyle = 'rgba(232, 224, 208, 0.88)';
+  trackedText(ctx, 'ÁNH LỬA TRÊN SÔNG BẠCH ĐẰNG', cx, cy + 52, 3.4, 'center');
+  ctx.shadowBlur = 0;
+  ctx.textAlign = 'left';
+  ctx.restore();
+
+  // Top-left corner label
+  drawCornerLabel(ctx, 'CỬA SÔNG BẠCH ĐẰNG · 1288', 'BẢN D2 · ẢNH TƯ LIỆU & BIỂN ĐÊM', 56, 54);
+
+  drawVignette(ctx, 0.72);
+  drawSubtitle(ctx, 'Trong lớp sương dày trước bình minh, hơn bốn trăm chiến thuyền tiến thẳng vào bẫy.', '');
+  addFilmGrain(ctx, W, H, 11, SEED + 52);
+}
+
+let assets = null;
+window.renderFrame = function(i) {
+  ctx.clearRect(0, 0, W, H);
+  if (i === 0) drawD1();
+  else drawD2(assets.fog, assets.battle);
+};
+window.captureFrame = function(i) {
+  window.renderFrame(i);
+  return canvas.toDataURL('image/png');
+};
+
+window.READY = Promise.all([
+  document.fonts.ready,
+  loadImg('../assets/archive/wikimedia-86447630-halong-bay-in-dense-fog-jpg.jpg'),
+  loadImg('../assets/archive/met-893331-the-battle-of-tsukushi-from-the-earlier-.jpg')
+]).then(([, fog, battle]) => {
+  assets = { fog, battle };
+  window.renderFrame(+q.get('frame') || 0);
+  return { frames: FRAMES, fps: FPS, width: W, height: H, renderer: 'canvas2d-proof-d' };
+});
+</script>
+</body>
+</html>
